@@ -110,12 +110,21 @@ const Cover = ({ doc, url }: { doc: ProposalDocument; url: Url }) => {
         objectPosition: `${Math.round((c.heroX ?? 0.5) * 100)}% 42%` }} />}
       {/* The fade starts at 56%, not 30%: the picture should fill the cover and stop just above the
           title block. Earlier the photograph was washed out from a third of the way down. */}
-      {/* The first two stops are the page colour at zero alpha, NOT `transparent`. `transparent` is
-          rgba(0,0,0,0), and a renderer that interpolates it without premultiplying fades it through
-          opaque BLACK — which printed Stella's cover as a black rectangle down to the 56% stop while
-          the picture underneath was perfectly fine (2026-11-23). Naming the colour removes the
-          ambiguity; on screen it looks identical. */}
-      {hero && !heroFailed && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, hsl(38 65% 98% / 0) 0%, hsl(38 65% 98% / 0) 56%, hsl(38 65% 98% / 0.88) 72%, hsl(38 65% 98%) 80%, hsl(38 65% 98%) 100%)" }} />}
+      {/* THE FADE NEVER COVERS THE PICTURE. It used to be one gradient over the whole cover, with its
+          first stops transparent — and a renderer that interpolates a transparent stop without
+          premultiplying fades it through opaque BLACK, printing the top of the cover as a black
+          rectangle while the photograph underneath was perfectly fine. Naming the colour instead of
+          `transparent` fixed that for Chrome (2026-11-23) but Stella's cover came back black on
+          2026-11-30, so the structure is the fix now rather than the syntax: nothing is painted over
+          the top 56% at all, so no renderer can blacken it. The fade lives in its own 24% band and the
+          rest is a solid block with no alpha anywhere. Legacy hsla() for the widest renderer support. */}
+      {hero && !heroFailed && (
+        <>
+          <div style={{ position: "absolute", left: 0, right: 0, top: "56%", height: "24%",
+            background: "linear-gradient(to bottom, hsla(38, 65%, 98%, 0) 0%, hsla(38, 65%, 98%, 0.88) 67%, hsla(38, 65%, 98%, 1) 100%)" }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: "80%", bottom: 0, background: "hsl(38, 65%, 98%)" }} />
+        </>
+      )}
       <img src={logo} alt="Aziza Home" style={{ position: "absolute", top: 62, left: 70, width: 147, height: 147, objectFit: "contain" }} />
       <div style={{ position: "absolute", left: 70, right: 70, bottom: 58 }}>
         <p className="ppd-eyebrow">Interior design proposal</p>
