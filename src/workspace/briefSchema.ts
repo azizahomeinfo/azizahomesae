@@ -58,36 +58,57 @@ const DTCM = mk([
 ]);
 
 /*
- * 1 Bedroom extras: the Zed Living / DTCM holiday-home inventory checklist (Oct 2026), on top of the shared
- * lists above. "pend" items show in the brief for the designer to confirm but stay out of the package list.
+ * The 1-bedroom holiday-home checklist. Taken from the brief sales submitted for George (L-1113) on
+ * 2026-12-02 and adopted as the default (Veronica: "remember this item list as a default for
+ * one-bedroom holiday homes"), with three decisions she made on top of his list:
+ *   - the DTCM safety items stay (fire extinguisher, blanket, evacuation plan, the two signs, key lock
+ *     box, smart lock). George's brief had none of them; sales can untick them per client, but a
+ *     licensed holiday home should always be asked the question.
+ *   - appliances stay generic. His brief named Samsung and Hisense; the designer picks the brand per
+ *     project and budget.
+ *   - no Guest Essentials section. Entrance Mat moved into Laundry & Cleaning, where he put it.
+ * "pend" shows in the brief for the designer to confirm but stays out of the package list.
  */
-const ONE_BED = {
-  living: mk([
-    ["Armchair", 1], ["Side Table", 1], ["Buffet Console + Mirror", 1], ["Sofa Cushions", 4], ["Sofa Throw", 1],
-    ["Decorative Accessories (Living)", 1], ["Trash Bin (Living)", 1], ["4-Way Wall Socket (Living)", 1],
-    ["Universal Adapters", 2], ["Landline Phone", 1],
-  ]),
-  master: mk([
-    ["Bedside Table Lamps", 2, "pend"], ["Mattress Protector", 1], ["Digital Alarm Clock", 1], ["Trash Bin (Bedroom)", 1],
-    ["4-Way Wall Socket (Bedroom)", 1], ["Decorative Accessories (Bedroom)", 1], ["Smart TV 43” (Bedroom)", 1],
-  ]),
-  bath: mk([["Toilet Brush", 1], ["Robe & Towel Hooks", 1], ["Laundry Basket", 1], ["Wall Art (Bathroom)", 1], ["Artificial Plant (Bathroom)", 1]]),
-  kitchen: mk([
-    ["Tea Cups & Saucers", 4], ["Salt & Pepper Grinders", 1], ["Kitchen Waste Bin (Large)", 1], ["Kitchen Soap Dispenser", 1],
-    ["Oven Gloves", 1], ["Cup Coasters", 4], ["Pot Coasters / Trivets", 2], ["Oven Dish", 1], ["Baking Tray Set", 1],
-    ["Glass Bowl Set", 1], ["Serving Dish", 1], ["Kitchen Scissors", 1], ["Mixing Bowl", 1], ["Kitchen Roll Stand", 1],
-    ["Garlic Press", 1], ["Chopsticks (pairs)", 4], ["Serving Tray", 1], ["Storage Containers (Coffee / Sugar / Tea)", 1],
-    ["4-Way Wall Socket (Kitchen)", 1], ["Counter Stools", 2, "pend"],
-  ]),
-  dtcm: mk([
-    ["Fire Extinguisher", 1], ["Fire Blanket", 1], ["Evacuation Plan", 1], ["DTCM QR Code Sign", 1], ["DTCM Rules Sign", 1],
-    ["Key Lock Box", 1],
-  ]),
-  laundry: mk([
-    ["Vacuum Cleaner", 1], ["Dustpan", 1], ["Broom", 1], ["Mop & Bucket", 1], ["Clothes Drying Rack", 1], ["Detergent Box & Scoop", 1],
-  ]),
-  guest: mk([["Entrance Mat", 1], ["Guest Manual", 1], ["Keychain & Card Packs", 1], ["Coffee / Tea Box", 1]]),
-};
+const ONE_BED_LIVING = mk([
+  ["L Shape Sofa Bed", 1], ["Armchair", 1], ["Coffee Table", 1], ["TV Unit", 1], ["Dining Table", 1],
+  ["Dining Chairs", 4], ["Ceiling Pendant Above Sofa", 1], ["Ceiling Pendant Above Dining", 1],
+  ["Floor Lamp", 1], ["Rug (Living)", 1], ["Full Length Mirror", 1], ["Curtain w/ Sheer (Living)", "1 set"],
+  ["Faux Plant w/ Pot", 1], ["Balcony Set – 2-Seater", 1], ["Sofa Cushions", 2], ["Sofa Throw", 1],
+  ["Decorative Accessories (Living)", 1],
+]);
+const ONE_BED_MASTER = mk([
+  ["King Bed + Mattress 1.8m", 1], ["Nightstands", 2], ["Ceiling Pendant", 1], ["Table Lamps", 2],
+  ["Dresser Mirror", 1], ["Bedroom Rug", 1], ["Curtain w/ Sheer", "1 set"], ["Pillows", 4],
+  ["Comforter", 1], ["Decorative Cushions", 3], ["Throw", 1], ["Bedding Set", 2], ["Decorative Items", 3],
+]);
+const ONE_BED_BATH = mk([
+  ["Soap Dispenser Set", 1], ["Trash Can", 1], ["Towel Set", 4], ["Bathroom Amenities", 1], ["Toilet Brush", 1],
+]);
+const ONE_BED_KITCHEN = mk([
+  ["Cookware Set (10 pcs)", 1], ["Utensil Set", 1], ["Dinner Set for 4", 1], ["Knife Set", 1],
+  ["Cutlery Set (24 pcs)", 1], ["Highball Glass", 6], ["Wine Glass", 6], ["Mugs", 4],
+  ["Coffee Cups & Saucers", 4], ["Placemat", 4], ["Napkin Rings", 4], ["Table Napkins", 4],
+  ["Cutlery Tray", 1], ["Chopping Board", 1], ["Colander", 1], ["Peeler", 1], ["Can Opener", 1],
+  ["Steel Grater", 1], ["Wine Bottle Opener", 1], ["Kitchen Scissors", 1], ["Garlic Press", 1],
+  ["Mixing Bowl", 1], ["Glass Bowl Set", 1], ["Baking Tray Set", 1], ["Oven Gloves", 1],
+  ["Salt & Pepper Shaker", 1], ["Cup Coasters", 4], ["Kitchen Roll Stand", 1], ["Kitchen Towels", 2],
+  ["Kitchen Waste Bin (Large)", 1], ["Ironing Board", 1], ["Hanger Set", 1],
+]);
+const ONE_BED_APPLIANCES = mk([
+  ["Microwave", 1], ["TV 65”", 1], ["Electric Kettle", 1], ["Fridge", 1], ["Washing Machine", 1],
+  ["Dishwasher", 1], ["Coffee Machine", 1], ["Toaster", 1], ["Iron", 1], ["Hair Dryer", 1],
+]);
+const ONE_BED_DTCM = mk([
+  ["Safety Box", 1], ["Prayer Mat", 1], ["First Aid Kit", 1], ["Ash Tray", 1], ["Weighing Scale", 1],
+  ["Emergency Numbers Sticker", 1], ["Qibla Direction Sticker", 1],
+  ["Fire Extinguisher", 1], ["Fire Blanket", 1], ["Evacuation Plan", 1], ["DTCM QR Code Sign", 1],
+  ["DTCM Rules Sign", 1], ["Key Lock Box", 1],
+  ["Smart Lock (Supply & Install – Oji EVO or other)", 1, "pend"],
+]);
+const ONE_BED_LAUNDRY = mk([
+  ["Vacuum Cleaner", 1], ["Dustpan & Broom", 1], ["Mop & Bucket", 1], ["Clothes Drying Rack", 1],
+  ["Entrance Mat", 1],
+]);
 
 const sec = (title: string, items: ChecklistItem[], notesLabel = ALT): ChecklistSection => ({ code: "", title, notesLabel, items });
 
@@ -107,11 +128,11 @@ const layoutOf = (unitType: string | null | undefined) => {
 const layoutSections = (unitType: string | null | undefined): ChecklistSection[] => {
   const { studio, beds, maid } = layoutOf(unitType);
   if (!studio && beds === 1 && !maid) return [
-    sec("Living & Dining", [...LIVING, ...ONE_BED.living]), sec("Master Bedroom", [...MASTER, ...ONE_BED.master]),
-    sec("Bathroom", [...BATH, ...ONE_BED.bath]), sec("Kitchenware & Tabletop", [...KITCHEN, ...ONE_BED.kitchen]),
-    sec("Appliances", APPLIANCES),
-    sec("Safety, Access & Compliance (DTCM & Other)", [...DTCM, ...ONE_BED.dtcm], "Location / Spec Notes"),
-    sec("Laundry & Cleaning", ONE_BED.laundry), sec("Guest Essentials", ONE_BED.guest),
+    sec("Living & Dining", ONE_BED_LIVING), sec("Master Bedroom", ONE_BED_MASTER),
+    sec("Bathroom", ONE_BED_BATH), sec("Kitchenware & Tabletop", ONE_BED_KITCHEN),
+    sec("Appliances", ONE_BED_APPLIANCES),
+    sec("Safety, Access & Compliance (DTCM & Other)", ONE_BED_DTCM, "Location / Spec Notes"),
+    sec("Laundry & Cleaning", ONE_BED_LAUNDRY),
   ];
   const rooms: ChecklistSection[] = [];
   if (studio) rooms.push(sec("Sleeping Area", SLEEPING));
