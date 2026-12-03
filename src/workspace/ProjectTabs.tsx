@@ -414,6 +414,15 @@ const InventoryCheck = ({ project }: { project: Project }) => {
     return () => { window.removeEventListener("afterprint", off); window.clearTimeout(bail); };
   }, [printing]);
   const ffe = rows.filter((r) => !r.internal);
+  /**
+   * TWO lists, because they are two different jobs (Veronica, 2026-12-03):
+   *   client   — exactly what the contract says, walked through with the client at handover.
+   *   internal — the FF&E list, which is more specific: decorative items, how many were ordered, and
+   *              the "Internal" rooms that were bought but never sold to the client.
+   * A tick is stored against the line, not against a list, so an item that appears on both is checked
+   * once and shows checked on both. Snags raised from either land in the same snag list.
+   */
+  const [view, setView] = useState<"client" | "internal">("client");
   // The checklist is what the CLIENT SIGNED, not what procurement happens to hold. Every project with
   // a contract had drifted from it, and in the dangerous direction too: Rohit's signed contract had 17
   // lines that were never on the FF&E list, so they were never checked (Veronica, 2026-11-28).
@@ -455,20 +464,25 @@ const InventoryCheck = ({ project }: { project: Project }) => {
         room: sec.title, item: it.item, qty: Number(it.qty) || 1, itemId: row?.id ?? null,
       };
     }));
-  // Whatever the contract never claimed: bought and installed, still worth checking, kept apart.
-  const asExtras: Line[] = [...pool.values()].flat()
+  // The internal list is the FF&E list whole, including the "Internal" rooms that hold what was bought
+  // but never sold — the client's list must never show those, this one must.
+  const internalLines: Line[] = [...rows]
     .sort((a, b) => a.sort_order - b.sort_order)
-    .map((r) => ({ key: lineKeyOf(r.room, r.item), room: r.room, item: r.item, qty: Number(r.qty ?? 0), itemId: r.id, extra: true }));
-  const items: Line[] = contract ? [...fromContract, ...asExtras] : asExtras.map((l) => ({ ...l, extra: false }));
+    .map((r) => ({ key: lineKeyOf(r.room, r.item), room: r.room, item: r.item,
+                   qty: Number(r.qty ?? 0), itemId: r.id, extra: !!r.internal }));
+  const showClient = view === "client" && !!contract;
+  const items: Line[] = showClient ? fromContract : internalLines;
   const by = new Map(checks.map((c) => [c.line_key, c]));
   const present = items.filter((i) => by.get(i.key)?.present).length;
   const missing = items.length - present;
   const rooms = [...new Map(items.map((i) => [`${i.extra ? "1" : "0"}|${i.room}`, true])).keys()];
+  const clientCount = fromContract.length;
+  const internalCount = internalLines.length;
   const sheetRows: SheetRow[] = items.map((i) => {
     const c = by.get(i.key);
     const sn = c?.snag_id ? snagById.get(c.snag_id) : undefined;
     return {
-      id: i.key, room: i.extra ? `${i.room} · also in the unit` : i.room, item: i.item, qty: i.qty,
+      id: i.key, room: i.extra ? `${i.room} · internal, not sold` : i.room, item: i.item, qty: i.qty,
       present: !!c?.present, note: c?.note ?? null,
       snagRef: sn?.ref ?? null, snagStatus: sn?.status ?? null,
     };
@@ -477,17 +491,18 @@ const InventoryCheck = ({ project }: { project: Project }) => {
     setPrinting(true);
     // Two frames: the sheet has to be laid out before the print dialog captures the page.
     requestAnimationFrame(() => requestAnimationFrame(() =>
-      printAs(docFileName("Handover Checklist", project.name, project.code))));
+      printAs(docFileName(showClient ? "Handover Checklist" : "Handover Checklist (internal)",
+                          project.name, project.code))));
   };
 
   if (isLoading) return <Card title="Inventory check"><p className="text-sm text-muted-foreground">Loading…</p></Card>;
   if (!items.length) return <Card title="Inventory check"><p className="text-sm text-muted-foreground">No contract and no item list on this project yet.</p></Card>;
   return (
-    <Card title={`Inventory check · ${present} of ${items.length}`}>
+    <Card title={`Inventory check · ${showClient ? "client" : "internal"} · ${present} of ${items.length}`}>
       {printing && (
         <div style={{ position: "fixed", left: "-200vw", top: 0 }} aria-hidden>
           <style>{PROPOSAL_CSS}</style>
-          <HandoverSheet source={contract ? "contract" : "FF&E list"} rows={sheetRows}
+          <HandoverSheet source={showClient ? "contract" : "FF&E list"} internal={!showClient} rows={sheetRows}
             facts={{
               client: project.name, code: project.code, unit: unitLabel(project.unit, project.property),
               unitType: project.unit_type, area: project.location, handover: project.handover_date,
@@ -496,17 +511,34 @@ const InventoryCheck = ({ project }: { project: Project }) => {
             }} />
         </div>
       )}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">
-          {contract
-            ? `From the ${contract.status === "Draft" ? "draft " : ""}contract${contract.status === "Signed" ? " the client signed" : ""}. `
-            : "No contract on this project yet, so this is the FF&E list. "}
-          {missing === 0
-            ? "Everything is accounted for."
-            : `${missing} item${missing === 1 ? "" : "s"} still to check. Tick what is in the unit; anything you can't tick becomes a snag on the list above.`}
-        </p>
-        <Button size="sm" variant="outline" className="shrink-0" onClick={download}>Download checklist</Button>
+      {/* Two lists, two jobs: the client walks the contract, we walk the FF&E list. */}
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="flex rounded-[var(--radius)] border border-border p-0.5">
+          <button type="button" onClick={() => setView("client")} disabled={!contract}
+            className={cn("rounded-[calc(var(--radius)-2px)] px-3 py-1 text-xs",
+              showClient ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              !contract && "cursor-not-allowed opacity-50")}>
+            Client · {clientCount}
+          </button>
+          <button type="button" onClick={() => setView("internal")}
+            className={cn("rounded-[calc(var(--radius)-2px)] px-3 py-1 text-xs",
+              !showClient ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
+            Internal · {internalCount}
+          </button>
+        </div>
+        <Button size="sm" variant="outline" className="ml-auto shrink-0" onClick={download}>
+          Download {showClient ? "client" : "internal"} list
+        </Button>
       </div>
+      <p className="mb-3 text-sm text-muted-foreground">
+        {showClient
+          ? `Exactly what the ${contract?.status === "Draft" ? "draft contract" : contract?.status === "Signed" ? "contract the client signed" : "contract"} lists — this is the one you walk through with the client. `
+          : "The FF&E list in full, including anything bought but never sold to the client. This is ours, not the client's. "}
+        {!contract && "No contract on this project yet, so there is no client list. "}
+        {missing === 0
+          ? "Everything is accounted for."
+          : `${missing} item${missing === 1 ? "" : "s"} still to check. Tick what is in the unit; anything you can't tick becomes a snag on the list above.`}
+      </p>
       <div className="space-y-4">
         {rooms.map((roomKey) => {
           const extra = roomKey.startsWith("1|");
@@ -517,7 +549,7 @@ const InventoryCheck = ({ project }: { project: Project }) => {
             <section key={roomKey}>
               <h4 className="mb-1 text-[11px] uppercase tracking-[0.2em] text-primary">
                 {room} · {okRoom} of {inRoom.length}
-                {extra && <span className="ml-2 normal-case tracking-normal text-muted-foreground">also in the unit, not on the contract</span>}
+                {extra && <span className="ml-2 normal-case tracking-normal text-muted-foreground">internal — bought, not sold to the client</span>}
               </h4>
               <ul className="divide-y divide-border">
                 {inRoom.map((i) => {
@@ -535,7 +567,7 @@ const InventoryCheck = ({ project }: { project: Project }) => {
                         <label htmlFor={`inv-${i.key}`} className="min-w-0 flex-1 text-sm">
                           <span className={cn(c?.present && "text-muted-foreground line-through")}>{i.item}</span>
                           <span className="text-muted-foreground"> × {qty}</span>
-                          {!i.extra && !i.itemId && (
+                          {showClient && !i.itemId && (
                             <span className="ml-2 text-xs text-warning">not on the FF&amp;E list — nothing was bought for this line</span>
                           )}
                           {snag && (

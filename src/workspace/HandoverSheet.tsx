@@ -99,19 +99,25 @@ const Box = ({ on }: { on: boolean }) => (
   </span>
 );
 
-const Foot = ({ facts, n }: { facts: SheetFacts; n: number }) => (
+const Foot = ({ facts, n, internal }: { facts: SheetFacts; n: number; internal?: boolean }) => (
   <div style={{
     position: "absolute", left: PAD, right: PAD, bottom: 30, display: "flex",
     justifyContent: "space-between", fontSize: 9, color: "var(--pp-muted)",
     borderTop: "1px solid var(--pp-line)", paddingTop: 10,
   }}>
-    <span>Aziza Home · Handover &amp; snagging checklist · {facts.client} · {facts.code}</span>
+    <span>
+      {internal && <b style={{ color: "var(--pp-olive)" }}>INTERNAL COPY · </b>}
+      Aziza Home · Handover &amp; snagging checklist · {facts.client} · {facts.code}
+    </span>
     <span>{n}</span>
   </div>
 );
 
-export const HandoverSheet = ({ facts, rows, source }: {
+export const HandoverSheet = ({ facts, rows, source, internal = false }: {
   facts: SheetFacts; rows: SheetRow[]; source: string;
+  /** The internal copy carries the whole FF&E list, including what was never sold. Say so on every
+   *  page: the two sheets look alike and must never be handed over by mistake. */
+  internal?: boolean;
 }) => {
   const pages = paginate(rows);
   const done = rows.filter((r) => r.present).length;
@@ -132,7 +138,9 @@ export const HandoverSheet = ({ facts, rows, source }: {
                 Handover &amp; snagging checklist
               </h1>
               <p style={{ margin: "7px 0 0", fontSize: 11, color: "var(--pp-muted)" }}>
-                Every item on the {source}, checked in the unit
+                {internal
+                  ? "Our own copy — the full FF&E list, including anything never sold to the client"
+                  : `Every item on the ${source}, checked in the unit`}
               </p>
               <div style={{ borderTop: "1px solid var(--pp-olive)", margin: "16px 0 14px" }} />
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 26 }}>
@@ -206,7 +214,7 @@ export const HandoverSheet = ({ facts, rows, source }: {
               ))}
             </div>
           )}
-          <Foot facts={facts} n={p + 1} />
+          <Foot facts={facts} n={p + 1} internal={internal} />
         </div>
       ))}
     </div>
