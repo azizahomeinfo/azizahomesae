@@ -70,3 +70,17 @@
 - A package lead with an open simplify request (budget feedback from sales) becomes a full design package for the designer (2026-10-29): `DesignPackage` shows Renders + FF&E (`pkgOnly` is false while `ws_simplify_brief` returns a row), the designer may Start V1, and renders are OPTIONAL. Her "Submit to GM" (and the FF&E tab's package Resubmit) is the same `ws_submit_package_ffe`, which now also shares the latest Draft version that has images straight to Accepted under `ws.package_design` (the only non-sales/GM path in `ws_design_guard`) and puts the brief back to Design Approved under `ws.package_brief` — there is no sales design review on a package lead. The package proposal then takes the GM's quote AND the Accepted design as design pages (`applyDesign`, catalog cover kept) — automatically for drafts on a fresh quote.
 - The GM's quote on a package lead also shares the designer's latest Draft design that has images (trigger `ffe_costings_package_design` → `ws_package_quote_shares_design_trg`, same `ws.package_design`/`ws.package_brief` flags) — on H (2026-10-29) the FF&E was already with the GM, so the renders were never submitted and the proposal kept the catalog pages. A Draft package proposal then saves the newly Accepted design automatically (`freshDesign` in the follow effect), not only on a fresh quote.
 - Package proposals are versioned, not overwritten (2026-10-29, Veronica on H: "version 1 and version 2, instead of overlapping every single version on top of the previous version"). A fresh GM quote or a newly approved redesign creates the NEXT version from the latest one (`create`, follow effect in `ProposalDoc`); the earlier version keeps its price, items and pages. A redesign version's design pages REPLACE the catalog pages and cover (`packageRedesign`). Only during an open costing round does the latest Draft still take the designer's FF&E edits in place. The revision picker shows each version's price and "new design" so sales choose which to send.
+
+- **Default purchase links live in `ffe_price_book.product_url`** (added 2026-12-03). A standard
+  holiday-home item is bought from the same place every time, so the link belongs to the item, not to
+  one project's list (Veronica: "we put this link as the default to reduce the designer's workload, so
+  she doesn't need to put the same link again and again"). Seeded from Adam Michael / AZ-2646, whose
+  kitchen, appliance, DTCM and laundry lines were fully linked: 52 defaults, keyed `(room_class, item)`
+  exactly like the cost. `ws_ffe_link(room, item)` reads it the way `ws_ffe_price` reads the cost, and
+  `ws_seed_ffe_from_brief` now sets `product_url` on insert, so a new list arrives pre-linked (43 of
+  George's 89). Furniture and decor are deliberately NOT defaulted - they change with the design. Match
+  is on the exact item name only: "Cutlery Set (16 pcs)" must not inherit the 24-piece link, and
+  "Samsung TV 55”" must not inherit the 65” one.
+  NOTE: this schema change was applied with the Lovable SQL tool and is deliberately NOT in
+  drizzle/migrations - Lovable re-runs migration files and the add-column would fail. If a later
+  Lovable migration fails because an object already exists, that is the cause.
