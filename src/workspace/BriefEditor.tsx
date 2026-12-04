@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -63,9 +63,31 @@ const TextF = ({ label, value, onChange, ro, type = "text", className }: {
   </Field>
 );
 
+/**
+ * Grows with what is typed. These boxes were three rows fixed, so a long requirement — the Special
+ * requirements field is often a room-by-room brief — showed its first three lines and hid the rest
+ * behind a scrollbar inside a short box, with no way to read it back (Veronica, 2026-12-04: "you can
+ * only see the top 1, 2, 3 rows"). Three rows stay the minimum, so short answers look unchanged.
+ */
+const AutoArea = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  // Layout effect, not effect: measure and set before paint so the box never flashes at the wrong
+  // height — including the first render of a brief that is already full of text.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
+  return (
+    <Textarea ref={ref} rows={3} value={value} className="resize-none overflow-hidden"
+      onChange={(e) => onChange(e.target.value)} />
+  );
+};
+
 const AreaF = ({ label, value, onChange, ro }: { label: string; value: string; onChange: (v: string) => void; ro: boolean }) => (
   <Field label={label} className="sm:col-span-2">
-    {ro ? <Ro v={value} /> : <Textarea rows={3} value={value} onChange={(e) => onChange(e.target.value)} />}
+    {ro ? <Ro v={value} /> : <AutoArea value={value} onChange={onChange} />}
   </Field>
 );
 
