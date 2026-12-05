@@ -26,6 +26,10 @@ export const FollowUp = ({ lead }: { lead: Lead }) => {
   );
 };
 
+/** Won, but never converted: it is not a project yet, so it is still the sales owner's to finish. */
+const notConverted = (l: { status: string; converted_project_id?: string | null }) =>
+  l.status === "Won" && !l.converted_project_id;
+
 const Leads = () => {
   const navigate = useNavigate();
   const { member } = useWorkspace();
@@ -45,7 +49,11 @@ const Leads = () => {
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return leads.filter((l) => {
-      if (tab === "active" && isClosed(l.status)) return false;
+      // A Won lead leaves Active because it becomes a project — but only if it actually did. Fouad was
+      // marked Won and never converted, so he vanished from the sales list AND was absent from
+      // Projects: marked won, nothing running, nowhere to be seen (Veronica, 2026-12-05: "how come it
+      // disappeared after won"). Won-without-a-project is unfinished business, so it stays in Active.
+      if (tab === "active" && isClosed(l.status) && !notConverted(l)) return false;
       if (tab === "due" && (isClosed(l.status) || !isDue(l.next_follow))) return false;
       if (tab === "won" && l.status !== "Won") return false;
       if (tab === "lost" && l.status !== "Lost") return false;
@@ -122,7 +130,12 @@ const Leads = () => {
                     <TableCell>{l.property ?? "—"}</TableCell>
                     <TableCell className="whitespace-nowrap">{l.location ?? "—"}</TableCell>
                     <TableCell className="whitespace-nowrap">{aed(budgets?.get(l.id) ?? null)}</TableCell>
-                    <TableCell><StatusPill status={l.status} /></TableCell>
+                    <TableCell>
+                      <StatusPill status={l.status} />
+                      {notConverted(l) && (
+                        <span className="ml-2 whitespace-nowrap text-xs text-warning">not a project yet</span>
+                      )}
+                    </TableCell>
                     <TableCell className="whitespace-nowrap"><FollowUp lead={l} /></TableCell>
                     <TableCell className="whitespace-nowrap">{(l.sales_id && nameOf.get(l.sales_id)) || "—"}</TableCell>
                   </TableRow>
@@ -142,7 +155,10 @@ const Leads = () => {
                     <p className="text-foreground truncate">{l.name}</p>
                     <p className="text-xs text-muted-foreground">{l.ref} · {l.location ?? "—"}</p>
                   </div>
-                  <StatusPill status={l.status} />
+                  <div className="shrink-0 text-right">
+                    <StatusPill status={l.status} />
+                    {notConverted(l) && <p className="mt-1 text-xs text-warning">not a project yet</p>}
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <span className="text-muted-foreground truncate">{l.property ?? "—"}</span>
