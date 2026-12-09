@@ -29,7 +29,7 @@ const Footer = () => {
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://www.linkedin.com/company/109441186/admin/page-posts/published/" 
+                  href="https://www.linkedin.com/company/109441186/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="w-11 h-11 rounded-full bg-primary-foreground/20 hover:bg-primary-foreground/30 flex items-center justify-center transition-colors"

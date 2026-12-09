@@ -56,7 +56,9 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
     ],
     "sameAs": [
       "https://www.instagram.com/azizahomeaes",
-      "https://www.facebook.com/azizahome"
+      "https://www.facebook.com/azizahome",
+      "https://www.linkedin.com/company/109441186/",
+      "https://in.pinterest.com/azizahomes/"
     ]
   };
 
@@ -112,7 +114,9 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
     ],
     "sameAs": [
       "https://www.instagram.com/azizahomeaes",
-      "https://www.facebook.com/azizahome"
+      "https://www.facebook.com/azizahome",
+      "https://www.linkedin.com/company/109441186/",
+      "https://in.pinterest.com/azizahomes/"
     ]
   };
 
@@ -393,9 +397,13 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
           {JSON.stringify(schema)}
         </script>
       ))}
-      <script type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </script>
+      {/* The site-wide FAQ belongs to the homepage only. Other pages carry their own FAQ, and two
+          FAQPage blocks on one page confuse search engines about which answers belong to it. */}
+      {location.pathname === "/" && (
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
+        </script>
+      )}
     </Helmet>
   );
 };
