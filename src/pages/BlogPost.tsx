@@ -19,6 +19,15 @@ const toIsoDate = (date: string) => {
   return isNaN(d.getTime()) ? date : d.toISOString().slice(0, 10);
 };
 
+// Meta descriptions: use the post's own description; otherwise strip the HTML first and then
+// cut at a word boundary. (Cutting first left half-open tags like `<h1 class="text-4x` behind.)
+const getMetaDescription = (article: { description?: string; content: string }) => {
+  if (article.description) return article.description;
+  const text = article.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (text.length <= 160) return text;
+  return text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+};
+
 const generateBlogStructuredData = (article: any, slug: string) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -39,7 +48,7 @@ const generateBlogStructuredData = (article: any, slug: string) => ({
       "url": "https://www.azizahomes.com/aziza-logo.png"
     }
   },
-  "description": article.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 160),
+  "description": getMetaDescription(article),
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": `https://www.azizahomes.com/blog/${slug}`
@@ -84,6 +93,7 @@ const BlogPost = () => {
   const articles = {
     "maximize-rental-roi-downtown-dubai": {
       title: "Maximize Your Annual Rental ROI in Downtown Dubai",
+      description: "How furnishing affects rental returns in Downtown Dubai: furnished vs unfurnished rents, package costs by layout, and simple payback maths for investors.",
       image: blogRentalRoi,
       date: "November 14, 2025",
       readTime: "9 min read",
@@ -383,8 +393,10 @@ const BlogPost = () => {
     },
     "top-7-interior-design-agencies-dubai": {
       title: "Top 7 Interior Design Agencies in Dubai",
+      description: "Seven interior design companies in Dubai and what each is best for, including Aziza Home's fixed-price turnkey apartment packages from AED 26,000.",
       image: blogTopAgencies,
       date: "November 4, 2025",
+      updated: "December 9, 2026",
       readTime: "8 min read",
       category: "Interior Design",
       content: `
@@ -392,19 +404,17 @@ const BlogPost = () => {
 
         <p>Whether your plans encompass constructing a very elaborate high-end residential estate, or create a state-of-the-art commercial environment for generations to come, or perhaps add even that touch of personal reflection into a hospitality venue, finding the right design partner becomes paramount because top agencies do not just beautify spaces; they are the experience architects, storyteller eloquent enough to forge spaces with usability and aspiration.</p>
 
-        <p>Listed below are the seven top agencies working in interior design that are changing Dubai's built environment, starting with one of the most reputable names in the business.</p>
+        <p><em>Disclosure: this list is published by Aziza Home, which appears in it. The order reflects fit for apartment investors who want a fixed-price, turnkey furnishing package, not overall size or awards.</em></p>
 
-        <h2>1. Aziza Homes</h2>
-        
-        <p>Aziza Homes leads the list of prime interior designing firms with warmth and dedication to excellence for innovation and client satisfaction. Aziza Homes embodies a perfect balance of modern design philosophy with classical elegance, creating spaces that appear both modern and timeless.</p>
+        <p>Listed below are seven interior design companies working in Dubai, starting with the one we know best.</p>
 
-        <p>Aziza Homes is differentiated in the marketplace through a holistic approach to interior design. Instead of relying upon a prescribed style, they deeply listen to the needs of clients, understand the individual context of each project, and develop tailored solutions in accordance with the particular vision and lifestyle of the client. Their portfolio ranges from luxury residences to high-end commercial spaces and sophisticated hospitality settings in Dubai and beyond.</p>
+        <h2>1. Aziza Home: best for fixed-price, turnkey apartment furnishing</h2>
 
-        <p>Driven by years of experience, the designers, project managers and craftspeople at Aziza Homes understand that great interiors are born out of great creative vision and brilliant execution. So, they will supervise the whole design process from conception until installation, ensuring continuity of care and very high detail orientation between each stage.</p>
+        <p>Aziza Home (azizahomes.com, founded 2022) is a Dubai interior design company that sells turnkey furnishing packages for apartments. Each package covers design, sourcing, delivery, building permits, installation and styling. Packages are priced by layout and tier: in October 2026 they started from AED 26,000 for an Essential studio and went up to AED 115,000 for a Luxury 3-bedroom, excluding VAT and appliances. The house style is Japandi, and there are six other themes. Most clients are investors and holiday-home owners furnishing new-handover units, often from abroad. Villas and townhouses are quoted per project.</p>
 
-        <p>The firm has acquired the ability to source rare materials, custom furniture and very unique decorative elements from which each client is free to become a partner of the very unique design solutions. An avant-garde, minimalist penthouse with sprawling views of Dubai Marina could very well become a classic-villa homage in Emirates Hills, yet Aziza Homes manages to bring out interiors beyond expectations and well beyond time.</p>
+        <p><strong>Not the right fit if:</strong> you need commercial or hospitality fit-out, structural renovation, or a showroom visit. Aziza Home is a service-area business with no showroom.</p>
 
-        <p>In addition, Aziza Homes designs beautiful, tangible spaces from nebulous ideas. A knack for superb craft execution is further supplemented by Aziza Homes' reputation for exceptional professionalism and responsiveness to the clients' needs.</p>
+        <p>Aziza Home is independent and not affiliated with Azizi Developments.</p>
 
         <h2>2. Bishop Design</h2>
 
@@ -432,8 +442,8 @@ const BlogPost = () => {
 
         <p>Zen Interiors specializes in creating calm, harmonious spaces inspired by minimalist and contemporary design principles. Their work is characterized by clean lines, neutral palettes, and thoughtful use of natural materials.</p>
 
-        <h2>Why Choose Aziza Homes for Your Interior Design Needs?</h2>
-        <p>Whether you're furnishing a luxury villa, preparing an investment property, or setting up your new home in Dubai, <a href="/services" style="color: hsl(var(--primary)); text-decoration: underline;">Aziza Homes offers comprehensive interior design and furnishing services</a> tailored to your specific needs. Our team combines creative excellence with efficient execution, delivering stunning results in just 10-15 business days.</p>
+        <h2>Why Choose Aziza Home for Your Apartment?</h2>
+        <p>Whether you're furnishing a luxury villa, preparing an investment property, or setting up your new home in Dubai, <a href="/services" style="color: hsl(var(--primary)); text-decoration: underline;">Aziza Home offers interior design and turnkey furnishing services</a> with one fixed price per package. A typical package takes 7–20 days from confirmation and building access, depending on package and layout.</p>
         
         <p>Ready to transform your space? <a href="/contact" style="color: hsl(var(--primary)); text-decoration: underline;">Get in touch with us today</a> to discuss your project, or explore our <a href="/packages" style="color: hsl(var(--primary)); text-decoration: underline;">furniture packages</a> designed for investors, expats, and homeowners.</p>
       `
@@ -595,6 +605,7 @@ const BlogPost = () => {
     },
     "maximize-holiday-home-roi-dubai-marina": {
       title: "Maximize Your Holiday Home ROI in Dubai Marina",
+      description: "Furnishing a Dubai Marina holiday home for short-term rental: what guests expect, package costs by layout, and how to estimate nightly-rate payback.",
       image: blogHolidayRoi,
       date: "November 14, 2025",
       readTime: "8 min read",
@@ -921,6 +932,7 @@ const BlogPost = () => {
     },
     "cost-to-furnish-apartment-dubai": {
       title: "How Much Does It Cost to Furnish an Apartment in Dubai? (2026 Price Guide)",
+      description: "What it costs to furnish a Dubai apartment in 2026: turnkey package prices from AED 26,000 (studio) to AED 115,000 (3BR luxury), plus DIY and rental options.",
       image: blogCostGuide,
       date: "July 10, 2026",
       readTime: "8 min read",
@@ -1070,6 +1082,7 @@ const BlogPost = () => {
     },
     "jvc-family-rental-furnishing-roi-guide": {
       title: "JVC Family Rental Furnishing: Maximize Your ROI with Long-Term Tenants",
+      description: "Furnishing a JVC apartment or townhouse for family tenants: durable layouts, package costs by size, and the rent uplift furnished units can achieve.",
       image: blogJvcFamily,
       date: "November 14, 2025",
       readTime: "7 min read",
@@ -1479,7 +1492,10 @@ const BlogPost = () => {
     }
   };
 
-  const article = slug ? articles[slug as keyof typeof articles] : null;
+  const article: {
+    title: string; image: string; date: string; updated?: string; description?: string;
+    readTime: string; category: string; content: string;
+  } | null = slug ? articles[slug as keyof typeof articles] ?? null : null;
 
   if (!article) {
     return (
@@ -1495,6 +1511,8 @@ const BlogPost = () => {
       </div>
     );
   }
+
+  const metaDescription = getMetaDescription(article);
 
   // Generate full image URL for social sharing
   const getImageUrl = (slug: string) => {
@@ -1514,7 +1532,7 @@ const BlogPost = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>{article.title} - Aziza Home Blog | Interior Design & Real Estate Dubai</title>
-        <meta name="description" content={article.content.substring(0, 160).replace(/<[^>]*>/g, '')} />
+        <meta name="description" content={metaDescription} />
         <meta name="keywords" content={`${article.category}, Dubai interior design, home furnishing, property investment, Aziza Home`} />
         <link rel="canonical" href={`https://www.azizahomes.com/blog/${slug}`} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1523,7 +1541,7 @@ const BlogPost = () => {
         {/* Open Graph Meta Tags */}
         <meta property="og:type" content="article" />
         <meta property="og:title" content={article.title} />
-        <meta property="og:description" content={article.content.substring(0, 160).replace(/<[^>]*>/g, '')} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={`https://www.azizahomes.com/blog/${slug}`} />
         <meta property="og:image" content={getImageUrl(slug || '')} />
         <meta property="og:image:width" content="1200" />
@@ -1533,7 +1551,7 @@ const BlogPost = () => {
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={article.title} />
-        <meta name="twitter:description" content={article.content.substring(0, 160).replace(/<[^>]*>/g, '')} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content={getImageUrl(slug || '')} />
         
         <script type="application/ld+json">
@@ -1585,6 +1603,9 @@ const BlogPost = () => {
                   <Calendar className="w-4 h-4" />
                   <span>{article.date}</span>
                 </div>
+                {article.updated && (
+                  <span>Updated {article.updated}</span>
+                )}
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
                   <span>{article.readTime}</span>
