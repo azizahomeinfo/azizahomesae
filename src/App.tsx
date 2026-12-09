@@ -20,6 +20,7 @@ import InvestorsFurnishingDubai from "./pages/InvestorsFurnishingDubai";
 import LocationFurnishing from "./pages/LocationFurnishing";
 import IntentFurnishing from "./pages/IntentFurnishing";
 import CaseStudy from "./pages/CaseStudy";
+import TurnkeyVsInteriorDesigner from "./pages/TurnkeyVsInteriorDesigner";
 import { lazy, Suspense } from "react";
 
 /**
@@ -74,6 +75,7 @@ const App = () => (
         <Route path="/furnishing/:slug" element={<LocationFurnishing />} />
         <Route path="/holiday-home-furnishing-dubai" element={<IntentFurnishing />} />
         <Route path="/villa-furnishing-dubai" element={<IntentFurnishing />} />
+        <Route path="/turnkey-vs-interior-designer-dubai" element={<TurnkeyVsInteriorDesigner />} />
         <Route path="/workspace/*" element={
           <Suspense fallback={null}><Workspace /></Suspense>
         } />

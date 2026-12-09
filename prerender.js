@@ -44,6 +44,7 @@ const routePriorities = {
   '/furnishing/jumeirah-lakes-towers': { priority: '0.9', changefreq: 'weekly' },
   '/holiday-home-furnishing-dubai': { priority: '0.9', changefreq: 'weekly' },
   '/villa-furnishing-dubai': { priority: '0.9', changefreq: 'weekly' },
+  '/turnkey-vs-interior-designer-dubai': { priority: '0.9', changefreq: 'monthly' },
   '/portfolio/palace-emaar-beachfront': { priority: '0.8', changefreq: 'monthly' }
 }
 
@@ -118,6 +119,7 @@ const routesToPrerender = [
   '/furnishing/jumeirah-lakes-towers',
   '/holiday-home-furnishing-dubai',
   '/villa-furnishing-dubai',
+  '/turnkey-vs-interior-designer-dubai',
   // Case studies (src/data/caseStudies.ts) — keep in sync
   '/portfolio/palace-emaar-beachfront'
   // Add specific product URLs here when you have them

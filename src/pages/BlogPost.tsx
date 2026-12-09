@@ -1067,6 +1067,8 @@ const BlogPost = () => {
             </div>
           </section>
 
+          <p class="max-w-3xl mx-auto text-muted-foreground">Weighing a package against hiring a designer, buying it yourself or renting furniture? See our <a href="/turnkey-vs-interior-designer-dubai" style="color: hsl(var(--primary)); text-decoration: underline;">side-by-side comparison with sourced market prices</a>.</p>
+
           <!-- CTA -->
           <section class="bg-secondary/30 border border-border rounded-lg p-8 max-w-3xl mx-auto text-center space-y-4">
             <h2 class="text-2xl font-bold text-foreground">Get an Exact Price for Your Apartment</h2>

@@ -114,6 +114,13 @@ const PackagesOverview = () => {
             <p className="text-xs text-muted-foreground/80 mt-3">
               Prices exclude VAT and appliances.
             </p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Not sure a package is right for you?{" "}
+              <Link to="/turnkey-vs-interior-designer-dubai" className="underline text-primary">
+                Compare turnkey, interior designer, DIY and rental
+              </Link>
+              .
+            </p>
           </div>
 
           {/* Room Type Selector */}
