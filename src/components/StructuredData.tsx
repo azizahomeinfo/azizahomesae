@@ -44,14 +44,6 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
         "email": "info@azizahomes.com",
         "areaServed": ["AE"],
         "availableLanguage": ["English", "Arabic"]
-      },
-      {
-        "@type": "ContactPoint",
-        "telephone": "+351-910-163-678",
-        "contactType": "Customer Service",
-        "email": "info@azizahomes.com",
-        "areaServed": ["PT"],
-        "availableLanguage": ["English", "Portuguese"]
       }
     ],
     "sameAs": [

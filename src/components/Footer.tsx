@@ -38,7 +38,7 @@ const Footer = () => {
                   <Linkedin className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://www.facebook.com/search/top?q=aziza%20home" 
+                  href="https://www.facebook.com/azizahome" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="w-11 h-11 rounded-full bg-primary-foreground/20 hover:bg-primary-foreground/30 flex items-center justify-center transition-colors"

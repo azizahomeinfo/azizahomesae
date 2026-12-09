@@ -232,6 +232,37 @@ const LocationFurnishing = () => {
         </div>
       </section>
 
+      {page.recentProjects && page.recentProjects.length > 0 && (
+        <section className="py-16 md:py-20 bg-secondary/30">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center">Our {page.areaName} Projects in 2026</h2>
+            <p className="text-muted-foreground text-center mb-8">
+              Real Aziza Home projects in {page.areaName} this year. Client details are kept private.
+            </p>
+            <div className="overflow-x-auto rounded-lg border border-border bg-background">
+              <table className="w-full text-sm md:text-base">
+                <thead className="bg-secondary/50">
+                  <tr>
+                    <th className="text-left p-4 font-semibold">Unit</th>
+                    <th className="text-left p-4 font-semibold">Purpose</th>
+                    <th className="text-left p-4 font-semibold">Started</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.recentProjects.map((p, i) => (
+                    <tr key={i} className="border-t border-border">
+                      <td className="p-4 font-medium">{p.unit}</td>
+                      <td className="p-4 text-muted-foreground">{p.purpose ?? "Not stated"}</td>
+                      <td className="p-4 text-muted-foreground">{p.started}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
       <MarketFacts place={page.areaName} />
 
       {/* Process */}

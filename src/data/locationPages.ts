@@ -47,6 +47,11 @@ export interface LocationPageData {
   nearby: string[];
   /** Optional related blog post for deeper interlinking */
   relatedBlog?: { title: string; href: string };
+  /**
+   * Real Aziza projects in this area, from the workspace projects table. Anonymised on purpose:
+   * unit type, purpose and start month only, never client names, buildings or unit numbers.
+   */
+  recentProjects?: { unit: string; purpose?: string; started: string }[];
 }
 
 export const locationPages: LocationPageData[] = [
@@ -156,6 +161,10 @@ export const locationPages: LocationPageData[] = [
       "South Ridge",
       "Opera Grand",
     ],
+    recentProjects: [
+      { unit: "3-bedroom + maid", started: "November 2026" },
+      { unit: "Apartment", purpose: "Owner's home", started: "December 2026" },
+    ],
     faqs: [
       {
         q: "What does it cost to furnish a Downtown Dubai apartment?",
@@ -221,6 +230,10 @@ export const locationPages: LocationPageData[] = [
       "Bay Square",
       "The Sterling",
     ],
+    recentProjects: [
+      { unit: "1-bedroom", purpose: "Owner's home", started: "October 2026" },
+      { unit: "2-bedroom + 1", started: "November 2026" },
+    ],
     faqs: [
       {
         q: "Is it worth furnishing a studio in Business Bay?",
@@ -285,6 +298,9 @@ export const locationPages: LocationPageData[] = [
       "Binghatti Crest",
       "Oxford Residence",
       "JVC townhouse districts 10–16",
+    ],
+    recentProjects: [
+      { unit: "1-bedroom", purpose: "Owner's home", started: "December 2026" },
     ],
     faqs: [
       {
@@ -416,6 +432,10 @@ export const locationPages: LocationPageData[] = [
       "Maple townhouses",
       "Sidra & Golf Place villas",
     ],
+    recentProjects: [
+      { unit: "4-bedroom + maid", purpose: "Owner's home", started: "October 2026" },
+      { unit: "2-bedroom", started: "December 2026" },
+    ],
     faqs: [
       {
         q: "Do you furnish brand-new handover units in Dubai Hills?",
@@ -480,6 +500,9 @@ export const locationPages: LocationPageData[] = [
       "Laurel",
       "Erin",
       "Myrtle",
+    ],
+    recentProjects: [
+      { unit: "3-bedroom", purpose: "Long-term rental", started: "December 2026" },
     ],
     faqs: [
       {
@@ -603,6 +626,9 @@ export const locationPages: LocationPageData[] = [
       "Creek Palace",
       "Address Harbour Point",
       "Creek Gate",
+    ],
+    recentProjects: [
+      { unit: "1-bedroom", started: "November 2026" },
     ],
     faqs: [
       {
@@ -791,6 +817,10 @@ export const locationPages: LocationPageData[] = [
       "District One Residences",
       "Wilton Terraces",
       "The Polo Residence",
+    ],
+    recentProjects: [
+      { unit: "1-bedroom", purpose: "Holiday home", started: "November 2026" },
+      { unit: "1-bedroom", started: "November 2026" },
     ],
     faqs: [
       {
