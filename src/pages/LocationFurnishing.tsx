@@ -1,4 +1,5 @@
 import { ArrowRight, Check, MessageCircle, MapPin, Users, Clock, Send, Palette, Package, Sparkles, Building2 } from "lucide-react";
+import MarketFacts from "@/components/MarketFacts";
 import { useParams, Link, Navigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -230,6 +231,8 @@ const LocationFurnishing = () => {
           </div>
         </div>
       </section>
+
+      <MarketFacts place={page.areaName} />
 
       {/* Process */}
       <section className="py-16 md:py-20 bg-secondary/30">

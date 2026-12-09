@@ -1,4 +1,5 @@
 import { ArrowRight, Check, MessageCircle, MapPin, Users, Clock } from "lucide-react";
+import MarketFacts from "@/components/MarketFacts";
 import { useLocation, Link, Navigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -219,6 +220,8 @@ const IntentFurnishing = () => {
           </div>
         </section>
       )}
+
+      {page.path === "/holiday-home-furnishing-dubai" && <MarketFacts holidayHome />}
 
       {/* FAQ */}
       <section className="py-16 md:py-20">
