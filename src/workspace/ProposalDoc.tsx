@@ -405,6 +405,32 @@ const ProposalDoc = () => {
       toast.success(`Saved as revision V${nextVersion}`);
     } catch (e) { toast.error(errMsg(e, "Could not save revision")); }
   };
+  /**
+   * A Sent proposal cannot be edited, and rightly so — it is with the client. But that left an approved
+   * price with nowhere to go: "GM already gave discount but new proposal still old price" (Ceaser,
+   * 2026-12-11). This opens the next version as a Draft with the approved price already in it, so the
+   * approval lands in a document in one step instead of four.
+   */
+  const reviseAtPrice = async (label: string, price: number) => {
+    if (!current) return;
+    const idx = current.investment.options.findIndex((o) => o.label === label);
+    if (idx < 0) { toast.error(`${label} is not an option on this proposal.`); return; }
+    const doc: ProposalDocument = {
+      ...current,
+      // Cleared on purpose: a new revision has not been finalised, so it must be before it can be sent.
+      finalAt: null,
+      investment: {
+        ...current.investment,
+        options: current.investment.options.map((o, j) => (j === idx ? { ...o, amount: price } : o)),
+      },
+    };
+    try {
+      const nextVersion = proposals.reduce((m, p) => Math.max(m, p.version), 0) + 1;
+      const id = await create.mutateAsync({ leadId: lead.id, doc, by: member.user_id, nextVersion });
+      synced.current = id; setSelectedId(id); setDraft(null); setNotices([]);
+      toast.success(`V${nextVersion} created at AED ${price.toLocaleString()} — finalise and send it`);
+    } catch (e) { toast.error(errMsg(e, "Could not create the revision")); }
+  };
   const generate = async () => {
     try {
       const doc = buildDocument({ lead: { ...lead, budget: leadBudget }, design: design ?? null, quote, groups: groups ?? [] });
@@ -972,6 +998,12 @@ const ProposalDoc = () => {
                         {editable && idx >= 0 && !applied && (
                           <Button type="button" size="sm" className="ml-2 h-7"
                             onClick={() => setInv({ options: d.investment.options.map((o, j) => (j === idx ? { ...o, amount: gmPrice } : o)) })}>Use this price</Button>
+                        )}
+                        {!editable && canEdit && idx >= 0 && !applied && (
+                          <Button type="button" size="sm" className="ml-2 h-7" disabled={create.isPending}
+                            onClick={() => reviseAtPrice(lastDecided.option_label, gmPrice)}>
+                            New revision at {gmPrice.toLocaleString()}
+                          </Button>
                         )}
                         {applied && <span className="text-muted-foreground"> · in the proposal</span>}
                         {lastDecided.gm_note && <span className="block text-muted-foreground">GM: {lastDecided.gm_note}</span>}</>;
