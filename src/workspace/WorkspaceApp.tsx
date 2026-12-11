@@ -19,6 +19,7 @@ import Settings from "./pages/Settings";
 import Suppliers from "./pages/Suppliers";
 import Guide from "./pages/Guide";
 import Reports from "./pages/Reports";
+import Costs from "./pages/Costs";
 import ProposalDoc from "./ProposalDoc";
 import ContractDoc from "./ContractDoc";
 import { UpdateNotice } from "./UpdateNotice";
@@ -62,6 +63,8 @@ const Gate = () => {
         <Route path="proposals/:leadId" element={<Guard page="proposals" member={member}><ProposalDoc /></Guard>} />
         <Route path="contracts/:leadId" element={<Guard page="contracts" member={member}><ContractDoc /></Guard>} />
         <Route path="reports" element={<Guard page="reports" member={member}><Reports /></Guard>} />
+        <Route path="costs" element={<Guard page="costs" member={member}><Costs /></Guard>} />
+        <Route path="costs/:leadId" element={<Guard page="costs" member={member}><Costs /></Guard>} />
         <Route path="projects" element={<Guard page="projects" member={member}><Projects /></Guard>} />
         <Route path="projects/:code" element={<Guard page="projects" member={member}><ProjectDetail /></Guard>} />
         <Route path="tasks" element={<Guard page="tasks" member={member}><Tasks /></Guard>} />
