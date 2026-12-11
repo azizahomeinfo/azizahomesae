@@ -14,6 +14,7 @@ import { contractFromProposal } from "./contractModel";
 import { RedesignDialog, RedesignStatus } from "./RedesignRequest";
 import { NewProposalDialog } from "./NewProposalDialog";
 import { PackageCostCheck } from "./PackageCostCheck";
+import { DiscountCostCheck } from "./DiscountCostCheck";
 import { docFileName, printAs } from "./printAs";
 import { buildPackageDocument, isCatalogPath, packageLayoutFor, packagePrice, setPackageTiers, TIERS, tierLabel, tierOfLabel, type PackageChoice, type Tier } from "./packageCatalog";
 import { leadOwner, useCosting } from "./ffeQueries";
@@ -845,6 +846,12 @@ const ProposalDoc = () => {
                     listPrice={Number(baseOptions.find((o) => o.label === open.option_label)?.amount ?? open.quoted_amount)} />
                 )}
                 {!isGm && isPackage && <p className="text-xs text-muted-foreground">The GM is checking the item list against cost and will send back a final price.</p>}
+                {/* The costed FF&E list behind the price: a design proposal used to show the GM the ask
+                    and nothing to judge it by. */}
+                {isGm && !isPackage && (
+                  <DiscountCostCheck leadId={leadId} request={open}
+                    counter={counter.trim() && Number(counter) > 0 ? Number(counter) : null} />
+                )}
                 {isGm && !isPackage && (
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-end gap-2">
