@@ -18,11 +18,11 @@ const aed = (n: number) => `AED ${Math.round(n).toLocaleString()}`;
 const MIN_MARGIN = 0.2;
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
-export const DiscountCostCheck = ({ leadId, request, counter }: {
+export const DiscountCostCheck = ({ leadId, request, price }: {
   leadId: string;
   request: DiscountRequest;
-  /** What the GM is typing into "approve a different amount", so the margin follows the keystrokes. */
-  counter?: number | null;
+  /** The client PRICE the GM is typing, so the margin follows the keystrokes. */
+  price?: number | null;
 }) => {
   const { data: rows = [], isLoading } = useFfeItems(leadOwner(leadId), true);
   const [open, setOpen] = useState(false);
@@ -43,7 +43,7 @@ export const DiscountCostCheck = ({ leadId, request, counter }: {
 
   const quoted = Number(request.quoted_amount) || 0;
   const asked = quoted - Number(request.requested_discount || 0);
-  const decided = counter && counter > 0 ? quoted - counter : null;
+  const decided = price && price > 0 ? price : null;
   const marginAt = (price: number) => (price > 0 ? (price - cost) / price : 0);
   const row = (label: string, price: number, strong = false) => {
     const m = marginAt(price);

@@ -490,6 +490,21 @@ const ProposalDoc = () => {
     setStatus.mutate({ id: row.id, leadId: lead.id, status: "Accepted", acceptedOption: { index: i, label: o.label, desc: o.desc, amount: Number(o.amount) || 0 } }, {
       onSuccess: () => {
         toast.success(`Marked Accepted · ${o.label}`); setPicking(null);
+        // The document still listed every option the client was offered, so an accepted proposal kept
+        // showing the package they turned down (Ceaser, 2026-12-11). Offer to keep only the one they
+        // chose — offered, not automatic, because the document may already be with the client.
+        if (opts.length > 1 && editable) {
+          toast("Keep only " + o.label + " in the document?", {
+            duration: 12000,
+            action: {
+              label: "Keep only this",
+              onClick: () => {
+                setInv({ options: [{ label: o.label, desc: o.desc, amount: Number(o.amount) || 0 }] });
+                toast.success(`${o.label} is the only option now — save the proposal to keep it`);
+              },
+            },
+          });
+        }
         // A draft contract made from an older proposal follows the newly accepted one (price, option, items).
         const c = leadContracts[0];
         const older = c && c.proposal_id && c.proposal_id !== row.id && (proposals.find((p) => p.id === c.proposal_id)?.version ?? 0) < row.version;
@@ -850,14 +865,21 @@ const ProposalDoc = () => {
                     and nothing to judge it by. */}
                 {isGm && !isPackage && (
                   <DiscountCostCheck leadId={leadId} request={open}
-                    counter={counter.trim() && Number(counter) > 0 ? Number(counter) : null} />
+                    price={counter.trim() && Number(counter) > 0 ? Number(counter) : null} />
                 )}
                 {isGm && !isPackage && (
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-end gap-2">
+                      {/* A FINAL PRICE, not a discount. The old field asked for "a different amount" with
+                          the requested DISCOUNT as its placeholder, so "I'll do it for 32,500" was
+                          entered as 32,500 OFF a 33,500 quote — a client price of AED 1,000 (Ceaser,
+                          2026-12-11). A GM decides in prices, so the field now takes one. */}
                       <label className="space-y-1">
-                        <span className="block text-xs text-muted-foreground">Approve a different amount (optional)</span>
-                        <Input inputMode="decimal" className="h-8 w-36" placeholder={String(open.requested_discount)}
+                        <span className="block text-xs text-muted-foreground">
+                          Approve a different price (optional) — asked for {(Number(open.quoted_amount) - Number(open.requested_discount)).toLocaleString()}
+                        </span>
+                        <Input inputMode="decimal" className="h-8 w-36"
+                          placeholder={String(Number(open.quoted_amount) - Number(open.requested_discount))}
                           value={counter} onChange={(e) => setCounter(e.target.value)} />
                       </label>
                       <Input className="h-8 w-full sm:w-56" placeholder="Note back to sales (optional)"
@@ -866,14 +888,19 @@ const ProposalDoc = () => {
                     <div className="flex flex-wrap gap-2">
                       <Button type="button" size="sm" disabled={decideDiscount.isPending}
                         onClick={async () => {
-                          const amt = counter.trim() ? Number(counter) : null;
-                          if (counter.trim() && !(amt! > 0)) { toast.error("Enter a number greater than zero"); return; }
+                          // counter is the client PRICE; the record stores the discount off the quote.
+                          const price = counter.trim() ? Number(counter) : null;
+                          if (counter.trim() && !(price! > 0)) { toast.error("Enter a price greater than zero"); return; }
+                          if (price != null && price > Number(open.quoted_amount)) {
+                            toast.error(`That is above the quoted ${Number(open.quoted_amount).toLocaleString()} — enter the price the client pays.`); return;
+                          }
+                          const amt = price == null ? null : Number(open.quoted_amount) - price;
                           try {
                             await decideDiscount.mutateAsync({ id: open.id, leadId, approve: true, amount: amt, note: gmNote });
                             setCounter(""); setGmNote(""); toast.success("Discount approved");
                           } catch (e) { toast.error(e instanceof Error ? e.message : "Could not approve"); }
                         }}>
-                        {counter.trim() ? `Approve ${Number(counter).toLocaleString()} instead` : "Approve"}
+                        {counter.trim() ? `Approve at ${Number(counter).toLocaleString()}` : "Approve"}
                       </Button>
                       <Button type="button" size="sm" variant="outline" disabled={decideDiscount.isPending}
                         onClick={async () => {
@@ -931,11 +958,26 @@ const ProposalDoc = () => {
                         {applied && <span className="text-muted-foreground"> · in the proposal</span>}</>;
                     })()
                   : lastDecided.status === "Approved"
-                  ? <>Approved: {Number(lastDecided.approved_discount).toLocaleString()} off {lastDecided.option_label}
-                      {Number(lastDecided.approved_discount) !== Number(lastDecided.requested_discount) &&
-                        <> (asked for {Number(lastDecided.requested_discount).toLocaleString()})</>}</>
-                  : <>Declined: {Number(lastDecided.requested_discount).toLocaleString()} off {lastDecided.option_label}</>}
-                {lastDecided.gm_note && <> — {lastDecided.gm_note}</>}
+                  ? (() => {
+                      /* A design proposal used to show only "N off" and never put the price in the
+                         document, so an approved discount quietly changed nothing and the client kept
+                         seeing the old price (Ceaser, 2026-12-11). Packages had "Use this price" from
+                         the start; design proposals get the same. */
+                      const gmPrice = Number(lastDecided.quoted_amount) - Number(lastDecided.approved_discount);
+                      const idx = d.investment.options.findIndex((o) => o.label === lastDecided.option_label);
+                      const applied = idx >= 0 && Number(d.investment.options[idx].amount) === gmPrice;
+                      return <>GM&rsquo;s approved price for {lastDecided.option_label}: <b>AED {gmPrice.toLocaleString()}</b> excl. VAT
+                        {Number(lastDecided.approved_discount) !== Number(lastDecided.requested_discount) &&
+                          <span className="text-muted-foreground"> (asked for {(Number(lastDecided.quoted_amount) - Number(lastDecided.requested_discount)).toLocaleString()})</span>}
+                        {editable && idx >= 0 && !applied && (
+                          <Button type="button" size="sm" className="ml-2 h-7"
+                            onClick={() => setInv({ options: d.investment.options.map((o, j) => (j === idx ? { ...o, amount: gmPrice } : o)) })}>Use this price</Button>
+                        )}
+                        {applied && <span className="text-muted-foreground"> · in the proposal</span>}
+                        {lastDecided.gm_note && <span className="block text-muted-foreground">GM: {lastDecided.gm_note}</span>}</>;
+                    })()
+                  : <>Declined: the price stays at {Number(lastDecided.quoted_amount).toLocaleString()} for {lastDecided.option_label}
+                      {lastDecided.gm_note && <> — {lastDecided.gm_note}</>}</>}
               </p>
             )}
 
