@@ -84,3 +84,14 @@
   NOTE: this schema change was applied with the Lovable SQL tool and is deliberately NOT in
   drizzle/migrations - Lovable re-runs migration files and the add-column would fail. If a later
   Lovable migration fails because an object already exists, that is the cause.
+
+- **The GM cost page** (`/workspace/costs`, added 2026-12-11) answers "what does this job cost us and
+  what did we quote", so a discount can be judged without leaving the proposal. It lists every lead
+  with a costed list and opens onto the SAME `FfeSheet` the designer uses, so an edited cost is edited
+  everywhere. The floor shown is cost / 0.8 — the lowest price that still clears 20%.
+  GM-only three times over: `costs` is gm in `PAGES_BY_ROLE`, `ws_cost_overview()` has
+  `where public.is_gm(auth.uid())` so it returns nothing to anyone else rather than filtering, and
+  `ffe_item_costs` is hidden from sales by RLS (`can_see_costs_item`). The same reasoning covers
+  `DiscountCostCheck`, which puts cost and margin beside a discount request on a design proposal.
+  NOTE: `ws_cost_overview` was applied with the Lovable SQL tool and is deliberately NOT in
+  drizzle/migrations — Lovable re-runs those files.
