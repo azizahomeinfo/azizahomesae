@@ -29,7 +29,7 @@ import { Label } from "@/components/ui/label";
 import { shortDate } from "./format";
 import {
   CATEGORIES, CONTRACT_UNIT_TYPES, EMIRATES, SIGNATURE_COPY, bankFor, emirateOf, footerLeft, sellerFor, USE_TYPES, aedWhole, buildContract, contractFromProposal, contractMoney, sectionsAsGroups, fillClause, makeSection,
-  newClause, newItem, paymentSentence, preflight, priceSentence, projectLabel, standardClauses, templateFor,
+  middleWhen, newClause, newItem, paymentSentence, preflight, priceSentence, projectLabel, standardClauses, templateFor,
   type Clause, type ContractDocument, type CSection,
 } from "./contractModel";
 
@@ -174,7 +174,7 @@ export const contractBlocks = (d: ContractDocument): ContractBlock[] => {
           <div className="ctr-strip">
             <div><span className="ctr-label">Total incl. VAT</span><b>{aedWhole(m.total)}</b></div>
             <div><span className="ctr-label">{m.dep}% on signing</span><b>{aedWhole(m.depA)}</b></div>
-            {m.del > 0 && <div><span className="ctr-label">{m.del}% on delivery</span><b>{aedWhole(m.delA)}</b></div>}
+            {m.del > 0 && <div><span className="ctr-label">{m.del}% {middleWhen(d)}</span><b>{aedWhole(m.delA)}</b></div>}
             <div><span className="ctr-label">{m.bal}% on handover</span><b>{aedWhole(m.balA)}</b></div>
           </div>
         </div>);
@@ -775,6 +775,12 @@ const ContractDoc = () => {
                 onChange={(e) => { const dep = Math.min(100, Math.max(0, Number(e.target.value) || 0)); change({ deposit: dep, delivery: Math.min(d.delivery, 100 - dep) }); }} /></Field>
               <Field label="Delivery %"><Input type="number" min={0} max={100 - m.dep} disabled={dis} value={d.delivery}
                 onChange={(e) => change({ delivery: Math.min(100 - m.dep, Math.max(0, Number(e.target.value) || 0)) })} /></Field>
+              {m.del > 0 && (
+                <Field label="Middle instalment due">
+                  <Input disabled={dis} value={d.deliveryWhen ?? ""} placeholder="on delivery"
+                    onChange={(e) => change({ deliveryWhen: e.target.value })} />
+                </Field>
+              )}
               <Field label="Handover %"><Input readOnly disabled value={m.bal} aria-label="Handover percent (remainder)" /></Field>
             </div>
             <p className="text-xs text-muted-foreground tabular-nums">Total {aedWhole(m.total)} = {aedWhole(m.depA)} + {aedWhole(m.delA)} + {aedWhole(m.balA)}</p>

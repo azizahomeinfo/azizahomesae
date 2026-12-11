@@ -25,6 +25,12 @@ export interface ContractDocument {
   date: string; deliveryDays: string;
   vatCharged: boolean; subtotal: number;
   deposit: number; delivery: number;
+  /**
+   * When the middle instalment falls due. The schedule was always three stages, but the middle one was
+   * hard-wired to "on delivery"; Ceaser's terms are 50% up front, 30% a week later, 20% on handover,
+   * and a contract must say what was agreed (Veronica, 2026-12-11). Empty keeps "on delivery".
+   */
+  deliveryWhen?: string | null;
   optionLabel: string | null;
   sections: CSection[];
   /** GM quotation version the price came from (re-quotes after item changes move it on). */
@@ -201,10 +207,12 @@ export const priceSentence = (d: ContractDocument) => {
     ? `The Seller agrees to sell the Goods to the Buyer for a total amount of ${aedWhole(m.subtotal)} + 5% VAT (${aedWhole(m.vat)}) = ${aedWhole(m.total)}.`
     : `The Seller agrees to sell the Goods to the Buyer for a total amount of ${aedWhole(m.total)}; the 5% VAT is waived by the Seller.`;
 };
+/** When the middle instalment is due. Defaults to the original wording so every existing contract reads the same. */
+export const middleWhen = (d: ContractDocument) => d.deliveryWhen?.trim() || "on delivery";
 export const paymentSentence = (d: ContractDocument) => {
   const m = contractMoney(d);
   return m.del > 0
-    ? `${m.dep}% of that amount, ${aedWhole(m.depA)}, shall be paid as downpayment on signing; ${m.del}%, ${aedWhole(m.delA)}, on delivery; and the remaining ${m.bal}%, ${aedWhole(m.balA)}, on handover.`
+    ? `${m.dep}% of that amount, ${aedWhole(m.depA)}, shall be paid as downpayment on signing; ${m.del}%, ${aedWhole(m.delA)}, ${middleWhen(d)}; and the remaining ${m.bal}%, ${aedWhole(m.balA)}, on handover.`
     : `${m.dep}% of that amount, ${aedWhole(m.depA)}, shall be paid as downpayment on signing; the Buyer shall pay the remaining ${m.bal}%, ${aedWhole(m.balA)}, on handover.`;
 };
 export const fillClause = (body: string, d: ContractDocument) =>
