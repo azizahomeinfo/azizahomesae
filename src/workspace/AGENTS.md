@@ -107,6 +107,9 @@
   INVOKER on purpose: a salesperson gets their own leads, the GM everyone's, by the same RLS as the
   list. The Needs-attention tab, the dashboard and the morning email all read it, so they cannot
   disagree. `ws_lead_timeline(lead)` merges the log with brief/design/proposal/contract milestones.
+  Every date here is Dubai's, never UTC's: `(ts at time zone 'Asia/Dubai')::date`. A call logged at
+  00:02 Dubai is still yesterday in UTC, and the lead page showed the entry as today while its own
+  Last contact said yesterday (caught in testing, 2026-12-14).
   Two daily pg_cron jobs at 04:00/04:05 UTC (08:00 Dubai): `ws_notify_lead_followups()` writes the
   in-app notifications (deduped per reason: a due follow-up daily, "gone quiet" weekly), and
   `ws_send_lead_digest()` emails each salesperson their own list plus the GM a summary. The email
