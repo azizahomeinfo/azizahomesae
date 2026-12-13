@@ -24,6 +24,7 @@ import { aed, shortDate } from "../format";
 import StatusPill from "../StatusPill";
 import LeadForm from "../LeadForm";
 import CommentThread from "../CommentThread";
+import LeadTimeline from "../LeadTimeline";
 import { FollowUp } from "./Leads";
 import ConvertProject from "../ConvertProject";
 import DeleteLead from "../DeleteLead";
@@ -107,6 +108,12 @@ const LeadDetail = () => {
     }
   };
 
+  /** One button for "this one is real": qualify it, then open the brief that a designer works from. */
+  const qualifyAndBrief = async () => {
+    if (status === "New Lead" || status === "Contacted") await setStatus("Qualified");
+    await startBrief();
+  };
+
   const startBrief = async () => {
     if (!member) return;
     try {
@@ -173,6 +180,8 @@ const LeadDetail = () => {
         </div>
       </section>
 
+      <LeadTimeline lead={lead} />
+
       <section className="rounded-[var(--radius)] border border-primary/40 bg-card p-4 md:p-6 space-y-4">
         <p className="text-[11px] uppercase tracking-[0.25em] text-primary">Next step</p>
         {/* A proposal no longer waits for a design: sales can make one from a package at any stage. */}
@@ -215,6 +224,18 @@ const LeadDetail = () => {
             ) : (
               <span className="text-xs text-muted-foreground">The sales owner starts the brief.</span>
             )}
+          </div>
+        ) : canStartBrief ? (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <p className="text-foreground">Serious enough for a design?</p>
+              <p className="text-sm text-muted-foreground">
+                Qualifies the lead and opens the requirement brief — the only route to a designer.
+              </p>
+            </div>
+            <Button onClick={qualifyAndBrief} disabled={createBrief.isPending || update.isPending}>
+              {createBrief.isPending ? "Starting…" : "Serious — start the brief"}
+            </Button>
           </div>
         ) : (
           <p className="text-sm text-foreground">{LEAD_STATUS_HELP[status]}</p>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,8 +12,12 @@ import { isClosed } from "../constants";
 import { aed, isDue, shortDate } from "../format";
 import StatusPill from "../StatusPill";
 import LeadForm, { hasNewLeadDraft } from "../LeadForm";
+import LeadAttention from "../LeadAttention";
+import Enquiries, { useEnquiries } from "../Enquiries";
+import { useLeadAttention } from "../leadContacts";
 
-type Tab = "active" | "due" | "won" | "lost" | "all";
+type Tab = "active" | "attention" | "won" | "lost" | "all" | "enquiries";
+const TABS: Tab[] = ["active", "attention", "won", "lost", "all", "enquiries"];
 const ALL = "__all";
 
 export const FollowUp = ({ lead }: { lead: Lead }) => {
@@ -38,7 +42,11 @@ const Leads = () => {
   const { data: leads = [], isLoading, error } = useLeads();
   const { data: budgets } = useLeadBudgets();
   const { data: members = [] } = useMembers();
-  const [tab, setTab] = useState<Tab>("active");
+  const [params, setParams] = useSearchParams();
+  const fromUrl = params.get("tab");
+  const [tab, setTab] = useState<Tab>(() => (TABS.includes(fromUrl as Tab) ? (fromUrl as Tab) : "active"));
+  const { data: attention = [] } = useLeadAttention();
+  const { data: enquiries = [] } = useEnquiries();
   const [q, setQ] = useState("");
   const [owner, setOwner] = useState(ALL);
   // Reopens a new lead that was being typed before the tab reloaded.
@@ -54,7 +62,6 @@ const Leads = () => {
       // Projects: marked won, nothing running, nowhere to be seen (Veronica, 2026-12-05: "how come it
       // disappeared after won"). Won-without-a-project is unfinished business, so it stays in Active.
       if (tab === "active" && isClosed(l.status) && !notConverted(l)) return false;
-      if (tab === "due" && (isClosed(l.status) || !isDue(l.next_follow))) return false;
       if (tab === "won" && l.status !== "Won") return false;
       if (tab === "lost" && l.status !== "Lost") return false;
       if (isGm && owner !== ALL && l.sales_id !== owner) return false;
@@ -71,13 +78,18 @@ const Leads = () => {
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
+        <Tabs value={tab} onValueChange={(v) => { setTab(v as Tab); setParams(v === "active" ? {} : { tab: v }, { replace: true }); }}>
           <TabsList className="flex w-full overflow-x-auto justify-start lg:w-auto">
             <TabsTrigger value="active">Active</TabsTrigger>
-            <TabsTrigger value="due">Follow-up due</TabsTrigger>
+            <TabsTrigger value="attention">
+              Needs attention{attention.length > 0 && <span className="ml-1.5 text-destructive">{attention.length}</span>}
+            </TabsTrigger>
             <TabsTrigger value="won">Won</TabsTrigger>
             <TabsTrigger value="lost">Lost</TabsTrigger>
             <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="enquiries">
+              Enquiries{enquiries.length > 0 && <span className="ml-1.5 text-primary">{enquiries.length}</span>}
+            </TabsTrigger>
           </TabsList>
         </Tabs>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -100,7 +112,11 @@ const Leads = () => {
         </div>
       </div>
 
-      {error ? (
+      {tab === "attention" ? (
+        <LeadAttention />
+      ) : tab === "enquiries" ? (
+        <Enquiries />
+      ) : error ? (
         <div className="rounded-[var(--radius)] border border-border p-6 text-destructive">{(error as Error).message}</div>
       ) : isLoading ? (
         <div className="rounded-[var(--radius)] border border-border p-10 text-center text-muted-foreground">Loading…</div>

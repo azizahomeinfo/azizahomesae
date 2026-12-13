@@ -67,9 +67,11 @@ interface Props {
   onOpenChange: (o: boolean) => void;
   lead?: Lead | null;
   onSaved?: (lead: Lead) => void;
+  /** Starting values for a new lead — the enquiries inbox fills the name, phone, email and source. */
+  prefill?: Partial<Record<Field, string>>;
 }
 
-const LeadForm = ({ open, onOpenChange, lead, onSaved }: Props) => {
+const LeadForm = ({ open, onOpenChange, lead, onSaved, prefill }: Props) => {
   const isMobile = useIsMobile();
   const { member } = useWorkspace();
   const isGm = member?.role === "gm";
@@ -81,9 +83,18 @@ const LeadForm = ({ open, onOpenChange, lead, onSaved }: Props) => {
   const leadBudget = lead ? budgets?.get(lead.id) ?? null : null;
   const [f, setF] = useState<FormState>(() => fromLead(lead, leadBudget));
 
+  // A new lead opens short: name, contact, source, area, unit type. Everything else is one click
+  // away, because an enquiry nobody has qualified yet must never be a twenty-field form
+  // (Veronica, 2026-12-13: log them "even though at the beginning is not that serious").
+  const [showAll, setShowAll] = useState(!!lead);
+
   useEffect(() => {
-    if (open) setF(lead ? fromLead(lead, leadBudget) : { ...fromLead(null), ...(readDraft() ?? {}) });
-  }, [open, lead, leadBudget]);
+    if (!open) return;
+    setShowAll(!!lead);
+    if (lead) return setF(fromLead(lead, leadBudget));
+    // A prefilled lead comes from a website enquiry, so it replaces any half-typed draft.
+    setF(prefill ? { ...fromLead(null), ...prefill } : { ...fromLead(null), ...(readDraft() ?? {}) });
+  }, [open, lead, leadBudget, prefill]);
   useEffect(() => {
     if (open && !lead) writeDraft(f);
   }, [open, lead, f]);
@@ -158,6 +169,15 @@ const LeadForm = ({ open, onOpenChange, lead, onSaved }: Props) => {
   const owners = members.filter((m) => m.active && (m.role === "sales" || m.role === "gm")).map((m) => ({ value: m.user_id, label: m.full_name }));
   const title = lead ? `Edit ${lead.ref}` : "New lead";
 
+  const areaField = (
+    <div className="space-y-1.5">
+      <Label htmlFor="lf-location">Area</Label>
+      <Input id="lf-location" list="lf-area-options" placeholder="Type or pick an area" autoComplete="off" {...inp("location")} />
+      <datalist id="lf-area-options">{AREAS.filter((a) => a !== "Other").map((a) => <option key={a} value={a} />)}</datalist>
+    </div>
+  );
+  const unitTypeField = sel("unit_type", "Unit type", UNIT_TYPES);
+
   const body = (
     <form onSubmit={submit} className="space-y-6 font-body">
       {/* On a first call this form IS the call sheet — the playbook's questions in the order they are asked. */}
@@ -184,18 +204,27 @@ const LeadForm = ({ open, onOpenChange, lead, onSaved }: Props) => {
           </div>
         </div>
       </fieldset>
+      {!showAll && (
+        <fieldset>
+          <Legend>The job, roughly</Legend>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {areaField}
+            {unitTypeField}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            That is enough to save it. Budget, handover, style and the rest can wait until she knows them.
+          </p>
+        </fieldset>
+      )}
+      {showAll && (<>
       <fieldset>
         <Legend>Property</Legend>
         <div className="grid gap-4 sm:grid-cols-3">
           {text("property", "Property")}
           {text("building", "Building")}
           {/* Typed, with the usual areas suggested — Dubai has far more communities than any fixed list. */}
-          <div className="space-y-1.5">
-            <Label htmlFor="lf-location">Area</Label>
-            <Input id="lf-location" list="lf-area-options" placeholder="Type or pick an area" autoComplete="off" {...inp("location")} />
-            <datalist id="lf-area-options">{AREAS.filter((a) => a !== "Other").map((a) => <option key={a} value={a} />)}</datalist>
-          </div>
-          {sel("unit_type", "Unit type", UNIT_TYPES)}
+          {areaField}
+          {unitTypeField}
           {text("size", "Size")}
           {sel("handover_status", "Handover", HANDOVER_STATUSES)}
           {text("exp_handover", "Expected handover", "date", { disabled: f.handover_status !== "Pending handover" })}
@@ -226,8 +255,12 @@ const LeadForm = ({ open, onOpenChange, lead, onSaved }: Props) => {
           <Textarea id="lf-notes" rows={4} {...inp("notes")} />
         </div>
       </fieldset>
-      <div className="flex justify-end gap-2 pb-2">
+      </>)}
+      <div className="flex flex-wrap justify-end gap-2 pb-2">
         <Button type="button" variant="outline" onClick={close}>Cancel</Button>
+        {!showAll && (
+          <Button type="button" variant="outline" onClick={() => setShowAll(true)}>More details</Button>
+        )}
         <Button type="submit" disabled={busy}>{lead ? "Save changes" : "Create lead"}</Button>
       </div>
     </form>

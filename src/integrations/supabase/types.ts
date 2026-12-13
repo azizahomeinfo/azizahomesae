@@ -200,8 +200,11 @@ export type Database = {
       }
       contact_messages: {
         Row: {
+          converted_lead_id: string | null
           created_at: string
+          dismissed_at: string | null
           email: string
+          handled_by: string | null
           id: string
           message: string
           name: string
@@ -209,8 +212,11 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          converted_lead_id?: string | null
           created_at?: string
+          dismissed_at?: string | null
           email: string
+          handled_by?: string | null
           id?: string
           message: string
           name: string
@@ -218,8 +224,11 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          converted_lead_id?: string | null
           created_at?: string
+          dismissed_at?: string | null
           email?: string
+          handled_by?: string | null
           id?: string
           message?: string
           name?: string
@@ -1067,6 +1076,53 @@ export type Database = {
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_contacts: {
+        Row: {
+          channel: string
+          created_at: string
+          happened_at: string
+          id: string
+          lead_id: string
+          logged_by: string
+          next_follow: string | null
+          next_step: string | null
+          note: string | null
+          outcome: string
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          happened_at?: string
+          id?: string
+          lead_id: string
+          logged_by: string
+          next_follow?: string | null
+          next_step?: string | null
+          note?: string | null
+          outcome: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          happened_at?: string
+          id?: string
+          lead_id?: string
+          logged_by?: string
+          next_follow?: string | null
+          next_step?: string | null
+          note?: string | null
+          outcome?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_contacts_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
             referencedColumns: ["id"]
           },
         ]
@@ -2193,7 +2249,24 @@ export type Database = {
         Args: { _lead: string; _uid: string }
         Returns: string
       }
+      ws_lead_attention: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          days: number
+          detail: string
+          due: string | null
+          lead_id: string
+          lead_name: string
+          owner: string
+          reason: string
+          ref: string
+        }[]
+      }
       ws_lead_delete_preview: { Args: { _lead: string }; Returns: Json }
+      ws_lead_timeline: {
+        Args: { _lead: string }
+        Returns: { at: string; kind: string; title: string }[]
+      }
       ws_lead_storage_paths: { Args: { _lead: string }; Returns: string[] }
       ws_needs_budget: { Args: { _project: string }; Returns: boolean }
       ws_notify_ffe_completion: {

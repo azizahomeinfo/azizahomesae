@@ -95,3 +95,25 @@
   `DiscountCostCheck`, which puts cost and margin beside a discount request on a design proposal.
   NOTE: `ws_cost_overview` was applied with the Lovable SQL tool and is deliberately NOT in
   drizzle/migrations — Lovable re-runs those files.
+
+- **The sales CRM** (added 2026-12-13). A lead used to carry one notes box and one date, and 27 of 37
+  leads had no next follow-up at all, so `lead_contacts` now holds one row per actual contact
+  (channel, outcome, note, next step, next follow-up). `ws_lead_contact_trg` derives the lead's
+  `last_contact` and `next_follow` from it and moves "New Lead" to "Contacted" — the summary can never
+  drift from the history. Logging is owner-or-GM only (`ws_can_log_lead`); designers and coordinators
+  are deliberately excluded, since what a client said about price is sales' business.
+  `ws_lead_attention()` is the single definition of "needs chasing" — follow-up due, a new lead
+  untouched for 24h, no next step, 14 days quiet, a proposal unanswered for 5 days. It is SECURITY
+  INVOKER on purpose: a salesperson gets their own leads, the GM everyone's, by the same RLS as the
+  list. The Needs-attention tab, the dashboard and the morning email all read it, so they cannot
+  disagree. `ws_lead_timeline(lead)` merges the log with brief/design/proposal/contract milestones.
+  Two daily pg_cron jobs at 04:00/04:05 UTC (08:00 Dubai): `ws_notify_lead_followups()` writes the
+  in-app notifications (deduped per reason: a due follow-up daily, "gone quiet" weekly), and the
+  `lead-digest` edge function sends each salesperson their own list plus the GM a summary. That
+  endpoint is public (`verify_jwt = false`), so the day's row in `lead_digest_runs` is the lock —
+  the insert fails on the second call and nothing is sent. Website enquiries (`contact_messages`)
+  became visible to sales and the GM and convert to a lead in one click, which is why that table
+  grew `converted_lead_id`, `dismissed_at` and `handled_by`.
+  NOTE: `lead_contacts`, `lead_digest_runs`, the three functions and the `contact_messages` columns
+  were applied with the Lovable SQL tool and are deliberately NOT in drizzle/migrations — Lovable
+  re-runs those files.

@@ -7,7 +7,7 @@ import { useCostingsAwaitingQuote } from "../ffeQueries";
 import { useOpenDiscountRequests } from "../proposalQueries";
 import { isClosed } from "../constants";
 import { isDue, shortDate } from "../format";
-import StatusPill from "../StatusPill";
+
 import { useMyTasks, useProjects } from "../projectQueries";
 import { dueTaskCount, isOverdue, dueTimeLabel, timeLeftLabel } from "../TaskList";
 import AssignQueue, { useAssignQueue } from "../AssignQueue";
@@ -15,6 +15,9 @@ import BriefStatusPill from "../BriefStatusPill";
 import type { BriefStatus } from "../briefWorkflow";
 import { DESIGNER_LABEL, isMineBrief } from "./Briefs";
 import { canSee, type WorkspaceRole } from "../access";
+import LeadAttention from "../LeadAttention";
+import { useLeadAttention } from "../leadContacts";
+import { useEnquiries } from "../Enquiries";
 
 const Dashboard = () => {
   const { member } = useWorkspace();
@@ -29,6 +32,8 @@ const Dashboard = () => {
   const { rows: queue } = useAssignQueue(role === "gm");
   const { data: projects = [] } = useProjects();
   const { data: myTasks = [] } = useMyTasks(member?.user_id);
+  const { data: attention = [] } = useLeadAttention(canSee(role as WorkspaceRole, "leads"));
+  const { data: enquiries = [] } = useEnquiries();
   const tasksDue = dueTaskCount(myTasks);
   const atRisk = projects.filter((p) => p.stage !== "Closed" && p.risk === "Red").length;
   const awaitingReview = [...(designStatuses?.values() ?? [])].filter((d) => d.status === "Submitted").length;
@@ -59,11 +64,14 @@ const Dashboard = () => {
 
   const stats: { label: string; value: number | string; caption?: string; alert?: boolean }[] = [
     { label: "Active leads", value: active.length },
-    { label: "Follow-up due", value: due.length, alert: due.length > 0 },
+    { label: "Needs chasing", value: attention.length,
+      caption: due.length ? `${due.length} follow-up${due.length === 1 ? "" : "s"} due` : "leads with no next step or gone quiet",
+      alert: attention.length > 0 },
     { label: "Won this month", value: wonThisMonth.length },
     { label: "Live projects", value: projects.filter((p) => p.stage !== "Closed").length },
     { label: "Tasks due", value: tasksDue, caption: "assigned to you", alert: tasksDue > 0 },
   ];
+  if ((role === "gm" || role === "sales") && enquiries.length) stats.splice(1, 0, { label: "Website enquiries", value: enquiries.length, caption: "not yet leads", alert: true });
   if (role === "gm" || role === "sales") stats.splice(2, 0, { label: "Awaiting your review", value: awaitingReview, caption: "submitted designs", alert: awaitingReview > 0 });
   // A list can need a price without the design changing at all (sales edits the proposal, it re-syncs),
   // and that case showed nowhere on this page before.
@@ -123,22 +131,10 @@ const Dashboard = () => {
         )}
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
-        ) : due.length === 0 ? (
+        ) : !seesLeads ? null : attention.length === 0 ? (
           queue.length === 0 && lateDrawings.length === 0 && <p className="text-sm text-muted-foreground">Nothing overdue.</p>
         ) : (
-          <ul className="divide-y divide-border">
-            {due.slice(0, 5).map((l) => (
-              <li key={l.id}>
-                <Link to={`/workspace/leads/${l.id}`} className="flex items-center justify-between gap-3 py-3 hover:text-primary">
-                  <div className="min-w-0">
-                    <p className="truncate">{l.name}</p>
-                    <p className="text-xs text-destructive">Follow-up {shortDate(l.next_follow)}</p>
-                  </div>
-                  <StatusPill status={l.status} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LeadAttention limit={5} />
         )}
       </section>
 
