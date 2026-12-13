@@ -16,7 +16,7 @@ import type { BriefStatus } from "../briefWorkflow";
 import { DESIGNER_LABEL, isMineBrief } from "./Briefs";
 import { canSee, type WorkspaceRole } from "../access";
 import LeadAttention from "../LeadAttention";
-import { useLeadAttention } from "../leadContacts";
+import { groupAttention, useLeadAttention } from "../leadContacts";
 import { useEnquiries } from "../Enquiries";
 
 const Dashboard = () => {
@@ -32,7 +32,8 @@ const Dashboard = () => {
   const { rows: queue } = useAssignQueue(role === "gm");
   const { data: projects = [] } = useProjects();
   const { data: myTasks = [] } = useMyTasks(member?.user_id);
-  const { data: attention = [] } = useLeadAttention(canSee(role as WorkspaceRole, "leads"));
+  const { data: attentionRows = [] } = useLeadAttention(canSee(role as WorkspaceRole, "leads"));
+  const attention = groupAttention(attentionRows);
   const { data: enquiries = [] } = useEnquiries();
   const tasksDue = dueTaskCount(myTasks);
   const atRisk = projects.filter((p) => p.stage !== "Closed" && p.risk === "Red").length;

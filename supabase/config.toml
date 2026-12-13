@@ -5,6 +5,3 @@ project_id = "lemuscsvkmpqggfkpfkp"
 
 [functions.send-form-notification]
 verify_jwt = false
-
-[functions.lead-digest]
-verify_jwt = false

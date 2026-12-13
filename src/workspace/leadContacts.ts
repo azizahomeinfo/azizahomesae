@@ -137,13 +137,33 @@ export const REASON_LABEL: Record<AttentionReason, string> = {
   proposal_silent: "Proposal unanswered",
 };
 
-/** Worst first: an overdue promise beats a lead that is merely quiet. */
+/** Worst first: a promise you broke beats a lead that has merely gone quiet. */
 export const REASON_RANK: Record<AttentionReason, number> = {
-  follow_up: 0, new_uncontacted: 1, proposal_silent: 2, no_next_step: 3, quiet: 4,
+  follow_up: 0, new_uncontacted: 1, proposal_silent: 2, quiet: 3, no_next_step: 4,
 };
 
 export const sortAttention = (rows: AttentionRow[]) =>
   [...rows].sort((a, b) => REASON_RANK[a.reason] - REASON_RANK[b.reason] || b.days - a.days);
+
+export interface AttentionLead extends AttentionRow {
+  /** The other things also wrong with this lead, worst first. */
+  also: AttentionRow[];
+}
+
+/**
+ * One card per lead, not per problem. A lead with no next step that has also been silent for two
+ * months is one job to do, and listing it twice makes the queue look twice as hopeless as it is.
+ */
+export const groupAttention = (rows: AttentionRow[]): AttentionLead[] => {
+  const byLead = new Map<string, AttentionRow[]>();
+  for (const r of rows) byLead.set(r.lead_id, [...(byLead.get(r.lead_id) ?? []), r]);
+  return [...byLead.values()]
+    .map((group) => {
+      const [first, ...rest] = sortAttention(group);
+      return { ...first, also: rest };
+    })
+    .sort((a, b) => REASON_RANK[a.reason] - REASON_RANK[b.reason] || b.days - a.days);
+};
 
 /** Push the next follow-up out without opening the whole lead form. */
 export const useSnoozeLead = () => {

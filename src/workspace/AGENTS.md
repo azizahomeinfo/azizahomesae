@@ -108,10 +108,13 @@
   list. The Needs-attention tab, the dashboard and the morning email all read it, so they cannot
   disagree. `ws_lead_timeline(lead)` merges the log with brief/design/proposal/contract milestones.
   Two daily pg_cron jobs at 04:00/04:05 UTC (08:00 Dubai): `ws_notify_lead_followups()` writes the
-  in-app notifications (deduped per reason: a due follow-up daily, "gone quiet" weekly), and the
-  `lead-digest` edge function sends each salesperson their own list plus the GM a summary. That
-  endpoint is public (`verify_jwt = false`), so the day's row in `lead_digest_runs` is the lock —
-  the insert fails on the second call and nothing is sent. Website enquiries (`contact_messages`)
+  in-app notifications (deduped per reason: a due follow-up daily, "gone quiet" weekly), and
+  `ws_send_lead_digest()` emails each salesperson their own list plus the GM a summary. The email
+  goes straight from the database to the Resend API over pg_net, NOT through an edge function:
+  deploying a new function needs Lovable's agent, which costs credits we are not allowed to spend.
+  The key lives in Supabase Vault as `resend_api_key` and the function returns a plain error while
+  it is missing, sending nothing. The day's row in `lead_digest_runs` is the lock, so a second run
+  on the same day is a no-op. Website enquiries (`contact_messages`)
   became visible to sales and the GM and convert to a lead in one click, which is why that table
   grew `converted_lead_id`, `dismissed_at` and `handled_by`.
   NOTE: `lead_contacts`, `lead_digest_runs`, the three functions and the `contact_messages` columns

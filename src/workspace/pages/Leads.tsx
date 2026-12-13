@@ -14,7 +14,7 @@ import StatusPill from "../StatusPill";
 import LeadForm, { hasNewLeadDraft } from "../LeadForm";
 import LeadAttention from "../LeadAttention";
 import Enquiries, { useEnquiries } from "../Enquiries";
-import { useLeadAttention } from "../leadContacts";
+import { groupAttention, useLeadAttention } from "../leadContacts";
 
 type Tab = "active" | "attention" | "won" | "lost" | "all" | "enquiries";
 const TABS: Tab[] = ["active", "attention", "won", "lost", "all", "enquiries"];
@@ -45,7 +45,8 @@ const Leads = () => {
   const [params, setParams] = useSearchParams();
   const fromUrl = params.get("tab");
   const [tab, setTab] = useState<Tab>(() => (TABS.includes(fromUrl as Tab) ? (fromUrl as Tab) : "active"));
-  const { data: attention = [] } = useLeadAttention();
+  const { data: attentionRows = [] } = useLeadAttention();
+  const attention = useMemo(() => groupAttention(attentionRows), [attentionRows]);
   const { data: enquiries = [] } = useEnquiries();
   const [q, setQ] = useState("");
   const [owner, setOwner] = useState(ALL);

@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import { useMembers } from "./queries";
 import { useWorkspace } from "./WorkspaceProvider";
 import {
-  plusDays, REASON_LABEL, sortAttention, useLeadAttention, useSnoozeLead,
-  type AttentionReason, type AttentionRow,
+  groupAttention, plusDays, REASON_LABEL, useLeadAttention, useSnoozeLead,
+  type AttentionLead, type AttentionReason,
 } from "./leadContacts";
 import LogContact from "./LogContact";
 import { shortDate } from "./format";
@@ -32,12 +32,10 @@ const LeadAttention = ({ limit }: { limit?: number }) => {
   const isGm = member?.role === "gm";
 
   const nameOf = useMemo(() => new Map(members.map((m) => [m.user_id, m.full_name])), [members]);
-  const sorted = useMemo(() => {
-    const s = sortAttention(rows);
-    return limit ? s.slice(0, limit) : s;
-  }, [rows, limit]);
+  const leads = useMemo(() => groupAttention(rows), [rows]);
+  const shown = useMemo(() => (limit ? leads.slice(0, limit) : leads), [leads, limit]);
 
-  const push = (row: AttentionRow, days: number) => {
+  const push = (row: AttentionLead, days: number) => {
     snooze.mutate({ leadId: row.lead_id, date: plusDays(days) }, {
       onSuccess: () => toast.success(`${row.lead_name} — back on ${shortDate(plusDays(days))}`),
       onError: (e) => toast.error(e instanceof Error ? e.message : "Could not set the date"),
@@ -45,7 +43,7 @@ const LeadAttention = ({ limit }: { limit?: number }) => {
   };
 
   if (isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
-  if (rows.length === 0) {
+  if (leads.length === 0) {
     return (
       <div className="rounded-[var(--radius)] border border-border p-10 text-center text-muted-foreground">
         Nothing needs chasing. Every active lead has a next step and has been contacted recently.
@@ -55,8 +53,8 @@ const LeadAttention = ({ limit }: { limit?: number }) => {
 
   return (
     <div className="space-y-3">
-      {sorted.map((r) => (
-        <article key={`${r.lead_id}-${r.reason}`} className="rounded-[var(--radius)] border border-border bg-card p-4">
+      {shown.map((r) => (
+        <article key={r.lead_id} className="rounded-[var(--radius)] border border-border bg-card p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -69,7 +67,10 @@ const LeadAttention = ({ limit }: { limit?: number }) => {
                 <span className="text-xs text-muted-foreground">{r.ref}</span>
                 {isGm && <span className="text-xs text-muted-foreground">· {nameOf.get(r.owner) ?? "—"}</span>}
               </div>
-              <p className="text-sm text-muted-foreground">{r.detail}</p>
+              <p className="text-sm text-muted-foreground">
+                {r.detail}
+                {r.also.map((o) => ` · ${o.detail.toLowerCase()}`).join("")}
+              </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
               <Button variant="outline" size="sm" disabled={snooze.isPending} onClick={() => push(r, 1)}>Tomorrow</Button>
@@ -79,10 +80,10 @@ const LeadAttention = ({ limit }: { limit?: number }) => {
           </div>
         </article>
       ))}
-      {limit && rows.length > limit && (
+      {limit && leads.length > limit && (
         <p className="text-sm text-muted-foreground">
           <Link to="/workspace/leads?tab=attention" className="underline-offset-4 hover:underline">
-            {rows.length - limit} more need attention
+            {leads.length - limit} more need attention
           </Link>
         </p>
       )}
