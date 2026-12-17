@@ -56,9 +56,10 @@ const CSS = `
 .ctr-indent { padding-left: 18px; font-weight: 500; }
 .ctr-clause { break-inside: avoid; orphans: 3; widows: 3; margin: 12px 0; }
 .ctr-small { font-size: inherit; }
-/* Terms negotiated for one client print blue so they can see what moved from the standard agreement.
+/* Terms negotiated for one client print red so both sides can see what moved from the standard
+   agreement (red since 2026-12-17, Veronica, reviewing Ceaser's amendments; it was blue before).
    print-color-adjust keeps the colour on paper, where the rest of the document is black. */
-.ctr-amend { color: #1a56db; font-weight: 500; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ctr-amend { color: #b42318; font-weight: 500; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .ctr-goods { width: 100%; border-collapse: collapse; font-size: 12.3px; color: hsl(var(--foreground)); margin: 8px 0 10px; }
 .ctr-goods tr { break-inside: avoid; }
 .ctr-goods th { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding: 6px 10px; text-align: left; }
@@ -117,7 +118,7 @@ export const GoodsTable = ({ rows }: { rows: GoodsRow[] }) => (
 
 /** The agreement as an ordered list of blocks. Clauses never split; the goods table splits by row. */
 /**
- * Paragraphs listed in clause.amendedParas print blue — the terms negotiated with this client, so
+ * Paragraphs listed in clause.amendedParas print red — the terms negotiated with this client, so
  * they can see what differs from the standard agreement. The flag lives on the clause rather than
  * as markers inside the text, so the clause editor shows clean prose with no symbols in it.
  */

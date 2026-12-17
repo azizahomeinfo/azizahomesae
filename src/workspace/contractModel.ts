@@ -9,7 +9,7 @@ export interface CSection { id: string; title: string; items: CItem[] }
 /** key marks the two structural clauses (2 Delivery, 3 Purchase Price) — they can't be deleted. */
 export interface Clause {
   id: string; key?: "delivery" | "price"; title: string; body: string;
-  /** Indices of the paragraphs in `body` that were negotiated with this client; they print blue so
+  /** Indices of the paragraphs in `body` that were negotiated with this client; they print red so
    *  the client sees what differs from the standard agreement. Held as data rather than markers in
    *  the text, so the clause editor shows clean prose (Veronica, 2026-11-18). */
   amendedParas?: number[];
