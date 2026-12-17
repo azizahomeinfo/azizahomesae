@@ -8,7 +8,22 @@ import { DESIGN_AREAS } from "./designSchema";
 export interface DocImage { path: string; caption: string | null; w?: number | null; h?: number | null }
 /** One render page in the rail. `area` links it to a design area; null = a page sales added. */
 export interface DocPage { id: string; area: string | null; title: string; desc: string; images: DocImage[] }
-export interface ItemGroup { room: string; items: { item: string; qty: number }[] }
+export interface ItemGroup {
+  room: string;
+  items: { item: string; qty: number }[];
+  /** One line printed under this heading — a warranty, an exclusion, who supplies it. Per document,
+   *  so one client's appliance warranty never leaks into every other proposal (Veronica, 2026-12-18). */
+  note?: string | null;
+}
+
+/** The FF&E list regenerates groups without notes, so a refresh must not silently drop them. */
+export const carryGroupNotes = (live: ItemGroup[], prev: ItemGroup[]): ItemGroup[] => {
+  const notes = new Map(prev.filter((g) => g.note?.trim()).map((g) => [g.room.trim().toLowerCase(), g.note]));
+  return live.map((g) => {
+    const note = notes.get(g.room.trim().toLowerCase());
+    return note ? { ...g, note } : g;
+  });
+};
 
 export interface ItemListDiff { added: number; removed: number; quantitiesChanged: number; differs: boolean }
 

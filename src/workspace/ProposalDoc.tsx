@@ -31,7 +31,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
-  applyDesign, applyQuote, buildDocument, isDefaultDesc, itemListDiff, ITEM_FONT_DEFAULT, ITEM_FONT_MAX, ITEM_FONT_MIN, ITEM_FONT_STEP, itemFontOf, layoutSheets, MAX_IMAGES_PER_PAGE, MOOD_DESC, MOOD_TITLE, newId,
+  applyDesign, applyQuote, buildDocument, carryGroupNotes, isDefaultDesc, itemListDiff, ITEM_FONT_DEFAULT, ITEM_FONT_MAX, ITEM_FONT_MIN, ITEM_FONT_STEP, itemFontOf, layoutSheets, MAX_IMAGES_PER_PAGE, MOOD_DESC, MOOD_TITLE, newId,
   type DocImage, type ProposalDocument,
 } from "./proposalModel";
 import { PROPOSAL_CSS, ProposalPages, descOverflowChars } from "./ProposalPages";
@@ -281,7 +281,8 @@ const ProposalDoc = () => {
     const key = `${row.id}:${costing.status}:${costing.version}:${JSON.stringify(live)}`;
     if (followed.current === key || save.isPending) return;
     followed.current = key;
-    save.mutate({ id: row.id, leadId: row.lead_id ?? lead.id, doc: { ...row.doc, itemList: live, finalAt: null } }, {
+    save.mutate({ id: row.id, leadId: row.lead_id ?? lead.id,
+      doc: { ...row.doc, itemList: carryGroupNotes(live, row.doc.itemList), finalAt: null } }, {
       onSuccess: () => { setDraft(null); setNotices(["Item list updated from the designer's FF&E list — saved"]); },
       onError: (e) => { followed.current = null; toast.error(e instanceof Error ? e.message : "Could not update the proposal from the FF&E list"); },
     });
@@ -621,7 +622,9 @@ const ProposalDoc = () => {
     if (row.status !== "Draft" || !liveGroups.length) return;
     setDraft({
       ...d,
-      itemList: liveGroups.map((group) => ({ ...group, items: group.items.map((item) => ({ ...item })) })),
+      itemList: carryGroupNotes(
+        liveGroups.map((group) => ({ ...group, items: group.items.map((item) => ({ ...item })) })),
+        d.itemList),
     });
   };
   const setCover = (p: Partial<ProposalDocument["cover"]>) => change({ ...d, cover: { ...d.cover, ...p } });
@@ -1248,6 +1251,13 @@ const ProposalDoc = () => {
                     <Input aria-label="Group name" value={g.room} onChange={(e) => setGroup(i, { room: e.target.value })} />
                     {editable && <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${g.room}`} onClick={() => change({ ...d, itemList: d.itemList.filter((_, j) => j !== i) })}><Trash2 className="h-4 w-4" /></Button>}
                   </div>
+                  <Input
+                    aria-label={`Note under ${g.room}`}
+                    className="h-8 text-xs"
+                    placeholder="Note under this heading (optional)"
+                    value={g.note ?? ""}
+                    onChange={(e) => setGroup(i, { note: e.target.value || null })}
+                  />
                   {g.items.map((it, k) => (
                     <div key={k} className="flex gap-1">
                       <Input aria-label="Item" className="h-8 text-xs" value={it.item} onChange={(e) => setGroup(i, { items: g.items.map((x, j) => (j === k ? { ...x, item: e.target.value } : x)) })} />

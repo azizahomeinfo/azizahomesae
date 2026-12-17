@@ -279,13 +279,18 @@ const InvestTable = ({ doc }: { doc: ProposalDocument }) => {
  * Heights are estimated in row units from text length; a group that does not fit is split with a
  * "continued" heading, never leaving a heading with fewer than two rows under it.
  */
-type ColGroup = { room: string; cont: boolean; items: ItemGroup["items"] };
+type ColGroup = { room: string; cont: boolean; items: ItemGroup["items"]; note?: string | null };
 export const splitColumns = (groups: ItemGroup[], cols: number): ColGroup[][] => {
   const itemChars = cols >= 4 ? 21 : 29;   // characters per line of an item name at that column width
   const headChars = cols >= 4 ? 15 : 21;   // headings are letter-spaced capitals
   const rowCost = (it: ItemGroup["items"][number]) => Math.max(1, Math.ceil(it.item.length / itemChars));
   const headCost = (room: string, cont: boolean) => 1.1 + 0.6 * Math.ceil((room.length + (cont ? 12 : 0)) / headChars);
-  const total = groups.reduce((n, g) => n + headCost(g.room, false) + g.items.reduce((m, it) => m + rowCost(it), 0), 0);
+  // A note prints smaller than a row but still takes height; charge it to the column that carries it,
+  // or the group below is pushed off the sheet.
+  const noteCost = (note: string | null | undefined, cont: boolean) =>
+    !note?.trim() || cont ? 0 : 0.5 + 0.85 * Math.ceil(note.trim().length / (itemChars + 6));
+  const total = groups.reduce((n, g) => n + headCost(g.room, false) + noteCost(g.note, false)
+    + g.items.reduce((m, it) => m + rowCost(it), 0), 0);
   const target = total / cols;
   const out: ColGroup[][] = [[]];
   let used = 0;
@@ -294,7 +299,7 @@ export const splitColumns = (groups: ItemGroup[], cols: number): ColGroup[][] =>
     let cont = false;
     while (rest.length) {
       const last = out.length === cols;
-      const head = headCost(g.room, cont);
+      const head = headCost(g.room, cont) + noteCost(g.note, cont);
       let take = 0, h = head;
       if (last) take = rest.length;
       else while (take < rest.length && used + h + rowCost(rest[take]) <= target + 0.75) { h += rowCost(rest[take]); take++; }
@@ -305,7 +310,7 @@ export const splitColumns = (groups: ItemGroup[], cols: number): ColGroup[][] =>
       if (!last && take === 0) take = Math.min(rest.length, 3);
       // Never strand fewer than three rows at the top of the next column.
       while (!last && take < rest.length && rest.length - take < 3 && take > 3) take--;
-      out[out.length - 1].push({ room: g.room, cont, items: rest.slice(0, take) });
+      out[out.length - 1].push({ room: g.room, cont, items: rest.slice(0, take), note: cont ? null : g.note });
       used += head + rest.slice(0, take).reduce((m, it) => m + rowCost(it), 0);
       rest = rest.slice(take);
       cont = true;
@@ -334,6 +339,11 @@ const ItemsPage = ({ s, doc, n }: { s: Extract<Sheet, { kind: "items" }>; doc: P
           {col.map((g, k) => (
             <div key={`${g.room}-${k}`} className="ppd-group">
               <h4>{g.room}{g.cont ? " · continued" : ""}</h4>
+              {/* A note about THIS section, under its heading — the client reads it where it applies. */}
+              {g.note?.trim() && (
+                <p style={{ margin: "-1px 0 5px", fontSize: "calc(9.6px * var(--pp-item-scale, 1))",
+                            lineHeight: 1.35, fontStyle: "italic", color: "var(--pp-muted)" }}>{g.note.trim()}</p>
+              )}
               {g.items.map((it, j) => <div key={j} className="ppd-row"><span>{it.item}</span><b>{it.qty}</b></div>)}
             </div>
           ))}
