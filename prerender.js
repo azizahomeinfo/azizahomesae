@@ -52,13 +52,13 @@ const routePriorities = {
 const defaultConfig = { priority: '0.7', changefreq: 'monthly' }
 
 function generateSitemap(routes) {
-  const currentDate = new Date().toISOString().split('T')[0]
-  
+  // No <lastmod>: it used to stamp every URL with the build date, which tells
+  // crawlers nothing and teaches them to ignore the field. Add a real per-page
+  // date here only once one is tracked.
   const urls = routes.map(route => {
     const config = routePriorities[route] || defaultConfig
     return `  <url>
     <loc>${SITE_URL}${route}</loc>
-    <lastmod>${currentDate}T00:00:00+00:00</lastmod>
     <changefreq>${config.changefreq}</changefreq>
     <priority>${config.priority}</priority>
   </url>`

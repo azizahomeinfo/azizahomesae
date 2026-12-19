@@ -14,7 +14,7 @@ const Footer = () => {
           {/* Brand Section - Full Width Top */}
           <div className="mb-12 pb-12 border-b border-primary-foreground/20">
             <div className="max-w-2xl">
-              <img src={logo} alt="Aziza Home - Dubai Luxury Interior Design Furniture Packages Downtown Marina Business Bay Creek Harbour Turnkey Furnishing Solutions" className="h-28 mb-6 brightness-0 invert" />
+              <img src={logo} alt="Aziza Home logo" className="h-28 mb-6 brightness-0 invert" />
               <p className="text-base opacity-90 leading-relaxed mb-6">
                 We specialize in A-Z stylish furniture packages, offering a seamless and hassle-free way to furnish your space with elegance and efficiency.
               </p>
@@ -76,9 +76,8 @@ const Footer = () => {
             <div>
               <h3 className="font-semibold text-lg mb-5">{t('footer.quickLinks')}</h3>
               <ul className="space-y-3 text-sm opacity-90">
-                <li><a href="/" className="hover:opacity-100 transition-opacity">Search</a></li>
-                <li><a href="#about" className="hover:opacity-100 transition-opacity">{t('nav.about')}</a></li>
-                <li><a href="#contact" className="hover:opacity-100 transition-opacity">{t('nav.contact')}</a></li>
+                <li><a href="/about" className="hover:opacity-100 transition-opacity">{t('nav.about')}</a></li>
+                <li><a href="/contact" className="hover:opacity-100 transition-opacity">{t('nav.contact')}</a></li>
                 <li><a href="#" className="hover:opacity-100 transition-opacity">Order Tracking</a></li>
               </ul>
             </div>
@@ -98,7 +97,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a 
-                    href="/projects" 
+                    href="/portfolio" 
                     className="hover:opacity-100 transition-opacity"
                     aria-label="View our portfolio of completed interior design projects"
                   >

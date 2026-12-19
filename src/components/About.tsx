@@ -18,22 +18,22 @@ const About = () => {
               With years of experience in interior design and furniture production, we create harmonious spaces that reflect your personal style while delivering move-in ready solutions. Whether you're an investor seeking to increase rental value, a relocating professional needing expat home setup, or a property owner looking for holiday home furnishing in Dubai, our complete apartment setup service handles everything remotely—from furniture selection to delivery and installation.
             </p>
             <p>
-              From concept to completion, we offer comprehensive A-Z furnishing packages featuring luxury furniture packages, custom designer pieces, and durable furniture perfect for rental properties. Our same-day furniture delivery Dubai service and quick home furnishing solutions ensure your space is rent-ready when you need it. Whether it's a complete 2-bedroom furnishing package in Downtown Dubai or short-term rental styling for Dubai Marina properties, we deliver higher ROI through curated home furnishing that maximizes occupancy and rental value.
+              From concept to completion, our A-Z packages cover furniture, lighting, rugs, decor and, in Premium and Luxury, feature walls, chosen to last in a rental. Most apartments are ready 7–20 days after confirmation and building access, depending on the package and layout, so your unit can start earning sooner.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">500+</div>
-              <div className="text-muted-foreground">Portfolio Completed</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">7–20 days</div>
+              <div className="text-muted-foreground">From confirmation to ready</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">100%</div>
-              <div className="text-muted-foreground">Client Satisfaction</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">3 packages</div>
+              <div className="text-muted-foreground">From AED 26,000</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">★★★★★</div>
-              <div className="text-muted-foreground">Award Winning Design</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">13 areas</div>
+              <div className="text-muted-foreground">Across Dubai</div>
             </div>
           </div>
         </article>
