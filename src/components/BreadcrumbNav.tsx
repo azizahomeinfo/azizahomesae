@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -59,7 +60,7 @@ const BreadcrumbNav = ({ items }: BreadcrumbNavProps) => {
           </BreadcrumbItem>
           
           {items.map((item, index) => (
-            <div key={index} className="flex items-center gap-1.5">
+            <Fragment key={index}>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 {item.href ? (
@@ -70,7 +71,7 @@ const BreadcrumbNav = ({ items }: BreadcrumbNavProps) => {
                   <BreadcrumbPage>{item.label}</BreadcrumbPage>
                 )}
               </BreadcrumbItem>
-            </div>
+            </Fragment>
           ))}
         </BreadcrumbList>
       </Breadcrumb>

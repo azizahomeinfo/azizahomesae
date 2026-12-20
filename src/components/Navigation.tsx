@@ -89,7 +89,12 @@ const Navigation = () => {
           {/* Mobile Menu Button & Cart */}
           <div className="md:hidden flex items-center gap-2">
             <CartDrawer />
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-foreground">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="p-2 text-foreground"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+            >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>

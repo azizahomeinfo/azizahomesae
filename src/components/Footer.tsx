@@ -98,7 +98,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a 
-                    href="/projects" 
+                    href="/portfolio" 
                     className="hover:opacity-100 transition-opacity"
                     aria-label="View our portfolio of completed interior design projects"
                   >

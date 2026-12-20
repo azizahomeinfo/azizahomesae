@@ -1615,7 +1615,7 @@ const BlogPost = () => {
               </div>
 
               <div 
-                className="prose prose-lg max-w-none blog-content [&_*]:!text-white [&_h1]:!text-white [&_h2]:!text-white [&_h3]:!text-white [&_p]:!text-white [&_strong]:!text-white [&_li]:!text-white [&_span]:!text-white [&_a]:!text-white"
+                className="prose prose-lg max-w-none blog-content"
                 dangerouslySetInnerHTML={{ __html: article.content }}
               />
 
