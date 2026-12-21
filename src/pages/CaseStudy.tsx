@@ -76,15 +76,7 @@ const CaseStudy = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={project.title} description={project.metaDescription} keywords={project.keywords} path={PATH} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: BASE_URL },
-          { name: "Portfolio", url: `${BASE_URL}/portfolio` },
-          { name: project.building, url: `${BASE_URL}${PATH}` },
-        ]}
-        pageTitle={project.h1}
-        pageDescription={project.metaDescription}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>

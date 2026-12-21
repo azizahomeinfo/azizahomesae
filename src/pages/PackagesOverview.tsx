@@ -90,14 +90,7 @@ const PackagesOverview = () => {
         path="/packages"
         image="https://www.azizahomes.com/package-complete-new.jpg"
       />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Packages", url: "https://www.azizahomes.com/packages" }
-        ]}
-        pageTitle="Packages"
-        pageDescription="Choose from Aziza Home's curated furnishing packages: Essential (from 26,000 AED), Premium (from 30,500 AED), and Luxury (from 52,500 AED). Complete furniture packages for Dubai properties."
-      />
+      <StructuredData />
       <Navigation />
       
       <main className="pt-32 pb-16">

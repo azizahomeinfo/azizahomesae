@@ -1,33 +1,32 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
+import { homeFaqs } from "@/data/homeFaqs";
 
-interface BreadcrumbItem {
-  name: string;
-  url: string;
-}
-
-interface StructuredDataProps {
-  breadcrumbs?: BreadcrumbItem[];
-  pageTitle?: string;
-  pageDescription?: string;
-}
+// The site-wide business markup. Page-specific markup stays on the page: each page's BreadcrumbNav
+// emits the BreadcrumbList that matches its visible breadcrumbs (this component used to emit a second,
+// disagreeing one), and area/intent pages carry their own Service and FAQPage.
 
 // No aggregateRating: Google ignores self-declared ratings on a business's own
 // LocalBusiness/Organization markup and treats unverifiable ones as spam. Reviews
 // belong on the Google Business Profile.
 
-const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredDataProps = {}) => {
+const NOT_AZIZI =
+  "Aziza Home is an independent interior design company and is not affiliated with the property developer Azizi Developments.";
+
+const StructuredData = () => {
   const location = useLocation();
   const baseUrl = "https://www.azizahomes.com";
   // Organization Schema
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${baseUrl}#organization`,
     "name": "Aziza Home",
     "legalName": "Aziza Home Interior Design Services",
     "url": baseUrl,
     "logo": `${baseUrl}/aziza-logo.png`,
     "description": "Premium Japandi-style interior design and complete A-Z furnishing packages in Dubai. Transform your space with minimalist, timeless design.",
+    "disambiguatingDescription": NOT_AZIZI,
     "foundingDate": "2022",
     "email": "info@azizahomes.com",
     "telephone": "+971-55-977-9635",
@@ -61,7 +60,9 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
     "@id": `${baseUrl}#localbusiness`,
     "name": "Aziza Home",
     "image": `${baseUrl}/hero-image-new.jpg`,
-    "description": pageDescription || "Premium interior design and turnkey furnishing packages in Dubai. Specializing in holiday homes, expat relocations, and investor properties.",
+    "description": "Premium interior design and turnkey furnishing packages in Dubai. Specializing in holiday homes, expat relocations, and investor properties.",
+    "disambiguatingDescription": NOT_AZIZI,
+    "parentOrganization": { "@id": `${baseUrl}#organization` },
     "url": baseUrl,
     "telephone": "+971-55-977-9635",
     "email": "info@azizahomes.com",
@@ -111,54 +112,6 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
       "https://in.pinterest.com/azizahomes/"
     ]
   };
-
-  // Dynamic Breadcrumb Schema
-  const generateBreadcrumbSchema = () => {
-    if (!breadcrumbs || breadcrumbs.length === 0) {
-      // Generate default breadcrumbs based on current path
-      const pathSegments = location.pathname.split('/').filter(Boolean);
-      const defaultBreadcrumbs: BreadcrumbItem[] = [
-        { name: "Home", url: baseUrl }
-      ];
-
-      let currentPath = '';
-      pathSegments.forEach((segment) => {
-        currentPath += `/${segment}`;
-        const name = segment
-          .split('-')
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-          .join(' ');
-        defaultBreadcrumbs.push({
-          name: pageTitle || name,
-          url: `${baseUrl}${currentPath}`
-        });
-      });
-
-      return {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": defaultBreadcrumbs.map((crumb, index) => ({
-          "@type": "ListItem",
-          "position": index + 1,
-          "name": crumb.name,
-          "item": crumb.url
-        }))
-      };
-    }
-
-    return {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": breadcrumbs.map((crumb, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "name": crumb.name,
-        "item": crumb.url
-      }))
-    };
-  };
-
-  const breadcrumbSchema = generateBreadcrumbSchema();
 
   // Comprehensive Service Schemas
   const servicesSchemas = [
@@ -211,29 +164,49 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Furnishing Packages",
+        // The three tiers actually sold, priced from a studio (PACKAGE_PRICES / /packages). Rooms are
+        // not sold one at a time, so the old "Living Room" and "Bedroom" offers are gone.
         "itemListElement": [
           {
             "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 26000,
+              "priceCurrency": "AED",
+              "valueAddedTaxIncluded": false
+            },
             "itemOffered": {
               "@type": "Service",
-              "name": "Living Room Package",
-              "description": "Complete living room furnishing with Japandi-style furniture"
+              "name": "Essential Package",
+              "description": "Complete furniture, soft furnishings, lighting and styling for a whole apartment; no feature wall. From AED 26,000 for a studio, excluding VAT and appliances."
             }
           },
           {
             "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 30500,
+              "priceCurrency": "AED",
+              "valueAddedTaxIncluded": false
+            },
             "itemOffered": {
               "@type": "Service",
-              "name": "Bedroom Package",
-              "description": "Full bedroom setup with modern minimalist furniture"
+              "name": "Premium Package",
+              "description": "Everything in Essential plus a designed feature wall in the living area. From AED 30,500 for a studio, excluding VAT and appliances."
             }
           },
           {
             "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 52500,
+              "priceCurrency": "AED",
+              "valueAddedTaxIncluded": false
+            },
             "itemOffered": {
               "@type": "Service",
-              "name": "Complete Home Package",
-              "description": "Entire apartment furnishing solution from A to Z"
+              "name": "Luxury Package",
+              "description": "Upgraded feature walls in the living room and bedroom, richer materials and styling. From AED 52,500 for a studio, excluding VAT and appliances."
             }
           }
         ]
@@ -337,40 +310,11 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Do you provide turnkey furnishing packages in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we offer complete turnkey furnishing packages for Dubai apartments in Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, and JLT. Our packages are rent-ready and move-in ready for investors and expats."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What areas in Dubai do you service?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We provide furniture packages and interior design services across premium Dubai areas including Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, JLT, and Dubai Creek Harbour for both holiday homes and investment properties."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you furnish my investment apartment remotely in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we specialize in remote investor apartment furnishing for Dubai properties. Our turnkey service includes furniture selection, production, delivery, and complete setup - perfect for increasing rental value and achieving higher ROI."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What style of furniture do you offer for Dubai apartments?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We specialize in Japandi-style furniture - a blend of Japanese minimalism and Scandinavian functionality. Our luxury furniture packages feature designer pieces, modern living room sets, and custom furniture perfect for Dubai's premium properties."
-        }
-      }
-    ]
+    "mainEntity": homeFaqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a },
+    })),
   };
 
   return (
@@ -381,16 +325,17 @@ const StructuredData = ({ breadcrumbs, pageTitle, pageDescription }: StructuredD
       <script type="application/ld+json">
         {JSON.stringify(localBusinessSchema)}
       </script>
-      <script type="application/ld+json">
-        {JSON.stringify(breadcrumbSchema)}
-      </script>
-      {servicesSchemas.map((schema, index) => (
-        <script key={`service-${index}`} type="application/ld+json">
-          {JSON.stringify(schema)}
-        </script>
-      ))}
-      {/* The site-wide FAQ belongs to the homepage only. Other pages carry their own FAQ, and two
-          FAQPage blocks on one page confuse search engines about which answers belong to it. */}
+      {/* The company's service list (with the tier offer catalog) belongs to the homepage, /services and
+          /packages. Area, intent and investor pages describe their own Service, and repeating all five
+          on every page made each page claim the same offers. */}
+      {["/", "/services", "/packages"].includes(location.pathname) &&
+        servicesSchemas.map((schema, index) => (
+          <script key={`service-${index}`} type="application/ld+json">
+            {JSON.stringify(schema)}
+          </script>
+        ))}
+      {/* The homepage FAQ belongs to the homepage only (HomeFaq shows the same list). Other pages carry
+          their own FAQ, and two FAQPage blocks on one page confuse search engines. */}
       {location.pathname === "/" && (
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}

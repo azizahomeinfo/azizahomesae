@@ -86,6 +86,7 @@ const LocationFurnishing = () => {
     serviceType: `Apartment Furnishing in ${page.areaName}`,
     provider: {
       "@type": "LocalBusiness",
+      "@id": `${BASE_URL}#localbusiness`,
       name: "Aziza Home",
       url: BASE_URL,
     },
@@ -109,15 +110,7 @@ const LocationFurnishing = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={page.title} description={page.metaDescription} keywords={page.keywords} path={PATH} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: BASE_URL },
-          { name: "Furnishing", url: `${BASE_URL}/services` },
-          { name: page.areaName, url: `${BASE_URL}${PATH}` },
-        ]}
-        pageTitle={page.h1}
-        pageDescription={page.metaDescription}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>

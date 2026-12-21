@@ -81,14 +81,7 @@ const ProjectGallery = () => {
         path="/portfolio"
         image="https://www.azizahomes.com/portfolio-1-3.jpg"
       />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Portfolio", url: "https://www.azizahomes.com/portfolio" }
-        ]}
-        pageTitle="Portfolio"
-        pageDescription="Explore Aziza Home's stunning Palace Emaar Beachfront project. A serene two-bedroom apartment featuring classic minimalist design blending Japandi warmth with sophisticated coastal elegance."
-      />
+      <StructuredData />
       <Navigation />
       
       {/* Hero Section */}
@@ -141,7 +134,7 @@ const ProjectGallery = () => {
                 </div>
                 <div className="space-y-6">
                   <p className="text-lg leading-relaxed text-foreground/80">
-                    Aziza Home provides complete turnkey furnishing and interior design solutions for apartments, villas, and holiday homes across Dubai. From concept to handover, we handle everything — including design, furniture sourcing, custom joinery, décor styling, logistics, and installation — delivering beautifully coordinated spaces in as little as 10 to 15 business days. Our mission is to make premium design effortless, offering clients cohesive, high-quality interiors that enhance comfort, value, and rental appeal.
+                    Aziza Home provides complete turnkey furnishing and interior design solutions for apartments, villas, and holiday homes across Dubai. From concept to handover, we handle everything — including design, furniture sourcing, custom joinery, décor styling, logistics, and installation — delivering beautifully coordinated spaces, typically in 7–20 days depending on package and layout. Our mission is to make premium design effortless, offering clients cohesive, high-quality interiors that enhance comfort, value, and rental appeal.
                   </p>
                   <h3 className="font-heading text-2xl">The Project</h3>
                 </div>

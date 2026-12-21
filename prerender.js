@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 const toAbsolute = (p) => path.resolve(__dirname, p)
@@ -51,14 +52,76 @@ const routePriorities = {
 // Default config for blog posts and other pages
 const defaultConfig = { priority: '0.7', changefreq: 'monthly' }
 
+// lastmod is the date the page's own content last changed, read from git. It used to be the build
+// date on every URL, so each deploy told crawlers all 33 pages had just changed; search and AI
+// engines learn to ignore such a sitemap and kept serving old copies (prices, address, delivery
+// times) months after the site changed (AEO audit, 2026-12-21). Shared chrome (navigation, footer)
+// is deliberately not counted: a menu edit is not new content. Pages built with useTranslation keep
+// much of their copy in src/i18n/locales, so those routes count that folder too.
+const PAGE_SOURCES = {
+  '/': ['src/i18n/locales', 'src/pages/Index.tsx', 'src/components/Hero.tsx', 'src/components/Projects.tsx', 'src/components/Packages.tsx', 'src/components/About.tsx', 'src/components/HomeFaq.tsx', 'src/data/homeFaqs.ts'],
+  '/about': ['src/i18n/locales', 'src/pages/AboutUs.tsx'],
+  '/services': ['src/i18n/locales', 'src/pages/Services.tsx'],
+  '/packages': ['src/i18n/locales', 'src/pages/PackagesOverview.tsx'],
+  '/portfolio': ['src/i18n/locales', 'src/pages/ProjectGallery.tsx', 'src/data/caseStudies.ts'],
+  '/contact': ['src/i18n/locales', 'src/pages/ContactPage.tsx'],
+  '/blog': ['src/i18n/locales', 'src/pages/Blog.tsx'],
+  '/minimalist-apartment-furnishing-dubai': ['src/pages/MinimalistApartmentDubai.tsx'],
+  '/investors-furnishing-dubai': ['src/pages/InvestorsFurnishingDubai.tsx'],
+  '/turnkey-vs-interior-designer-dubai': ['src/pages/TurnkeyVsInteriorDesigner.tsx'],
+  '/holiday-home-furnishing-dubai': ['src/pages/IntentFurnishing.tsx', 'src/data/intentPages.ts'],
+  '/villa-furnishing-dubai': ['src/pages/IntentFurnishing.tsx', 'src/data/intentPages.ts'],
+}
+const pageSources = (route) => {
+  if (PAGE_SOURCES[route]) return PAGE_SOURCES[route]
+  if (route.startsWith('/blog/')) return ['src/pages/BlogPost.tsx']
+  if (route.startsWith('/furnishing/')) return ['src/pages/LocationFurnishing.tsx', 'src/data/locationPages.ts']
+  if (route.startsWith('/portfolio/')) return ['src/pages/CaseStudy.tsx', 'src/data/caseStudies.ts']
+  return null
+}
+
+const git = (args) => {
+  try {
+    return execFileSync('git', args, { cwd: __dirname, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return null
+  }
+}
+
+// In a shallow clone every file unchanged since the cut-off gets the cut-off commit's date, so a
+// short history (say --depth 1 to 20) puts one recent date on most URLs again. No lastmod at all is
+// better than a wrong one, so the sitemap leaves it out unless the history is full or at least
+// MIN_SHALLOW_COMMITS deep (this checkout is shallow at ~200 commits, cut off in early Oct 2026).
+const MIN_SHALLOW_COMMITS = 100
+const commitCount = Number(git(['rev-list', '--count', 'HEAD']) ?? 0)
+const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'
+const gitUsable = commitCount > 1 && (!shallow || commitCount >= MIN_SHALLOW_COMMITS)
+if (!gitUsable) {
+  console.warn(`WARNING sitemap: git history missing or too short (${commitCount} commits, shallow=${shallow}); writing the sitemap WITHOUT lastmod`)
+}
+
+function lastmodFor(route) {
+  if (!gitUsable) return null
+  const files = pageSources(route)
+  if (!files) {
+    console.warn(`WARNING sitemap: no source files mapped for ${route}; add it to PAGE_SOURCES (no lastmod written)`)
+    return null
+  }
+  const date = git(['log', '-1', '--format=%cI', '--', ...files])
+  if (!date) {
+    console.warn(`WARNING sitemap: no commit found for ${route} (${files.join(', ')}); no lastmod written`)
+    return null
+  }
+  return date
+}
+
 function generateSitemap(routes) {
-  const currentDate = new Date().toISOString().split('T')[0]
-  
   const urls = routes.map(route => {
     const config = routePriorities[route] || defaultConfig
+    const lastmod = lastmodFor(route)
     return `  <url>
-    <loc>${SITE_URL}${route}</loc>
-    <lastmod>${currentDate}T00:00:00+00:00</lastmod>
+    <loc>${SITE_URL}${route}</loc>${lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>${config.changefreq}</changefreq>
     <priority>${config.priority}</priority>
   </url>`

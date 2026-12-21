@@ -22,14 +22,7 @@ const ContactPage = () => {
         path="/contact"
         image="https://www.azizahomes.com/team-photo.jpg"
       />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Contact", url: "https://www.azizahomes.com/contact" }
-        ]}
-        pageTitle="Contact"
-        pageDescription="Get a custom interior design consultation with Aziza Home. Share your vision and receive a personalized design proposal with mood boards, 3D rendering, timeline, and transparent pricing."
-      />
+      <StructuredData />
       <Navigation />
       
       <main className="pt-32 pb-20">

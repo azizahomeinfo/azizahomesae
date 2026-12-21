@@ -18,22 +18,25 @@ const About = () => {
               With years of experience in interior design and furniture production, we create harmonious spaces that reflect your personal style while delivering move-in ready solutions. Whether you're an investor seeking to increase rental value, a relocating professional needing expat home setup, or a property owner looking for holiday home furnishing in Dubai, our complete apartment setup service handles everything remotely—from furniture selection to delivery and installation.
             </p>
             <p>
-              From concept to completion, we offer comprehensive A-Z furnishing packages featuring luxury furniture packages, custom designer pieces, and durable furniture perfect for rental properties. Our same-day furniture delivery Dubai service and quick home furnishing solutions ensure your space is rent-ready when you need it. Whether it's a complete 2-bedroom furnishing package in Downtown Dubai or short-term rental styling for Dubai Marina properties, we deliver higher ROI through curated home furnishing that maximizes occupancy and rental value.
+              From concept to completion, we offer comprehensive A-Z furnishing packages featuring luxury furniture packages, custom designer pieces, and durable furniture perfect for rental properties. One team handles design, supply, delivery and installation, so a standard apartment is rent-ready in 7–20 days, depending on package and layout. Whether it's a complete 2-bedroom furnishing package in Downtown Dubai or short-term rental styling for Dubai Marina properties, we deliver higher ROI through curated home furnishing that maximizes occupancy and rental value.
             </p>
           </div>
 
+          {/* Facts only. The old row ("500+ Portfolio Completed", "100% Client Satisfaction",
+              "★★★★★ Award Winning Design") could not be backed up, and AI answer engines repeat such
+              claims as fact (AEO audit, 2026-12-21). No star rating until real Google reviews exist. */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">500+</div>
-              <div className="text-muted-foreground">Portfolio Completed</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">2022</div>
+              <div className="text-muted-foreground">Founded in Dubai</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">100%</div>
-              <div className="text-muted-foreground">Client Satisfaction</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">3</div>
+              <div className="text-muted-foreground">Package tiers, priced by layout</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-heading font-semibold text-primary mb-2">★★★★★</div>
-              <div className="text-muted-foreground">Award Winning Design</div>
+              <div className="text-4xl font-heading font-semibold text-primary mb-2">A–Z</div>
+              <div className="text-muted-foreground">Design to installation, one team</div>
             </div>
           </div>
         </article>

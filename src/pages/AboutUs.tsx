@@ -19,14 +19,7 @@ const AboutUs = () => {
         path="/about"
         image="https://www.azizahomes.com/founder-veronica.jpg"
       />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "About Us", url: "https://www.azizahomes.com/about" }
-        ]}
-        pageTitle="About Us"
-        pageDescription="Meet Veronica Xu and the Aziza Home team. Founded in 2022, we blend Japanese wabi-sabi with Scandinavian design to create timeless, tranquil spaces in Dubai."
-      />
+      <StructuredData />
       <Navigation />
       
       <main className="pt-32 pb-20">
@@ -39,6 +32,13 @@ const AboutUs = () => {
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
               Creating harmonious spaces that blend Japanese minimalism with Scandinavian warmth
+            </p>
+            {/* Said in plain words because AI answer engines confuse "Aziza Home" with the developer
+                Azizi and send people there (AEO audit, 2026-12-21). Keep it in step with llms.txt. */}
+            <p className="text-base text-muted-foreground max-w-3xl mx-auto mt-4">
+              Aziza Home is an independent Dubai interior design company, founded in 2022, that sells
+              turnkey apartment furnishing packages. It is not affiliated with the property developer
+              Azizi Developments.
             </p>
           </div>
 

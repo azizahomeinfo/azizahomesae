@@ -304,7 +304,7 @@ const BlogPost = () => {
             
             <div class="text-center">
               <span class="inline-block bg-primary/10 text-primary px-6 py-3 rounded-full font-medium">
-                ✅ Installed within 10–15 business days
+                ✅ One team from design to installation
               </span>
             </div>
           </section>
@@ -834,7 +834,7 @@ const BlogPost = () => {
 
             <div class="text-center">
               <div class="inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold text-sm">
-                ⚡ Completed within 10–15 business days
+                ⚡ One team from design to handover
               </div>
             </div>
           </section>
@@ -1379,7 +1379,7 @@ const BlogPost = () => {
 
             <div class="text-center">
               <div class="inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold text-sm">
-                ⚡ Completed within 12–18 business days
+                ⚡ One team from design to handover
               </div>
             </div>
           </section>

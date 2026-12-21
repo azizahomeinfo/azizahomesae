@@ -147,14 +147,7 @@ const MinimalistApartmentDubai = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} path={PATH} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Minimalist Apartment Furnishing Dubai", url: `https://www.azizahomes.com${PATH}` },
-        ]}
-        pageTitle="Minimalist Apartment Furnishing Dubai"
-        pageDescription={DESCRIPTION}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>

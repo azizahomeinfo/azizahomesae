@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Packages from "@/components/Packages";
 import About from "@/components/About";
+import HomeFaq from "@/components/HomeFaq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ClientInfoDialog from "@/components/ClientInfoDialog";
@@ -31,6 +32,7 @@ const Index = () => {
         <Projects />
         <Packages onPackageClick={() => setPackageClicked(true)} />
         <About />
+        <HomeFaq />
         <Contact />
       </main>
       <Footer />

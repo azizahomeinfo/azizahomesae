@@ -153,14 +153,7 @@ const TurnkeyVsInteriorDesigner = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} path={PATH} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Turnkey vs Interior Designer", url: `https://www.azizahomes.com${PATH}` },
-        ]}
-        pageTitle="Turnkey Furnishing vs Interior Designer vs DIY in Dubai"
-        pageDescription={DESCRIPTION}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>

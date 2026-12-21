@@ -77,6 +77,7 @@ const IntentFurnishing = () => {
     serviceType: page.h1,
     provider: {
       "@type": "LocalBusiness",
+      "@id": `${BASE_URL}#localbusiness`,
       name: "Aziza Home",
       url: BASE_URL,
     },
@@ -91,15 +92,7 @@ const IntentFurnishing = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={page.title} description={page.metaDescription} keywords={page.keywords} path={page.path} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: BASE_URL },
-          { name: "Services", url: `${BASE_URL}/services` },
-          { name: page.badge, url: `${BASE_URL}${page.path}` },
-        ]}
-        pageTitle={page.h1}
-        pageDescription={page.metaDescription}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>

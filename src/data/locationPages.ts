@@ -439,7 +439,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Do you furnish brand-new handover units in Dubai Hills?",
-        a: "Yes — post-handover furnishing is our most common Dubai Hills request. Send us your handover date and layout, and we schedule design and delivery so the home is ready within about two weeks of receiving keys.",
+        a: "Yes — post-handover furnishing is our most common Dubai Hills request. Send us your handover date and layout, and we schedule design and delivery so installation starts as soon as you have keys. Apartments typically take 7–20 days, depending on package and layout.",
       },
       {
         q: "Can you furnish a full villa in Dubai Hills Estate?",
@@ -599,9 +599,9 @@ export const locationPages: LocationPageData[] = [
     badge: "Creek Harbour Furnishing",
     h1: "Apartment Furnishing in Dubai Creek Harbour",
     subtitle:
-      "Post-handover furniture packages for Emaar's waterfront district — from bare handover to listed in two weeks.",
+      "Post-handover furniture packages for Emaar's waterfront district — from bare handover to a furnished, rental-ready listing.",
     intro: [
-      "Dubai Creek Harbour is still in its handover era: towers keep completing, and most owners receive a completely bare apartment — no wardrobes styled, no curtains, builder-white walls. The gap between 'keys received' and 'earning rent' is exactly what our packages close, typically within two weeks of handover.",
+      "Dubai Creek Harbour is still in its handover era: towers keep completing, and most owners receive a completely bare apartment — no wardrobes styled, no curtains, builder-white walls. The gap between 'keys received' and 'earning rent' is exactly what our packages close, typically in 7–20 days from handover and building access, depending on package and layout.",
       "The district draws professionals who want Downtown's skyline without Downtown's prices, plus early investors positioning for the area's growth. Because so much inventory hands over at once, the units that lease first are the ones that look finished — furnished listings stand out sharply against the flood of bare-shell competition.",
       "We work with Emaar's handover and community procedures across Creek Horizon, Harbour Views, 17 Icon Bay, Creek Palace and Address Harbour Point, timing delivery slots around the district's construction logistics.",
     ],
@@ -611,7 +611,7 @@ export const locationPages: LocationPageData[] = [
         desc: "When a whole tower hands over at once, furnished units lease first — bare shells wait months.",
       },
       {
-        title: "Keys-to-Income in ~2 Weeks",
+        title: "Keys-to-Income, Fast",
         desc: "We schedule around your Emaar handover date so the apartment earns almost immediately.",
       },
       {
@@ -633,7 +633,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "I'm receiving handover in Creek Harbour soon — when should I contact you?",
-        a: "Two to four weeks before your handover date is ideal. We agree the package and design direction in advance, then deliver and install as soon as you have keys and building access — most units are rental-ready within two weeks of handover.",
+        a: "Two to four weeks before your handover date is ideal. We agree the package and design direction in advance, then deliver and install as soon as you have keys and building access — most units are rental-ready 7–20 days after handover, depending on package and layout.",
       },
       {
         q: "Do Creek Harbour rentals really need furnishing?",
@@ -794,7 +794,7 @@ export const locationPages: LocationPageData[] = [
     intro: [
       "Meydan and the wider MBR City district sit minutes from Downtown but hand over at prices well below it — which is exactly why investor activity here is intense. Sobha Hartland, Azizi Riviera, and District One deliver thousands of new units, and nearly all of them arrive bare.",
       "The rental audience is a blend: professionals commuting to Downtown and DIFC who want newer buildings for less, and a growing short-stay market around the Meydan Racecourse events calendar and the district's lagoon attractions. Both segments filter by photos, and in a district full of same-year buildings, interiors are the only real differentiator.",
-      "Most of our Meydan work is post-handover: owners contact us with a handover date, we prepare the package in advance, and the apartment goes from bare shell to photographed listing within about two weeks of keys — often while neighbouring units are still empty concrete.",
+      "Most of our Meydan work is post-handover: owners contact us with a handover date, we prepare the package in advance, and the apartment goes from bare shell to photographed listing, typically in 7–20 days from keys depending on package and layout — often while neighbouring units are still empty concrete.",
     ],
     whyFurnish: [
       {
@@ -807,7 +807,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         title: "Handover-Synced Setup",
-        desc: "Package agreed pre-handover, installed the week you get keys, listed within ~two weeks.",
+        desc: "Package agreed before handover, so installation starts as soon as you get keys.",
       },
     ],
     popularBuildings: [

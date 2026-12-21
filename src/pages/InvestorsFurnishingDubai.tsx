@@ -192,6 +192,7 @@ const InvestorsFurnishingDubai = () => {
     serviceType: "Apartment Furnishing for Investors",
     provider: {
       "@type": "LocalBusiness",
+      "@id": `https://www.azizahomes.com#localbusiness`,
       name: "Aziza Home",
       areaServed: "Dubai, United Arab Emirates",
       url: "https://www.azizahomes.com",
@@ -209,14 +210,7 @@ const InvestorsFurnishingDubai = () => {
   return (
     <div className="min-h-screen bg-background">
       <MultilingualSEO title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} path={PATH} />
-      <StructuredData
-        breadcrumbs={[
-          { name: "Home", url: "https://www.azizahomes.com" },
-          { name: "Investor Furnishing Dubai", url: `https://www.azizahomes.com${PATH}` },
-        ]}
-        pageTitle="Dubai Apartment Furnishing for Investors"
-        pageDescription={DESCRIPTION}
-      />
+      <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
