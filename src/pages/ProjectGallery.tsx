@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import Footer from "@/components/Footer";
@@ -111,6 +112,13 @@ const ProjectGallery = () => {
                   <p className="text-lg leading-relaxed text-foreground/80">
                     {project.description}
                   </p>
+                  {/* The case study was reachable only from the sitemap: nothing on the site linked to it. */}
+                  <Link
+                    to="/portfolio/palace-emaar-beachfront"
+                    className="inline-block mt-6 font-semibold underline underline-offset-4 hover:opacity-80"
+                  >
+                    Read the Palace Emaar Beachfront case study
+                  </Link>
                 </div>
                 <div>
                   <img 

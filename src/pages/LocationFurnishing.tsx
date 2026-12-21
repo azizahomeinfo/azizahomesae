@@ -323,6 +323,15 @@ const LocationFurnishing = () => {
               </Link>
             </p>
           )}
+          {/* The 2026 price guide is the most commercial post but had one inbound link (the blog index). */}
+          {page.relatedBlog?.href !== "/blog/cost-to-furnish-apartment-dubai" && (
+            <p className="text-center mt-3 text-sm text-muted-foreground">
+              Budgeting?{" "}
+              <Link to="/blog/cost-to-furnish-apartment-dubai" className="text-primary underline underline-offset-4">
+                How much it costs to furnish an apartment in Dubai (2026 price guide)
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

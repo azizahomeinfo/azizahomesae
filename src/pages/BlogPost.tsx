@@ -102,7 +102,7 @@ const BlogPost = () => {
         <div class="space-y-12">
           <!-- Hero Section -->
           <div class="text-center max-w-3xl mx-auto space-y-6">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Maximize Your Annual Rental ROI in Downtown Dubai</h1>
+            <h2 class="text-4xl md:text-5xl font-bold text-white">Maximize Your Annual Rental ROI in Downtown Dubai</h2>
             <p class="text-xl text-white/90">Upgrade your interior. Increase your rental returns by 10–15% per year — without changing your location.</p>
             
             <div class="flex justify-center pt-4">
@@ -614,7 +614,7 @@ const BlogPost = () => {
         <div class="space-y-12">
           <!-- Hero Section -->
           <div class="text-center max-w-3xl mx-auto space-y-6">
-            <h1 class="text-4xl md:text-5xl font-bold text-foreground">Maximize Your Holiday Home ROI in Dubai Marina</h1>
+            <h2 class="text-4xl md:text-5xl font-bold text-foreground">Maximize Your Holiday Home ROI in Dubai Marina</h2>
             <p class="text-xl text-muted-foreground">Transform your Dubai Marina property into a high-performing holiday rental. Increase your nightly rates by 20–30% and achieve 70%+ occupancy with strategic interior design.</p>
             
             <div class="flex justify-center pt-4">
@@ -941,7 +941,7 @@ const BlogPost = () => {
         <div class="space-y-12">
           <!-- Hero Section -->
           <div class="text-center max-w-3xl mx-auto space-y-6">
-            <h1 class="text-4xl md:text-5xl font-bold text-foreground">How Much Does It Cost to Furnish an Apartment in Dubai? (2026 Price Guide)</h1>
+            <h2 class="text-4xl md:text-5xl font-bold text-foreground">How Much Does It Cost to Furnish an Apartment in Dubai? (2026 Price Guide)</h2>
             <p class="text-xl text-muted-foreground">Real numbers for studios to 3-bedroom apartments — package prices, what's included, the hidden costs of DIY furnishing, and how to budget by rental strategy.</p>
 
             <div class="flex justify-center pt-4">
@@ -1093,7 +1093,7 @@ const BlogPost = () => {
         <div class="space-y-12">
           <!-- Hero Section -->
           <div class="text-center max-w-3xl mx-auto space-y-6">
-            <h1 class="text-4xl md:text-5xl font-bold text-foreground">JVC Family Rental Furnishing: Maximize Your ROI with Long-Term Tenants</h1>
+            <h2 class="text-4xl md:text-5xl font-bold text-foreground">JVC Family Rental Furnishing: Maximize Your ROI with Long-Term Tenants</h2>
             <p class="text-xl text-muted-foreground">Attract stable family tenants in Jumeirah Village Circle with strategic furnishing. Increase your rental income by 12–18% and reduce vacancy with family-friendly design.</p>
             
             <div class="flex justify-center pt-4">
@@ -1527,13 +1527,13 @@ const BlogPost = () => {
       "jvc-family-rental-furnishing-roi-guide": "https://www.azizahomes.com/blog-jvc-family-rentals.jpg",
       "cost-to-furnish-apartment-dubai": "https://www.azizahomes.com/package-complete-new.jpg"
     };
-    return imageMap[slug] || "https://www.azizahomes.com/hero-image-new.jpg";
+    return imageMap[slug] || "https://www.azizahomes.com/og-image.jpg";
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{article.title} - Aziza Home Blog | Interior Design & Real Estate Dubai</title>
+        <title>{`${article.title} | Aziza Home`}</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={`${article.category}, Dubai interior design, home furnishing, property investment, Aziza Home`} />
         <link rel="canonical" href={`https://www.azizahomes.com/blog/${slug}`} />
@@ -1546,8 +1546,6 @@ const BlogPost = () => {
         <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={`https://www.azizahomes.com/blog/${slug}`} />
         <meta property="og:image" content={getImageUrl(slug || '')} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="Aziza Home" />
         
         {/* Twitter Card Meta Tags */}

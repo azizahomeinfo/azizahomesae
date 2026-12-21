@@ -132,6 +132,14 @@ const Footer = () => {
                     Investor Furnishing Packages
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="/minimalist-apartment-furnishing-dubai"
+                    className="hover:opacity-100 transition-opacity"
+                  >
+                    Minimalist Apartment Furnishing
+                  </a>
+                </li>
               </ul>
             </div>
 

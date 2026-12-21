@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, MapPin, Package, Clock, Building2 } from "lucide-react";
+import { ArrowRight, MessageCircle, MapPin, Package, Building2 } from "lucide-react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -104,7 +104,9 @@ const CaseStudy = () => {
       {/* Project facts */}
       <section className="py-8 border-y border-border bg-secondary/30">
         <div className="container mx-auto px-4 max-w-4xl">
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {/* No timeline here: delivery time is never advertised in badges (material shortages make it hard to
+              keep). The project's own duration stays in the narrative, as a fact about that job. */}
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div>
               <dt className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground mb-1"><Building2 className="h-3.5 w-3.5" /> Building</dt>
               <dd className="font-semibold text-sm md:text-base">{project.building}</dd>
@@ -116,10 +118,6 @@ const CaseStudy = () => {
             <div>
               <dt className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground mb-1"><Package className="h-3.5 w-3.5" /> Package</dt>
               <dd className="font-semibold text-sm md:text-base">{project.packageTier}</dd>
-            </div>
-            <div>
-              <dt className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground mb-1"><Clock className="h-3.5 w-3.5" /> Timeline</dt>
-              <dd className="font-semibold text-sm md:text-base">{project.timeline}</dd>
             </div>
           </dl>
         </div>
@@ -174,7 +172,7 @@ const CaseStudy = () => {
               {otherProjects.map((c) => (
                 <Link key={c.slug} to={`/portfolio/${c.slug}`} className="group bg-card border border-border rounded-lg p-5 hover:border-primary transition-colors">
                   <h3 className="font-semibold mb-1 group-hover:text-primary transition-colors">{c.building}</h3>
-                  <p className="text-sm text-muted-foreground">{c.packageTier} package · {c.timeline}</p>
+                  <p className="text-sm text-muted-foreground">{c.packageTier} package</p>
                   <span className="inline-flex items-center text-sm text-primary mt-3">
                     View project <ArrowRight className="ml-1 h-3.5 w-3.5" />
                   </span>

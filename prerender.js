@@ -300,6 +300,23 @@ const routesToPrerender = [
       }
     }
 
+    // dist/index.html is also what the host serves, with status 200, for every URL that has no
+    // file of its own: /workspace, /auth, and any mistyped or retired address. Raw, that is the
+    // homepage saying "index, follow" with canonical "/" — a soft 404 Google may index under the
+    // wrong URL (audit 2026-12-21: /this-does-not-exist, /projects, /blog/not-a-real-post all did).
+    // The host cannot be told to answer 404 (it ignores _redirects status codes and _headers), so
+    // before anything else runs, a non-root address turns that copy into noindex with no canonical.
+    // NotFound's own noindex then takes over once React mounts. Must stay the LAST tag in <head>,
+    // after the robots and canonical tags it edits.
+    if (url === '/') {
+      html = html.replace(
+        '</head>',
+        `<script>(function(){if(location.pathname.replace(/\\/+$/,'')==='')return;` +
+          `document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]').forEach(function(r){r.setAttribute('content','noindex, follow')});` +
+          `var c=document.querySelector('link[rel="canonical"]');if(c)c.parentNode.removeChild(c);})()</script>\n</head>`,
+      )
+    }
+
     // Create directory structure for clean URLs
     // / -> /index.html
     // /about -> /about/index.html (so /about serves the HTML)
