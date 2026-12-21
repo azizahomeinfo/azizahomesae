@@ -89,19 +89,39 @@ const git = (args) => {
 }
 
 // In a shallow clone every file unchanged since the cut-off gets the cut-off commit's date, so a
-// short history (say --depth 1 to 20) puts one recent date on most URLs again. No lastmod at all is
-// better than a wrong one, so the sitemap leaves it out unless the history is full or at least
-// MIN_SHALLOW_COMMITS deep (this checkout is shallow at ~200 commits, cut off in early Oct 2026).
+// short history (say --depth 1 to 20) puts one recent date on most URLs again. Git dates are used only
+// when the history is full or at least MIN_SHALLOW_COMMITS deep (this checkout is shallow at ~200
+// commits, cut off in early Oct 2026).
 const MIN_SHALLOW_COMMITS = 100
 const commitCount = Number(git(['rev-list', '--count', 'HEAD']) ?? 0)
 const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'
 const gitUsable = commitCount > 1 && (!shallow || commitCount >= MIN_SHALLOW_COMMITS)
+
+// Lovable's build is such a short clone (the live sitemap came out with no lastmod, 2026-12-21). So
+// the dates travel in git instead: every build here rewrites public/sitemap.xml with git dates, that
+// file is committed, and a build without usable history reuses its dates. Commit public/sitemap.xml
+// after a local build whenever page content changes, or the live dates fall behind (older, never
+// newer than the truth).
+const committedLastmods = (() => {
+  const file = toAbsolute('public/sitemap.xml')
+  if (!fs.existsSync(file)) return new Map()
+  const xml = fs.readFileSync(file, 'utf-8')
+  const map = new Map()
+  for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    map.set(m[1].trim(), m[2].trim())
+  }
+  return map
+})()
 if (!gitUsable) {
-  console.warn(`WARNING sitemap: git history missing or too short (${commitCount} commits, shallow=${shallow}); writing the sitemap WITHOUT lastmod`)
+  console.warn(`WARNING sitemap: git history missing or too short (${commitCount} commits, shallow=${shallow}); using the ${committedLastmods.size} dates in the committed public/sitemap.xml`)
 }
 
 function lastmodFor(route) {
-  if (!gitUsable) return null
+  if (!gitUsable) {
+    const date = committedLastmods.get(`${SITE_URL}${route}`)
+    if (!date) console.warn(`WARNING sitemap: ${route} has no date in public/sitemap.xml; no lastmod written`)
+    return date ?? null
+  }
   const files = pageSources(route)
   if (!files) {
     console.warn(`WARNING sitemap: no source files mapped for ${route}; add it to PAGE_SOURCES (no lastmod written)`)
