@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import popupImage from "@/assets/popup-image.webp";
-import { supabase } from "@/lib/supabase-ssr";
+import { loadSupabase } from "@/lib/supabase-lazy";
 import {
   Dialog,
   DialogContent,
@@ -68,6 +68,7 @@ const ClientInfoDialog = ({ delay = 5000, triggerOnPackageClick = false }: Clien
 
   const onSubmit = async (data: FormValues) => {
     try {
+      const supabase = await loadSupabase();
       const { error } = await supabase
         .from('client_submissions')
         .insert([{

@@ -30,6 +30,8 @@ export default defineConfig(({ mode }) => ({
         },
       },
     },
+    // dist/.vite/manifest.json: entry-server.tsx reads it to preload each page's chunk at prerender.
+    manifest: true,
     assetsInlineLimit: 0,
     copyPublicDir: true,
   },

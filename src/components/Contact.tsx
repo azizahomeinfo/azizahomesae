@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { supabase } from "@/lib/supabase-ssr";
+import { loadSupabase } from "@/lib/supabase-lazy";
 import { useState } from "react";
 import { z } from "zod";
 import { trackAbConversion } from "@/hooks/useABVariant";
@@ -20,10 +20,13 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Kept now: React clears e.currentTarget once this handler awaits, and reset() below then
+    // threw AFTER the save, so a sent message showed "Failed" and invited a duplicate.
+    const form = e.currentTarget;
     setIsSubmitting(true);
 
     try {
-      const formData = new FormData(e.currentTarget);
+      const formData = new FormData(form);
       const data = {
         name: formData.get("name") as string,
         email: formData.get("email") as string,
@@ -33,6 +36,8 @@ const Contact = () => {
 
       // Validate input
       const validated = contactSchema.parse(data);
+
+      const supabase = await loadSupabase();
 
       // Get current user (if logged in)
       const { data: { user } } = await supabase.auth.getUser();
@@ -67,7 +72,7 @@ const Contact = () => {
       }
 
       toast.success("Thank you for your message! We'll get back to you soon.");
-      e.currentTarget.reset();
+      form.reset();
     } catch (error) {
       if (error instanceof z.ZodError) {
         toast.error(error.errors[0].message);

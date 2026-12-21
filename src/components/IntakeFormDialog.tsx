@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { supabase } from "@/lib/supabase-ssr";
+import { loadSupabase } from "@/lib/supabase-lazy";
 import { toast } from "sonner";
 import { z } from "zod";
 import { trackAbConversion } from "@/hooks/useABVariant";
@@ -43,10 +43,13 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Kept now: React clears e.currentTarget once this handler awaits, and reset() below then
+    // threw AFTER the save, so a sent message showed "Failed" and invited a duplicate.
+    const form = e.currentTarget;
     setIsSubmitting(true);
 
     try {
-      const formData = new FormData(e.currentTarget);
+      const formData = new FormData(form);
       const finalClientType = clientType === "other" ? otherClientType : clientType;
       const finalDesignStyles = [...designStyles];
       if (otherDesignStyle.trim()) {
@@ -78,6 +81,7 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
       const validated = intakeFormSchema.parse(data);
 
       // Get current user (if logged in)
+      const supabase = await loadSupabase();
       const { data: { user } } = await supabase.auth.getUser();
 
       // Insert into database
@@ -140,7 +144,7 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
       });
 
       setIsSubmitted(true);
-      e.currentTarget.reset();
+      form.reset();
       setDesignStyles([]);
       setColorPalettes([]);
       setSpacesToDesign([]);
