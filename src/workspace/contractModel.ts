@@ -88,11 +88,31 @@ export const EURO_BANK: readonly (readonly [string, string])[] = [
   ["Bank Name", "Wio Bank PJSC"],
   ["Swift Code", "WIOBAEADXXX"],
 ];
-export type BankChoice = "standard" | "euro";
-export const bankChoiceOf = (d: { bank?: BankChoice | null }): BankChoice => (d.bank === "euro" ? "euro" : "standard");
+/** Our WIO Swiss franc account, from the bank's confirmation letter of 2026-12-24. */
+export const CHF_BANK: readonly (readonly [string, string])[] = [
+  ["Account Name", "Aziza Home Swiss Francs"],
+  ["Account Holder", "AZIZA HOME L.L.C-FZ"],
+  ["Currency", "CHF"],
+  ["IBAN", "AE170860000009733649646"],
+  ["Account Number", "9733649646"],
+  ["Routing Code", "808610001"],
+  ["Bank Name", "Wio Bank PJSC"],
+  ["Swift Code", "WIOBAEADXXX"],
+];
+
+export type BankChoice = "standard" | "euro" | "chf";
+export const BANK_CHOICES: { value: BankChoice; label: string }[] = [
+  { value: "standard", label: "Standard — AED (WIO)" },
+  { value: "euro", label: "Euro account — EUR (WIO)" },
+  { value: "chf", label: "Swiss franc account — CHF (WIO)" },
+];
+export const bankChoiceOf = (d: { bank?: BankChoice | null }): BankChoice =>
+  (d.bank === "euro" || d.bank === "chf" ? d.bank : "standard");
 /** The rows printed under the goods table: the standard account, or this contract's own. */
-export const bankRows = (d: { vatCharged: boolean; bank?: BankChoice | null }) =>
-  (bankChoiceOf(d) === "euro" ? EURO_BANK : bankFor(d.vatCharged)) as readonly (readonly [string, string])[];
+export const bankRows = (d: { vatCharged: boolean; bank?: BankChoice | null }) => {
+  const c = bankChoiceOf(d);
+  return (c === "euro" ? EURO_BANK : c === "chf" ? CHF_BANK : bankFor(d.vatCharged)) as readonly (readonly [string, string])[];
+};
 // Running footer (left side). Kept on both versions for now — awaiting Veronica on the individual version.
 export const footerLeft = (_vatCharged: boolean) => "Aziza Home L.L.C-FZ · Dubai, UAE";
 export const DEFAULT_DELIVERY_DAYS = "10–15";

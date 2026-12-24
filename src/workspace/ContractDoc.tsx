@@ -28,7 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { shortDate } from "./format";
 import {
-  CATEGORIES, CONTRACT_UNIT_TYPES, EMIRATES, SIGNATURE_COPY, bankChoiceOf, bankRows, emirateOf, footerLeft, sellerFor, USE_TYPES, aedWhole, buildContract, contractFromProposal, contractMoney, sectionsAsGroups, fillClause, makeSection,
+  CATEGORIES, CONTRACT_UNIT_TYPES, EMIRATES, SIGNATURE_COPY, BANK_CHOICES, bankChoiceOf, bankRows, emirateOf, footerLeft, sellerFor, USE_TYPES, aedWhole, buildContract, contractFromProposal, contractMoney, sectionsAsGroups, fillClause, makeSection,
   middleWhen, newClause, newItem, paymentSentence, preflight, priceSentence, projectLabel, standardClauses, templateFor,
   type Clause, type ContractDocument, type CSection,
 } from "./contractModel";
@@ -743,10 +743,9 @@ const ContractDoc = () => {
                   className="h-9 w-full rounded-[var(--radius)] border border-input bg-background px-2 text-sm"
                   disabled={dis}
                   value={bankChoiceOf(d)}
-                  onChange={(e) => change({ bank: e.target.value === "euro" ? "euro" : null })}
+                  onChange={(e) => change({ bank: e.target.value === "standard" ? null : (e.target.value as "euro" | "chf") })}
                 >
-                  <option value="standard">Standard — AED (WIO)</option>
-                  <option value="euro">Euro account — EUR (WIO)</option>
+                  {BANK_CHOICES.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
                 </select>
               </Field>
             )}
