@@ -28,7 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { shortDate } from "./format";
 import {
-  CATEGORIES, CONTRACT_UNIT_TYPES, EMIRATES, SIGNATURE_COPY, bankFor, emirateOf, footerLeft, sellerFor, USE_TYPES, aedWhole, buildContract, contractFromProposal, contractMoney, sectionsAsGroups, fillClause, makeSection,
+  CATEGORIES, CONTRACT_UNIT_TYPES, EMIRATES, SIGNATURE_COPY, bankChoiceOf, bankRows, emirateOf, footerLeft, sellerFor, USE_TYPES, aedWhole, buildContract, contractFromProposal, contractMoney, sectionsAsGroups, fillClause, makeSection,
   middleWhen, newClause, newItem, paymentSentence, preflight, priceSentence, projectLabel, standardClauses, templateFor,
   type Clause, type ContractDocument, type CSection,
 } from "./contractModel";
@@ -163,9 +163,10 @@ export const contractBlocks = (d: ContractDocument): ContractBlock[] => {
       { key: "sum-total", kind: "sum", node: <><td className="sum">Total</td><td className="q sum"><span className="ctr-fig">{aedWhole(m.subtotal)}</span></td></> },
       { key: "sum-vat", kind: "sum", node: <><td className="sum">VAT (5%)</td><td className="q sum"><span className="ctr-fig">{d.vatCharged ? aedWhole(m.vat) : "Waived"}</span></td></> },
     ] },
-    // Bank details follow who signs: the company's WIO account, or the individual's Mashreq account.
+    // Bank details follow who signs — the company's WIO account or the individual's Mashreq one —
+    // unless this contract names another of our accounts (a client paying in EUR).
     b("bank", <div className="ctr-bank" style={{ marginBottom: 12 }}>
-      {bankFor(d.vatCharged).map(([label, value]) => <div key={label}><span className="ctr-label">{label}</span><b>{value}</b></div>)}
+      {bankRows(d).map(([label, value]) => <div key={label}><span className="ctr-label">{label}</span><b>{value}</b></div>)}
     </div>),
     ...d.clauses.map((c, i): ContractBlock => {
       const n = i + 2;
@@ -736,6 +737,19 @@ const ContractDoc = () => {
                 </button>
               ))}
             </div>
+            {d.vatCharged && (
+              <Field label="Bank account the Buyer pays into">
+                <select
+                  className="h-9 w-full rounded-[var(--radius)] border border-input bg-background px-2 text-sm"
+                  disabled={dis}
+                  value={bankChoiceOf(d)}
+                  onChange={(e) => change({ bank: e.target.value === "euro" ? "euro" : null })}
+                >
+                  <option value="standard">Standard — AED (WIO)</option>
+                  <option value="euro">Euro account — EUR (WIO)</option>
+                </select>
+              </Field>
+            )}
             <Field label="Client name"><Input disabled={dis} value={d.client} onChange={(e) => change({ client: e.target.value })} /></Field>
             <div className="grid grid-cols-2 gap-2">
               <Field label="Unit no."><Input disabled={dis} value={d.unit} placeholder="e.g. 4609 — also the driver's delivery address" onChange={(e) => change({ unit: e.target.value })} /></Field>

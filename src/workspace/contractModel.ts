@@ -25,6 +25,8 @@ export interface ContractDocument {
   date: string; deliveryDays: string;
   vatCharged: boolean; subtotal: number;
   deposit: number; delivery: number;
+  /** Which of our accounts the Buyer pays into. Unset = the standard AED account. */
+  bank?: BankChoice | null;
   /**
    * When the middle instalment falls due. The schedule was always three stages, but the middle one was
    * hard-wired to "on delivery"; Ceaser's terms are 50% up front, 30% a week later, 20% on handover,
@@ -70,6 +72,27 @@ export const BANK_DETAILS = {
   individual: [["Account Holder Name", "Ruiqing Xu"], ["Bank Name", "Mashreq Bank"], ["Account Number", "019101339432"], ["IBAN", "AE190330000019101339432"]],
 } as const;
 export const bankFor = (vatCharged: boolean) => (vatCharged ? BANK_DETAILS.company : BANK_DETAILS.individual);
+/**
+ * Our WIO Euro account, from the bank's confirmation letter of 2026-12-24. Chosen per contract and
+ * never the default: a client who wants to pay in EUR gets it, everyone else keeps the AED account
+ * (Veronica, 2026-12-24 — "only change the account details from this project, not other projects").
+ * The price stays in AED; this only says where the money lands.
+ */
+export const EURO_BANK: readonly (readonly [string, string])[] = [
+  ["Account Name", "Aziza Home Euro Account"],
+  ["Account Holder", "AZIZA HOME L.L.C-FZ"],
+  ["Currency", "EUR"],
+  ["IBAN", "AE480860000009217223707"],
+  ["Account Number", "9217223707"],
+  ["Routing Code", "808610001"],
+  ["Bank Name", "Wio Bank PJSC"],
+  ["Swift Code", "WIOBAEADXXX"],
+];
+export type BankChoice = "standard" | "euro";
+export const bankChoiceOf = (d: { bank?: BankChoice | null }): BankChoice => (d.bank === "euro" ? "euro" : "standard");
+/** The rows printed under the goods table: the standard account, or this contract's own. */
+export const bankRows = (d: { vatCharged: boolean; bank?: BankChoice | null }) =>
+  (bankChoiceOf(d) === "euro" ? EURO_BANK : bankFor(d.vatCharged)) as readonly (readonly [string, string])[];
 // Running footer (left side). Kept on both versions for now — awaiting Veronica on the individual version.
 export const footerLeft = (_vatCharged: boolean) => "Aziza Home L.L.C-FZ · Dubai, UAE";
 export const DEFAULT_DELIVERY_DAYS = "10–15";
