@@ -36,7 +36,8 @@ const trackWhatsAppClick = (tracking: string, label: string, pagePath: string) =
 
 const IntentFurnishing = () => {
   const location = useLocation();
-  const page = getIntentPage(location.pathname);
+  // "/villa-furnishing-dubai/" is the same page: without this it fell through to the 404.
+  const page = getIntentPage(location.pathname.replace(/\/+$/, ""));
 
   if (!page) {
     return <Navigate to="/404" replace />;

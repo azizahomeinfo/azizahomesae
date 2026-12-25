@@ -40,7 +40,7 @@ export const intentPages: IntentPageData[] = [
     path: "/holiday-home-furnishing-dubai",
     title: "Holiday Home & Airbnb Furnishing in Dubai | Aziza Home",
     metaDescription:
-      "Turnkey holiday home and Airbnb furnishing in Dubai. Design, furniture, styling and photo-ready handover for short-term rentals.",
+      "Furnish your Dubai holiday home or Airbnb from AED 26,000 for a studio, AED 34,500 for a 1-bedroom. Design, furniture and styling, ready for photos.",
     keywords:
       "holiday home furnishing dubai, airbnb furnishing dubai, short term rental furnishing dubai, furnish airbnb apartment dubai, holiday home setup dubai, vacation rental furniture package dubai, dtcm holiday home furnishing",
     heroImage: heroHoliday,
@@ -48,7 +48,7 @@ export const intentPages: IntentPageData[] = [
     badge: "Holiday Home & Airbnb Furnishing",
     h1: "Holiday Home & Airbnb Furnishing in Dubai",
     subtitle:
-      "From bare apartment to photo-ready, bookable listing — furniture, styling, and setup built around nightly-rate performance.",
+      "Furnish a Dubai holiday home or Airbnb from AED 26,000 for a studio or AED 34,500 for a 1-bedroom, excluding VAT and appliances. One price covers design, furniture, curtains, installation and styling, ready for your listing photos.",
     intro: [
       "On Airbnb and Booking.com, your interior is your storefront. Guests scroll past dozens of Dubai listings in seconds, and the photos decide who stops. That's why holiday-home furnishing is a different discipline from residential furnishing — every choice, from the sofa to the wall art, is made with the listing photo and the guest review in mind.",
       "Dubai's holiday-home market also has practical requirements residential setups don't: durable materials that survive high guest turnover, complete bedroom and linen readiness, appliance packages, and the furnished-and-equipped standard expected for a DTCM holiday home permit. Our packages cover all of it in one project.",
@@ -72,7 +72,7 @@ export const intentPages: IntentPageData[] = [
       "Design direction matched to your building and target guest",
       "All furniture: bedrooms, living, dining, and balcony where applicable",
       "Curtains, rugs, lighting, and décor styling",
-      "Appliance package options (with or without)",
+      "Appliance package available as an add-on",
       "Delivery, installation, and building permits handled",
       "Photo-ready handover for your listing shoot",
     ],

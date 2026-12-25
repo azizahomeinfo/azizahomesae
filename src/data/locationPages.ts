@@ -60,7 +60,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Dubai Marina",
     title: "Apartment Furnishing in Dubai Marina | Furniture Packages | Aziza Home",
     metaDescription:
-      "Turnkey furniture packages for Dubai Marina apartments. Holiday-home and rental-ready furnishing with design, delivery, installation and styling.",
+      "Furnish a Dubai Marina apartment from AED 26,000 for a studio or AED 34,500 for a 1-bedroom. Design, delivery, tower permits and styling included.",
     keywords:
       "dubai marina furnishing, furniture package dubai marina, furnish apartment dubai marina, holiday home furnishing dubai marina, airbnb furnishing dubai marina, rental furnishing marina",
     heroImage: heroMarina,
@@ -68,7 +68,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Dubai Marina Furnishing",
     h1: "Apartment Furnishing in Dubai Marina",
     subtitle:
-      "Turnkey furniture packages for Marina apartments — designed for holiday homes, short-term rentals, and premium long-term leases.",
+      "Furnish a Dubai Marina studio from AED 26,000, a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. We book the tower access, install everything and style it, even if you live overseas.",
     intro: [
       "Dubai Marina is one of the busiest short-term rental markets in the city. Guests booking a Marina stay expect a waterfront lifestyle — which means listings compete heavily on photos, styling, and first impressions. An empty or generically furnished unit gets scrolled past; a professionally styled one gets booked.",
       "Most Marina units are studios, 1BR and 2BR apartments in high-rise towers, and many owners live overseas. We handle the entire setup remotely: design direction, sourcing, tower delivery bookings, installation, and styling — so your apartment goes from bare to listing-ready without you flying in.",
@@ -125,7 +125,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Downtown Dubai",
     title: "Apartment Furnishing in Downtown Dubai | Furniture Packages | Aziza Home",
     metaDescription:
-      "Premium furniture packages for Downtown Dubai apartments near Burj Khalifa & Dubai Mall. Turnkey furnishing for rentals and holiday homes.",
+      "Furnish a 1-bedroom in Downtown Dubai from AED 34,500, or from AED 42,000 with a feature wall. One price for design, furniture, delivery and styling.",
     keywords:
       "downtown dubai furnishing, furniture package downtown dubai, furnish apartment downtown dubai, burj khalifa apartment furnishing, holiday home furnishing downtown, rental furnishing downtown dubai",
     heroImage: heroDowntown,
@@ -133,7 +133,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Downtown Dubai Furnishing",
     h1: "Apartment Furnishing in Downtown Dubai",
     subtitle:
-      "Design-led furniture packages for Downtown apartments — built for the city's most premium rental audience.",
+      "Downtown Dubai packages start from AED 34,500 for a 1-bedroom. Most owners here choose Premium (from AED 42,000) or Luxury (from AED 76,000), with feature walls that match the building. Prices exclude VAT and appliances.",
     intro: [
       "Downtown Dubai sets the ceiling for rental pricing in the city. Tenants and holiday-home guests paying Downtown rates expect interiors that match the address — Burj Khalifa views deserve better than flat-pack basics. Presentation here isn't a nice-to-have; it's what justifies the premium.",
       "The Downtown tenant profile skews toward executives, professional couples, and high-spend tourists. Our packages for Downtown units lean on the Premium and Luxury tiers: feature walls, richer textiles, and styling calibrated for the level of finish these buildings already deliver in their lobbies and amenities.",
@@ -194,7 +194,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Business Bay",
     title: "Apartment Furnishing in Business Bay | Furniture Packages | Aziza Home",
     metaDescription:
-      "Turnkey furniture packages for Business Bay apartments. Stand out in Dubai's highest-supply rental market with professional furnishing.",
+      "Business Bay furniture packages from AED 26,000 for a studio and AED 34,500 for a 1-bedroom. Design, delivery, installation and styling in one price.",
     keywords:
       "business bay furnishing, furniture package business bay, furnish apartment business bay, rental furnishing business bay, airbnb furnishing business bay, canal view apartment furnishing",
     heroImage: heroBusinessBay,
@@ -202,7 +202,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Business Bay Furnishing",
     h1: "Apartment Furnishing in Business Bay",
     subtitle:
-      "In Dubai's highest-supply rental district, presentation is what separates your listing from a thousand identical ones.",
+      "Furnish a Business Bay studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. In a district full of similar listings, a finished apartment is the one that stands out in the photos.",
     intro: [
       "Business Bay has one of the largest inventories of studios and 1-bedroom apartments in Dubai — which means fierce competition among nearly identical listings. When a tenant compares ten canal-view 1BRs at similar prices, the professionally furnished one wins the viewing and the lease.",
       "The Bay's tenant base is dominated by young professionals working in DIFC, Downtown, and the Bay itself, plus a fast-growing short-stay market spilling over from Downtown at friendlier nightly rates. Both audiences decide from photos first.",
@@ -263,7 +263,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Jumeirah Village Circle (JVC)",
     title: "Apartment Furnishing in JVC | Furniture Packages | Aziza Home",
     metaDescription:
-      "Furniture packages for JVC apartments and townhouses. Family-friendly, high-yield rental furnishing in Jumeirah Village Circle.",
+      "JVC furniture packages from AED 26,000 for a studio and AED 34,500 for a 1-bedroom. Durable, family-friendly furnishing, delivered and installed.",
     keywords:
       "jvc furnishing, furniture package jvc, furnish apartment jvc, jumeirah village circle furnishing, family rental furnishing jvc, high yield rental furnishing dubai",
     heroImage: heroJvc,
@@ -271,7 +271,7 @@ export const locationPages: LocationPageData[] = [
     badge: "JVC Furnishing",
     h1: "Apartment & Townhouse Furnishing in JVC",
     subtitle:
-      "Practical, durable, family-ready furnishing for Dubai's favourite high-yield community.",
+      "Furnish a JVC studio from AED 26,000, a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. Durable, family-friendly furniture, delivered, installed and styled. Townhouses are quoted per project.",
     intro: [
       "Jumeirah Village Circle consistently ranks among Dubai's highest rental-yield areas, which is exactly why investors flock to it — and why the rental market there is getting more competitive every year. As new towers hand over, well-presented units lease faster and hold their rates better.",
       "JVC's tenant profile is different from Marina or Downtown: young families and budget-conscious professionals looking for space and value. Our JVC packages prioritise durable materials, family-practical layouts, and warm styling over showpiece minimalism — interiors designed for people who will actually live in them long-term.",
@@ -331,7 +331,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Palm Jumeirah",
     title: "Apartment & Villa Furnishing on Palm Jumeirah | Aziza Home",
     metaDescription:
-      "Luxury furnishing packages for Palm Jumeirah apartments and villas. Design-led holiday-home and residence furnishing on Dubai's most exclusive island.",
+      "Furnish a Palm Jumeirah 1-bedroom from AED 34,500, or from AED 76,000 in our Luxury tier. Apartments and villas, designed, delivered and styled.",
     keywords:
       "palm jumeirah furnishing, furnish villa palm jumeirah, furniture package palm jumeirah, luxury holiday home furnishing dubai, shoreline apartment furnishing, palm jumeirah interior design",
     heroImage: heroPalm,
@@ -339,7 +339,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Palm Jumeirah Furnishing",
     h1: "Furnishing on Palm Jumeirah",
     subtitle:
-      "Luxury-tier furnishing for the Palm's apartments and villas — interiors that match a beachfront address.",
+      "Furnish a 1-bedroom on Palm Jumeirah from AED 34,500, or from AED 76,000 in our Luxury tier with upgraded walls and materials, excluding VAT and appliances. Villas are quoted per project, terraces included.",
     intro: [
       "Palm Jumeirah is Dubai's most photographed address, and its short-stay market runs on aspiration: guests book the Palm for the experience, and they choose between listings based almost entirely on interiors and views. A beachfront unit with underwhelming furniture leaves serious nightly revenue on the table.",
       "Furnishing on the Palm skews naturally toward our Luxury tier — richer materials, upgraded wall design, and layered styling that photographs at the standard of the island's hotel neighbours. For villa owners, we scope full-home projects including outdoor and terrace living areas.",
@@ -396,7 +396,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Dubai Hills Estate",
     title: "Home Furnishing in Dubai Hills Estate | Furniture Packages | Aziza Home",
     metaDescription:
-      "Furniture packages for Dubai Hills Estate apartments, townhouses and villas. Family-focused turnkey furnishing in Emaar's green master community.",
+      "Dubai Hills Estate furniture packages from AED 34,500 for a 1-bedroom and AED 46,000 for a 2-bedroom. Townhouses and villas quoted per project.",
     keywords:
       "dubai hills furnishing, furniture package dubai hills estate, furnish apartment dubai hills, dubai hills villa furnishing, family home furnishing dubai, emaar community furnishing",
     heroImage: heroHills,
@@ -404,7 +404,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Dubai Hills Furnishing",
     h1: "Home Furnishing in Dubai Hills Estate",
     subtitle:
-      "Warm, family-focused furnishing for apartments, townhouses and villas in Emaar's flagship green community.",
+      "Furnish a Dubai Hills Estate apartment from AED 34,500 for a 1-bedroom or AED 46,000 for a 2-bedroom, excluding VAT and appliances. Townhouses and villas are quoted per project, with family storage, kids' rooms and garden furniture.",
     intro: [
       "Dubai Hills Estate has become the default choice for families upgrading within Dubai — a master-planned community built around a golf course, parks, and schools. Its tenants are long-stayers: families who choose a home for years, not months, and who respond strongly to warm, liveable interiors at viewings.",
       "The community spans everything from Park Heights apartments to large golf-course villas, and our approach scales with it. Apartment owners typically take Essential or Premium packages; townhouse and villa owners scope fuller projects with family storage, kids' rooms, and garden furniture.",
@@ -465,7 +465,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "City Walk",
     title: "Apartment Furnishing in City Walk Dubai | Furniture Packages | Aziza Home",
     metaDescription:
-      "Design-led furniture packages for City Walk apartments. Turnkey furnishing for Dubai's premium urban lifestyle district — residences and Central Park at City Walk.",
+      "City Walk furniture packages from AED 34,500 for a 1-bedroom and AED 46,000 for a 2-bedroom, including Central Park. Design to styling in one price.",
     keywords:
       "city walk furnishing, furniture package city walk dubai, furnish apartment city walk, central park city walk furnishing, city walk residences furnishing, meraas city walk interior design",
     heroImage: heroCityWalk,
@@ -473,7 +473,7 @@ export const locationPages: LocationPageData[] = [
     badge: "City Walk Furnishing",
     h1: "Apartment Furnishing in City Walk",
     subtitle:
-      "Design-led furniture packages for Dubai's boutique urban district — interiors that match City Walk's gallery-street aesthetic.",
+      "Furnish a City Walk apartment from AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom or AED 60,500 for a 3-bedroom, excluding VAT and appliances. One package covers design, furniture, delivery and styling.",
     intro: [
       "City Walk is Dubai's design district in the most literal sense — residents step out of their lobby onto curated retail boulevards, street art, and some of the city's best cafés. Tenants who choose City Walk are buying into an aesthetic, and they notice immediately when an apartment's interior doesn't live up to the neighbourhood outside the window.",
       "The district's low-rise Meraas residences and the newer Central Park towers attract a distinct tenant mix: affluent professionals and small families who want walkable urban living without a high-rise, plus a strong short-stay market driven by Coca-Cola Arena events and the area's dining scene. Both audiences pay a premium — and both choose from photos.",
@@ -533,7 +533,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "JBR (Jumeirah Beach Residence)",
     title: "Apartment Furnishing in JBR | Beachfront Furniture Packages | Aziza Home",
     metaDescription:
-      "Turnkey furniture packages for JBR apartments. Beach-ready holiday-home and rental furnishing for Rimal, Bahar, Sadaf, Amwaj, Murjan and Shams towers.",
+      "JBR furniture packages from AED 34,500 for a 1-bedroom and AED 46,000 for a 2-bedroom. Beach-ready furnishing for holiday homes and rentals.",
     keywords:
       "jbr furnishing, furniture package jbr, furnish apartment jbr, jumeirah beach residence furnishing, beachfront apartment furnishing dubai, jbr airbnb furnishing, the walk jbr apartment",
     heroImage: heroJbr,
@@ -541,7 +541,7 @@ export const locationPages: LocationPageData[] = [
     badge: "JBR Furnishing",
     h1: "Apartment Furnishing in JBR",
     subtitle:
-      "Beach-ready furniture packages for Jumeirah Beach Residence — built for Dubai's busiest beachfront holiday-let strip.",
+      "Furnish a JBR apartment from AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom or AED 60,500 for a 3-bedroom, excluding VAT and appliances. A fresh coastal interior makes the most of JBR's larger layouts.",
     intro: [
       "JBR is where Dubai's beach tourism concentrates: The Walk, the public beach, and six residential clusters directly on the sand. For owners, that translates into one of the strongest short-stay markets in the city — and one of the most competitive. Hundreds of near-identical 1BRs and 2BRs face the same guests, and the styled listing wins the booking.",
       "JBR's towers are older than Marina's, which cuts both ways: layouts are noticeably larger than new-build equivalents, but original fit-outs can feel dated. Smart furnishing turns that into an advantage — a fresh, coastal-modern interior inside a spacious JBR layout photographs better than a cramped new build, at a lower purchase price per square foot.",
@@ -591,7 +591,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Dubai Creek Harbour",
     title: "Apartment Furnishing in Dubai Creek Harbour | Furniture Packages | Aziza Home",
     metaDescription:
-      "Furniture packages for Dubai Creek Harbour apartments. Post-handover furnishing for Creek Horizon, Harbour Views, Address Harbour Point and more.",
+      "Furnish a new Dubai Creek Harbour apartment from AED 34,500 for a 1-bedroom. From bare handover to rental-ready, with design, delivery and styling.",
     keywords:
       "dubai creek harbour furnishing, furniture package creek harbour, furnish apartment creek harbour, creek horizon furnishing, harbour views furnishing, emaar creek harbour handover furnishing",
     heroImage: heroCreek,
@@ -599,7 +599,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Creek Harbour Furnishing",
     h1: "Apartment Furnishing in Dubai Creek Harbour",
     subtitle:
-      "Post-handover furniture packages for Emaar's waterfront district — from bare handover to a furnished, rental-ready listing.",
+      "Just received your keys in Dubai Creek Harbour? Furnish a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. We take it from bare handover to ready to live in or rent.",
     intro: [
       "Dubai Creek Harbour is still in its handover era: towers keep completing, and most owners receive a completely bare apartment — no wardrobes styled, no curtains, builder-white walls. The gap between 'keys received' and 'earning rent' is exactly what our packages close, typically in 7–20 days from handover and building access, depending on package and layout.",
       "The district draws professionals who want Downtown's skyline without Downtown's prices, plus early investors positioning for the area's growth. Because so much inventory hands over at once, the units that lease first are the ones that look finished — furnished listings stand out sharply against the flood of bare-shell competition.",
@@ -659,7 +659,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Damac Hills",
     title: "Villa & Apartment Furnishing in Damac Hills | Aziza Home",
     metaDescription:
-      "Furniture packages for Damac Hills villas, townhouses and apartments. Family and golf-community furnishing around the Trump International Golf Club.",
+      "Damac Hills furnishing from AED 26,000 for a studio and AED 34,500 for a 1-bedroom. Villas and townhouses furnished room by room and quoted per project.",
     keywords:
       "damac hills furnishing, furnish villa damac hills, furniture package damac hills, damac hills townhouse furnishing, golf community furnishing dubai, artesia furnishing",
     heroImage: heroDamacHills,
@@ -667,7 +667,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Damac Hills Furnishing",
     h1: "Furnishing in Damac Hills",
     subtitle:
-      "Family and golf-community furnishing — villas, townhouses and apartments around the fairways.",
+      "Furnish a Damac Hills apartment from AED 26,000 for a studio or AED 34,500 for a 1-bedroom, excluding VAT and appliances. Villas and townhouses are quoted per project, from the bedrooms to the outdoor seating.",
     intro: [
       "Damac Hills is a golf-course community first: villas and townhouses arranged around the Trump International Golf Club, with apartment clusters like Artesia and Golf Promenade serving professionals and smaller households. Its tenants choose the area for space, greenery, and a quieter pace than the city core.",
       "Furnishing briefs here split in two. Villa and townhouse owners want complete family homes — living and dining, all bedrooms, kids' rooms, and increasingly outdoor seating that makes use of golf-course views. Apartment owners in the community's towers want efficient rental-ready packages closer to our standard tiers.",
@@ -724,7 +724,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Arabian Ranches",
     title: "Villa Furnishing in Arabian Ranches | Aziza Home",
     metaDescription:
-      "Complete villa furnishing for Arabian Ranches — Saheel, Savannah, Mirador, Azalea, Samara and more. Family-focused turnkey furniture packages by Aziza Home.",
+      "Villa furnishing in Arabian Ranches, quoted per project: living areas, bedrooms, kids' rooms and garden. Our 3-bedroom packages start from AED 60,500.",
     keywords:
       "arabian ranches furnishing, furnish villa arabian ranches, villa furniture package dubai, arabian ranches interior design, family villa furnishing dubai, emaar villa furnishing",
     heroImage: heroRanches,
@@ -732,7 +732,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Arabian Ranches Furnishing",
     h1: "Villa Furnishing in Arabian Ranches",
     subtitle:
-      "Complete, family-first villa furnishing for one of Dubai's most established communities.",
+      "We quote Arabian Ranches villas per project, because a 3-bedroom and a 6-bedroom home are very different jobs. As a guide, our 3-bedroom apartment package starts from AED 60,500, excluding VAT and appliances.",
     intro: [
       "Arabian Ranches is one of Dubai's original villa communities, and it shows in the best way: mature landscaping, established schools, and families who settle for the long term. Homes here are large — three to six bedrooms across two floors — and furnishing one is a genuinely different project from fitting out an apartment.",
       "Our Ranches projects are scoped room by room: formal and family living areas, dining, all bedrooms, kids' and study rooms, and the garden and patio spaces that Ranches life revolves around. The design direction leans warm and timeless rather than trend-driven — these are homes families live in for five or ten years, not listings chasing a season.",
@@ -782,7 +782,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "Meydan & MBR City",
     title: "Apartment Furnishing in Meydan & MBR City | Aziza Home",
     metaDescription:
-      "Furniture packages for Meydan and MBR City apartments — Sobha Hartland, Azizi Riviera, District One. Post-handover and rental-ready furnishing.",
+      "Meydan and MBR City furniture packages from AED 26,000 for a studio and AED 34,500 for a 1-bedroom. Sobha Hartland, Azizi Riviera, District One.",
     keywords:
       "meydan furnishing, mbr city furnishing, sobha hartland furnishing, azizi riviera furnishing, district one furnishing, furniture package meydan, furnish apartment mbr city",
     heroImage: heroMeydan,
@@ -790,7 +790,7 @@ export const locationPages: LocationPageData[] = [
     badge: "Meydan & MBR City Furnishing",
     h1: "Apartment Furnishing in Meydan & MBR City",
     subtitle:
-      "Post-handover and rental-ready furniture packages for Dubai's fastest-growing central district.",
+      "Furnish a Meydan or MBR City studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. We turn a bare new apartment into a home that is ready to live in, rent or list.",
     intro: [
       "Meydan and the wider MBR City district sit minutes from Downtown but hand over at prices well below it — which is exactly why investor activity here is intense. Sobha Hartland, Azizi Riviera, and District One deliver thousands of new units, and nearly all of them arrive bare.",
       "The rental audience is a blend: professionals commuting to Downtown and DIFC who want newer buildings for less, and a growing short-stay market around the Meydan Racecourse events calendar and the district's lagoon attractions. Both segments filter by photos, and in a district full of same-year buildings, interiors are the only real differentiator.",
@@ -851,7 +851,7 @@ export const locationPages: LocationPageData[] = [
     areaName: "JLT (Jumeirah Lakes Towers)",
     title: "Apartment Furnishing in JLT | Furniture Packages | Aziza Home",
     metaDescription:
-      "Furniture packages for JLT apartments. Rental-ready furnishing for Jumeirah Lakes Towers' clusters — Marina quality at JLT prices.",
+      "JLT furniture packages from AED 26,000 for a studio and AED 34,500 for a 1-bedroom. Rental-ready furnishing with design, delivery and installation.",
     keywords:
       "jlt furnishing, furniture package jlt, furnish apartment jlt, jumeirah lakes towers furnishing, dmcc apartment furnishing, lake view apartment furnishing dubai",
     heroImage: heroJlt,
@@ -859,7 +859,7 @@ export const locationPages: LocationPageData[] = [
     badge: "JLT Furnishing",
     h1: "Apartment Furnishing in JLT",
     subtitle:
-      "Rental-ready furniture packages for Jumeirah Lakes Towers — Marina-grade presentation at JLT economics.",
+      "Furnish a JLT studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. Essential suits a long-term rental, and Premium adds a feature wall to help your listing stand out.",
     intro: [
       "JLT is the value play directly across Sheikh Zayed Road from Dubai Marina: similar commutes, lake and skyline views, and rents meaningfully lower. Its tenant base is anchored by the DMCC free zone — one of the world's largest — which keeps a steady stream of professionals looking for well-priced apartments within walking distance of their office.",
       "Because JLT competes on value, most landlords under-invest in presentation — which makes furnishing unusually effective here. A professionally styled JLT apartment photographs like a Marina listing at a lower rent, and captures tenants comparing across both districts.",
