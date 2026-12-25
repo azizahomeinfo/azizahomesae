@@ -154,7 +154,7 @@ const faqs = [
   },
   {
     q: "Are appliances included?",
-    a: "Both with-appliance and without-appliance package options are available.",
+    a: "No. Package prices exclude appliances. We can quote an appliance package as an add-on.",
   },
 ];
 
