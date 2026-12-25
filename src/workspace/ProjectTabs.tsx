@@ -507,7 +507,7 @@ const InventoryCheck = ({ project }: { project: Project }) => {
               client: project.name, code: project.code, unit: unitLabel(project.unit, project.property),
               unitType: project.unit_type, area: project.location, handover: project.handover_date,
               designer: members.find((m) => m.user_id === project.designer_id)?.full_name ?? null,
-              coordinator: members.find((m) => m.user_id === project.coordinator_id)?.full_name ?? null,
+              coordinator: [...new Set([project.coordinator_id, project.co_coordinator_id])].map((id) => members.find((m) => m.user_id === id)?.full_name).filter(Boolean).join(" & ") || null,
             }} />
         </div>
       )}

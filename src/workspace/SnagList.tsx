@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useMembers } from "./queries";
 import { useSignedUrls } from "./designQueries";
 import { DESIGN_AREAS } from "./designSchema";
-import type { Project } from "./projectQueries";
+import { isProjectCoordinator, type Project } from "./projectQueries";
 import { useWorkspace } from "./WorkspaceProvider";
 import { todayISO } from "./format";
 import { useAddSnag, useUpdateSnag, type Snag } from "./ffeQueries";
@@ -30,10 +30,10 @@ export const SnagList = ({ project, snags }: { project: Project; snags: Snag[] }
   const [photo, setPhoto] = useState<File | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const team = [...new Set([project.sales_id, project.designer_id, project.coordinator_id].filter(Boolean) as string[])]
+  const team = [...new Set([project.sales_id, project.designer_id, project.coordinator_id, project.co_coordinator_id].filter(Boolean) as string[])]
     .map((id) => members.find((m) => m.user_id === id)).filter(Boolean) as typeof members;
-  // Sign-off must come from someone other than the fixer: GM or this project's coordinator.
-  const canVerify = member?.role === "gm" || member?.user_id === project.coordinator_id;
+  // Sign-off must come from someone other than the fixer: GM or this project's coordinator(s).
+  const canVerify = member?.role === "gm" || (!!member && isProjectCoordinator(project, member.user_id));
   const open = snags.filter((s) => s.status !== "Verified").length;
 
   const submit = () => {

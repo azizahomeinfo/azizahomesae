@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { useWorkspace } from "../WorkspaceProvider";
 import { isGmOr, type WorkspaceRole } from "../access";
-import {
+import { isProjectCoordinator,
   useChangeRequests, useIssues, useProject, useProjectTasks, useUpdateProject,
 } from "../projectQueries";
 import { PROJECT_STAGES, RiskDot, StagePill, TAB_LABEL, tabsFor, type ProjectStage, type ProjectTab } from "../projectConstants";
@@ -45,8 +45,8 @@ const ProjectDetail = () => {
   const stage = project.stage as ProjectStage;
   const idx = PROJECT_STAGES.indexOf(stage);
   const next = idx >= 0 && idx < PROJECT_STAGES.length - 1 ? PROJECT_STAGES[idx + 1] : null;
-  // Mirrors ws_project_guard: only the GM and this project's coordinator move the stage.
-  const canMove = role === "gm" || project.coordinator_id === member.user_id;
+  // Mirrors ws_project_guard: only the GM and this project's coordinator(s) move the stage.
+  const canMove = role === "gm" || isProjectCoordinator(project, member.user_id);
 
   const counts: Partial<Record<ProjectTab, number>> = {
     tasks: tasks.filter((t) => !t.done).length,
@@ -95,7 +95,7 @@ const ProjectDetail = () => {
         <div className="flex flex-wrap items-center gap-3">
           <StagePill stage={stage} />
           <RiskDot risk={project.risk} />
-          <Team ids={[project.sales_id, project.designer_id, project.coordinator_id]} />
+          <Team ids={[project.sales_id, project.designer_id, project.coordinator_id, project.co_coordinator_id]} />
         </div>
       </div>
 

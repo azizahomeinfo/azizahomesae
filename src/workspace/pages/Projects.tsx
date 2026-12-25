@@ -14,7 +14,7 @@ export const handoverLate = (p: Pick<Project, "handover_date" | "stage">) =>
 
 export const Team = ({ ids }: { ids: (string | null)[] }) => {
   const { data: members = [] } = useMembers();
-  const people = ids.filter(Boolean).map((id) => members.find((m) => m.user_id === id)).filter(Boolean);
+  const people = [...new Set(ids.filter(Boolean))].map((id) => members.find((m) => m.user_id === id)).filter(Boolean);
   if (!people.length) return <span className="text-xs text-muted-foreground">—</span>;
   return (
     <div className="flex -space-x-1.5">
@@ -81,7 +81,7 @@ const Projects = () => {
                     <td className={cn("px-4 py-3 whitespace-nowrap", handoverLate(p) && "text-destructive")}>{shortDate(p.handover_date)}</td>
                     <td className="px-4 py-3"><RiskDot risk={p.risk} /></td>
                     <td className="px-4 py-3 whitespace-nowrap">{p.pay_status}</td>
-                    <td className="px-4 py-3"><Team ids={[p.sales_id, p.designer_id, p.coordinator_id]} /></td>
+                    <td className="px-4 py-3"><Team ids={[p.sales_id, p.designer_id, p.coordinator_id, p.co_coordinator_id]} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -105,7 +105,7 @@ const Projects = () => {
                     <RiskDot risk={p.risk} />
                     <span className="text-muted-foreground">{p.pay_status}</span>
                   </div>
-                  <Team ids={[p.sales_id, p.designer_id, p.coordinator_id]} />
+                  <Team ids={[p.sales_id, p.designer_id, p.coordinator_id, p.co_coordinator_id]} />
                 </Link>
               </li>
             ))}

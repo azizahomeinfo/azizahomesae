@@ -10,11 +10,15 @@ type T = Database["public"]["Tables"];
 // from staff (contract value lives in project_value_private) — never list it here.
 const PROJECT_FIELDS = [
   "id", "code", "lead_id", "name", "client", "property", "unit", "unit_type", "location", "drive_url", "delivery_address",
-  "sales_id", "designer_id", "coordinator_id", "start_date", "handover_date", "actual_handover",
+  "sales_id", "designer_id", "coordinator_id", "co_coordinator_id", "start_date", "handover_date", "actual_handover",
   "stage", "risk", "overall_pct", "proc_pct", "received",
   "next_due", "next_due_date", "pay_status", "created_at", "updated_at", "confirmed_at", "confirmed_by", "on_site_by", "contractor_in",
 ] as const;
 export type Project = Pick<T["projects"]["Row"], (typeof PROJECT_FIELDS)[number]>;
+// A project can have a second coordinator (co_coordinator_id) with the same powers; mirrors
+// ws_project_guard, can_see_project and ws_project_coordinators.
+export const isProjectCoordinator = (p: Pick<Project, "coordinator_id" | "co_coordinator_id">, uid: string | null | undefined) =>
+  !!uid && (p.coordinator_id === uid || p.co_coordinator_id === uid);
 const TASK_FIELDS = [
   "id", "project_id", "lead_id", "title", "detail", "assignee_id", "due_date", "due_at", "priority", "done", "done_at", "created_at", "drawing_kind", "auto_kind",
 ] as const;

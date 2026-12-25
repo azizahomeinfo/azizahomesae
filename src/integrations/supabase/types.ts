@@ -1581,6 +1581,7 @@ export type Database = {
           code: string
           confirmed_at: string | null
           confirmed_by: string | null
+          co_coordinator_id: string | null
           contractor_in: string | null
           coordinator_id: string | null
           created_at: string
@@ -1623,6 +1624,7 @@ export type Database = {
           code?: string
           confirmed_at?: string | null
           confirmed_by?: string | null
+          co_coordinator_id?: string | null
           contractor_in?: string | null
           coordinator_id?: string | null
           created_at?: string
@@ -1664,6 +1666,7 @@ export type Database = {
           code?: string
           confirmed_at?: string | null
           confirmed_by?: string | null
+          co_coordinator_id?: string | null
           contractor_in?: string | null
           coordinator_id?: string | null
           created_at?: string
@@ -1701,6 +1704,13 @@ export type Database = {
           {
             foreignKeyName: "projects_confirmed_by_fkey"
             columns: ["confirmed_by"]
+            isOneToOne: false
+            referencedRelation: "workspace_members"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "projects_co_coordinator_id_fkey"
+            columns: ["co_coordinator_id"]
             isOneToOne: false
             referencedRelation: "workspace_members"
             referencedColumns: ["user_id"]
