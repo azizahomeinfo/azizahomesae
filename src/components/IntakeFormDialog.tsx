@@ -1,3 +1,4 @@
+import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,10 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
     // Kept now: React clears e.currentTarget once this handler awaits, and reset() below then
     // threw AFTER the save, so a sent message showed "Failed" and invited a duplicate.
     const form = e.currentTarget;
+    if (isTrapped(form)) {
+      toast.error(TRAPPED_MESSAGE);
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -216,7 +221,7 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="relative space-y-6">
           {/* Contact Information */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Contact Information</h3>
@@ -478,6 +483,7 @@ export const IntakeFormDialog = ({ open, onOpenChange }: IntakeFormDialogProps) 
               Cancel
             </Button>
           </div>
+          <SpamTrap />
         </form>
         )}
       </DialogContent>

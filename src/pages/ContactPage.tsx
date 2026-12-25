@@ -39,7 +39,7 @@ const ContactPage = () => {
             <Button 
               size="lg" 
               onClick={() => setIsFormOpen(true)}
-              className="text-lg px-8 py-6 bg-primary hover:bg-primary/90"
+              className="max-w-full text-base sm:text-lg px-4 sm:px-8 py-6 bg-primary hover:bg-primary/90"
             >
               <MessageSquare className="mr-2 h-5 w-5" />
               Get Started - Custom Design

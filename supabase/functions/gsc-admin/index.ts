@@ -1,5 +1,6 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/google_search_console";
 const corsHeaders = {
@@ -9,6 +10,18 @@ const corsHeaders = {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // GM only: this acts on Aziza's Google Search Console account.
+  const auth = req.headers.get("Authorization");
+  if (!auth?.startsWith("Bearer ")) return json({ error: "Please sign in." }, 401);
+  const caller = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    global: { headers: { Authorization: auth } },
+  });
+  const { data: u, error: authError } = await caller.auth.getUser(auth.slice(7));
+  if (authError || !u.user) return json({ error: "Please sign in." }, 401);
+  const { data: gm, error: gmError } = await caller.rpc("is_gm", { _uid: u.user.id });
+  if (gmError) return json({ error: "Could not check access." }, 500);
+  if (gm !== true) return json({ error: "Only the GM can use this." }, 403);
 
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
   const GSC_KEY = Deno.env.get("GOOGLE_SEARCH_CONSOLE_API_KEY");

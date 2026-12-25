@@ -18,6 +18,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { supabase } from "@/lib/supabase-ssr";
+import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import hero from "@/assets/minimalist-dubai-hero.webp";
 import g1 from "@/assets/portfolio-1.webp";
 import g2 from "@/assets/portfolio-2.webp";
@@ -96,9 +97,15 @@ const MinimalistApartmentDubai = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Kept now: React clears e.currentTarget once this handler awaits.
+    const form = e.currentTarget;
+    if (isTrapped(form)) {
+      toast.error(TRAPPED_MESSAGE);
+      return;
+    }
     setIsSubmitting(true);
     try {
-      const fd = new FormData(e.currentTarget);
+      const fd = new FormData(form);
       const data = {
         name: fd.get("name") as string,
         email: fd.get("email") as string,
@@ -125,7 +132,7 @@ const MinimalistApartmentDubai = () => {
         });
       } catch (_) { /* non-blocking */ }
       toast.success("Thanks! We'll be in touch with your minimalist quote shortly.");
-      e.currentTarget.reset();
+      form.reset();
     } catch (err) {
       if (err instanceof z.ZodError) toast.error(err.errors[0].message);
       else toast.error("Failed to send. Please try again.");
@@ -280,7 +287,7 @@ const MinimalistApartmentDubai = () => {
               Tell us about your apartment and we'll send a tailored minimalist proposal within 24 hours.
             </p>
           </div>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="relative space-y-4">
             <Input name="name" placeholder="Your Name" required maxLength={100} />
             <Input name="email" type="email" placeholder="Your Email" required maxLength={255} />
             <Input name="phone" type="tel" placeholder="Phone Number (optional)" maxLength={20} />
@@ -294,6 +301,7 @@ const MinimalistApartmentDubai = () => {
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? "Sending..." : "Request Free Quote"}
             </Button>
+            <SpamTrap />
           </form>
         </div>
       </section>

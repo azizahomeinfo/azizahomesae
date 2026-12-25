@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { loadSupabase } from "@/lib/supabase-lazy";
 import { useState } from "react";
+import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import { z } from "zod";
 import { trackAbConversion } from "@/hooks/useABVariant";
 
@@ -23,6 +24,10 @@ const Contact = () => {
     // Kept now: React clears e.currentTarget once this handler awaits, and reset() below then
     // threw AFTER the save, so a sent message showed "Failed" and invited a duplicate.
     const form = e.currentTarget;
+    if (isTrapped(form)) {
+      toast.error(TRAPPED_MESSAGE);
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -147,7 +152,7 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="relative space-y-4">
                 <div>
                   <Input 
                     type="text" 
@@ -193,6 +198,7 @@ const Contact = () => {
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
+                <SpamTrap />
               </form>
             </div>
           </div>

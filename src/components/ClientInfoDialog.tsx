@@ -1,3 +1,4 @@
+import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -66,7 +67,11 @@ const ClientInfoDialog = ({ delay = 5000, triggerOnPackageClick = false }: Clien
     },
   });
 
-  const onSubmit = async (data: FormValues) => {
+  const onSubmit = async (data: FormValues, e?: React.BaseSyntheticEvent) => {
+    if (isTrapped(e?.target as HTMLFormElement | undefined)) {
+      toast.error(TRAPPED_MESSAGE);
+      return;
+    }
     try {
       const supabase = await loadSupabase();
       const { error } = await supabase
@@ -151,7 +156,7 @@ const ClientInfoDialog = ({ delay = 5000, triggerOnPackageClick = false }: Clien
             </DialogHeader>
 
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-4">
                 <FormField
                   control={form.control}
                   name="purpose"
@@ -227,6 +232,7 @@ const ClientInfoDialog = ({ delay = 5000, triggerOnPackageClick = false }: Clien
                 <Button type="submit" className="w-full">
                   Submit & Get 2,000 AED Discount
                 </Button>
+                <SpamTrap />
               </form>
             </Form>
           </div>
