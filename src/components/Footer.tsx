@@ -60,26 +60,14 @@ const Footer = () => {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-            {/* Information */}
-            <div>
-              <h3 className="font-semibold text-lg mb-5">Information</h3>
-              <ul className="space-y-3 text-sm opacity-90">
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Privacy Policy</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Terms & Conditions</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Refund Policy</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Shipping Policy</a></li>
-              </ul>
-            </div>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+            {/* Privacy Policy and Terms links go here once those pages exist: they used to be dead "#" links. */}
             {/* Quick Link */}
             <div>
               <h3 className="font-semibold text-lg mb-5">{t('footer.quickLinks')}</h3>
               <ul className="space-y-3 text-sm opacity-90">
-                <li><a href="/" className="hover:opacity-100 transition-opacity">Search</a></li>
-                <li><a href="#about" className="hover:opacity-100 transition-opacity">{t('nav.about')}</a></li>
-                <li><a href="#contact" className="hover:opacity-100 transition-opacity">{t('nav.contact')}</a></li>
-                <li><a href="#" className="hover:opacity-100 transition-opacity">Order Tracking</a></li>
+                <li><a href="/about" className="hover:opacity-100 transition-opacity">{t('nav.about')}</a></li>
+                <li><a href="/contact" className="hover:opacity-100 transition-opacity">{t('nav.contact')}</a></li>
               </ul>
             </div>
 
