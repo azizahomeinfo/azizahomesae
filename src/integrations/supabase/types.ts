@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           session_id: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -64,6 +65,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cost_delta?: number
           created_at?: string
@@ -123,6 +125,7 @@ export type Database = {
           purpose: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -154,6 +157,7 @@ export type Database = {
           mentions: string[]
           project_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -211,6 +215,7 @@ export type Database = {
           phone: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           converted_lead_id?: string | null
           created_at?: string
@@ -235,13 +240,21 @@ export type Database = {
           phone?: string | null
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "contact_messages_converted_lead_id_fkey"
+            columns: ["converted_lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contracts: {
         Row: {
           created_at: string
           created_by: string | null
-          doc: Json
+          doc: NonNullable<Json>
           id: string
           lead_id: string
           proposal_id: string | null
@@ -250,10 +263,11 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
-          doc?: Json
+          doc?: NonNullable<Json>
           id?: string
           lead_id: string
           proposal_id?: string | null
@@ -265,7 +279,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
-          doc?: Json
+          doc?: NonNullable<Json>
           id?: string
           lead_id?: string
           proposal_id?: string | null
@@ -305,6 +319,7 @@ export type Database = {
           storage_path: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -343,6 +358,7 @@ export type Database = {
       }
       designs: {
         Row: {
+          accept_note: string | null
           created_at: string
           decided_at: string | null
           decided_by: string | null
@@ -362,7 +378,9 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
+          accept_note?: string | null
           created_at?: string
           decided_at?: string | null
           decided_by?: string | null
@@ -383,6 +401,7 @@ export type Database = {
           version?: number
         }
         Update: {
+          accept_note?: string | null
           created_at?: string
           decided_at?: string | null
           decided_by?: string | null
@@ -426,89 +445,6 @@ export type Database = {
           },
         ]
       }
-      ffe_costing_private: {
-        Row: {
-          costing_id: string
-          gm_notes: string | null
-          markup_pct: number
-          return_note: string | null
-          updated_at: string
-        }
-        Insert: {
-          costing_id: string
-          gm_notes?: string | null
-          markup_pct?: number
-          return_note?: string | null
-          updated_at?: string
-        }
-        Update: {
-          costing_id?: string
-          gm_notes?: string | null
-          markup_pct?: number
-          return_note?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "ffe_costing_private_costing_id_fkey"
-            columns: ["costing_id"]
-            isOneToOne: true
-            referencedRelation: "ffe_costings"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      simplify_requests: {
-        Row: {
-          client_budget: number
-          closed_at: string | null
-          cost_at_request: number
-          id: string
-          lead_id: string
-          new_amount: number | null
-          note: string | null
-          option_label: string
-          proposal_id: string | null
-          quoted_amount: number
-          requested_at: string
-          requested_by: string | null
-          status: string
-          target_cost: number
-        }
-        Insert: {
-          client_budget: number
-          closed_at?: string | null
-          cost_at_request: number
-          id?: string
-          lead_id: string
-          new_amount?: number | null
-          note?: string | null
-          option_label: string
-          proposal_id?: string | null
-          quoted_amount: number
-          requested_at?: string
-          requested_by?: string | null
-          status?: string
-          target_cost: number
-        }
-        Update: {
-          client_budget?: number
-          closed_at?: string | null
-          cost_at_request?: number
-          id?: string
-          lead_id?: string
-          new_amount?: number | null
-          note?: string | null
-          option_label?: string
-          proposal_id?: string | null
-          quoted_amount?: number
-          requested_at?: string
-          requested_by?: string | null
-          status?: string
-          target_cost?: number
-        }
-        Relationships: []
-      }
       discount_requests: {
         Row: {
           approved_discount: number | null
@@ -526,6 +462,7 @@ export type Database = {
           requested_discount: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_discount?: number | null
           client_note?: string | null
@@ -575,30 +512,66 @@ export type Database = {
           },
         ]
       }
+      ffe_costing_private: {
+        Row: {
+          costing_id: string
+          gm_notes: string | null
+          markup_pct: number
+          return_note: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          costing_id: string
+          gm_notes?: string | null
+          markup_pct?: number
+          return_note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          costing_id?: string
+          gm_notes?: string | null
+          markup_pct?: number
+          return_note?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ffe_costing_private_costing_id_fkey"
+            columns: ["costing_id"]
+            isOneToOne: true
+            referencedRelation: "ffe_costings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ffe_costings: {
         Row: {
           created_at: string
           id: string
           lead_id: string | null
-          options: Json
+          options: NonNullable<Json>
           project_id: string | null
           purpose: string
           quoted_at: string | null
           quoted_by: string | null
+          quoted_fingerprint: string | null
           status: Database["public"]["Enums"]["costing_status"]
           submitted_at: string | null
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           lead_id?: string | null
-          options?: Json
+          options?: NonNullable<Json>
           project_id?: string | null
           purpose?: string
           quoted_at?: string | null
           quoted_by?: string | null
+          quoted_fingerprint?: string | null
           status?: Database["public"]["Enums"]["costing_status"]
           submitted_at?: string | null
           updated_at?: string
@@ -608,11 +581,12 @@ export type Database = {
           created_at?: string
           id?: string
           lead_id?: string | null
-          options?: Json
+          options?: NonNullable<Json>
           project_id?: string | null
           purpose?: string
           quoted_at?: string | null
           quoted_by?: string | null
+          quoted_fingerprint?: string | null
           status?: Database["public"]["Enums"]["costing_status"]
           submitted_at?: string | null
           updated_at?: string
@@ -649,6 +623,7 @@ export type Database = {
           unit_cost: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           from_price_book?: boolean
           item_id: string
@@ -710,6 +685,7 @@ export type Database = {
           unit: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -816,6 +792,7 @@ export type Database = {
           added_by: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           added_by?: string | null
@@ -829,22 +806,38 @@ export type Database = {
         Relationships: []
       }
       ffe_pickup_suppliers: {
-        Row: { added_at: string; added_by: string | null; name: string }
-        Insert: { added_at?: string; added_by?: string | null; name: string }
-        Update: { added_at?: string; added_by?: string | null; name?: string }
+        Row: {
+          added_at: string
+          added_by: string | null
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          added_by?: string | null
+          name: string
+        }
+        Update: {
+          added_at?: string
+          added_by?: string | null
+          name?: string
+        }
         Relationships: []
       }
       ffe_price_book: {
         Row: {
           item: string
+          product_url: string | null
           room_class: string
           source_lead: string | null
           unit_cost: number
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           item: string
+          product_url?: string | null
           room_class: string
           source_lead?: string | null
           unit_cost: number
@@ -853,11 +846,43 @@ export type Database = {
         }
         Update: {
           item?: string
+          product_url?: string | null
           room_class?: string
           source_lead?: string | null
           unit_cost?: number
           updated_at?: string
           updated_by?: string | null
+        }
+        Relationships: []
+      }
+      form_email_log: {
+        Row: {
+          email: string
+          form: string
+          id: number
+          kind: string
+          request_id: number | null
+          row_id: string
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          form: string
+          id?: never
+          kind: string
+          request_id?: number | null
+          row_id: string
+          sent_at?: string
+        }
+        Update: {
+          email?: string
+          form?: string
+          id?: never
+          kind?: string
+          request_id?: number | null
+          row_id?: string
+          sent_at?: string
         }
         Relationships: []
       }
@@ -874,6 +899,7 @@ export type Database = {
           snag_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string | null
           checked_by?: string | null
@@ -902,7 +928,7 @@ export type Database = {
           {
             foreignKeyName: "handover_checks_item_id_fkey"
             columns: ["item_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "ffe_items"
             referencedColumns: ["id"]
           },
@@ -911,6 +937,13 @@ export type Database = {
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "handover_checks_snag_id_fkey"
+            columns: ["snag_id"]
+            isOneToOne: false
+            referencedRelation: "snags"
             referencedColumns: ["id"]
           },
         ]
@@ -925,6 +958,7 @@ export type Database = {
           project_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           done?: boolean
           done_at?: string | null
@@ -980,6 +1014,7 @@ export type Database = {
           timeline: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_range: string
           client_type: string
@@ -1035,6 +1070,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -1093,6 +1129,7 @@ export type Database = {
           note: string | null
           outcome: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -1126,6 +1163,28 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      lead_digest_runs: {
+        Row: {
+          day: string
+          detail: string | null
+          emails: number
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          detail?: string | null
+          emails?: number
+          sent_at?: string
+        }
+        Update: {
+          day?: string
+          detail?: string | null
+          emails?: number
+          sent_at?: string
+        }
+        Relationships: []
       }
       leads: {
         Row: {
@@ -1164,6 +1223,7 @@ export type Database = {
           updated_at: string
           use_type: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           building?: string | null
@@ -1266,6 +1326,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -1315,12 +1376,76 @@ export type Database = {
         ]
       }
       package_costings: {
-        Row: { proposal_id: string; lead_id: string; request_id: string | null; items: Json; prices: Json; updated_at: string; updated_by: string | null }
-        Insert: { proposal_id: string; lead_id: string; request_id?: string | null; items?: Json; updated_at?: string; updated_by?: string | null }
-        Update: { proposal_id?: string; lead_id?: string; request_id?: string | null; items?: Json; updated_at?: string; updated_by?: string | null }
+        Row: {
+          items: NonNullable<Json>
+          lead_id: string
+          prices: NonNullable<Json>
+          proposal_id: string
+          request_id: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          items?: NonNullable<Json>
+          lead_id: string
+          prices?: NonNullable<Json>
+          proposal_id: string
+          request_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          items?: NonNullable<Json>
+          lead_id?: string
+          prices?: NonNullable<Json>
+          proposal_id?: string
+          request_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
         Relationships: [
-          { foreignKeyName: "package_costings_lead_id_fkey"; columns: ["lead_id"]; isOneToOne: false; referencedRelation: "leads"; referencedColumns: ["id"] },
+          {
+            foreignKeyName: "package_costings_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "package_costings_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: true
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "package_costings_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "discount_requests"
+            referencedColumns: ["id"]
+          },
         ]
+      }
+      package_prices: {
+        Row: {
+          amount: number
+          layout: string
+          tier: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          layout: string
+          tier: string
+        }
+        Update: {
+          amount?: number
+          layout?: string
+          tier?: string
+        }
+        Relationships: []
       }
       project_costs_private: {
         Row: {
@@ -1331,6 +1456,7 @@ export type Database = {
           project_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           act_ops?: number | null
           act_proc?: number | null
@@ -1370,6 +1496,7 @@ export type Database = {
           storage_path: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -1424,6 +1551,7 @@ export type Database = {
           updated_at: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           project_id: string
           updated_at?: string
@@ -1457,9 +1585,9 @@ export type Database = {
           coordinator_id: string | null
           created_at: string
           created_by: string | null
+          delivery_address: string | null
           designer_id: string | null
           drive_url: string | null
-          delivery_address: string | null
           est_ops: number | null
           est_proc: number | null
           handover_date: string | null
@@ -1486,6 +1614,7 @@ export type Database = {
           updated_at: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           act_ops?: number | null
           act_proc?: number | null
@@ -1498,9 +1627,9 @@ export type Database = {
           coordinator_id?: string | null
           created_at?: string
           created_by?: string | null
+          delivery_address?: string | null
           designer_id?: string | null
           drive_url?: string | null
-          delivery_address?: string | null
           est_ops?: number | null
           est_proc?: number | null
           handover_date?: string | null
@@ -1539,9 +1668,9 @@ export type Database = {
           coordinator_id?: string | null
           created_at?: string
           created_by?: string | null
+          delivery_address?: string | null
           designer_id?: string | null
           drive_url?: string | null
-          delivery_address?: string | null
           est_ops?: number | null
           est_proc?: number | null
           handover_date?: string | null
@@ -1617,7 +1746,7 @@ export type Database = {
           discount: number | null
           id: string
           lead_id: string
-          line_items: Json
+          line_items: NonNullable<Json>
           sent_at: string | null
           status: Database["public"]["Enums"]["proposal_status"]
           subtotal: number | null
@@ -1627,6 +1756,7 @@ export type Database = {
           valid_until: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           accepted_option?: Json | null
           created_at?: string
@@ -1637,7 +1767,7 @@ export type Database = {
           discount?: number | null
           id?: string
           lead_id: string
-          line_items?: Json
+          line_items?: NonNullable<Json>
           sent_at?: string | null
           status?: Database["public"]["Enums"]["proposal_status"]
           subtotal?: number | null
@@ -1657,7 +1787,7 @@ export type Database = {
           discount?: number | null
           id?: string
           lead_id?: string
-          line_items?: Json
+          line_items?: NonNullable<Json>
           sent_at?: string | null
           status?: Database["public"]["Enums"]["proposal_status"]
           subtotal?: number | null
@@ -1689,57 +1819,58 @@ export type Database = {
           access_notes: string | null
           approved_at: string | null
           assigned_at: string | null
-          attachments: Json
+          attachments: NonNullable<Json>
           avoid: string | null
-          bedrooms: Json
+          bedrooms: NonNullable<Json>
           budget_notes: string | null
           colour_notes: string | null
-          colours: Json
+          colours: NonNullable<Json>
           created_at: string
           created_by: string | null
           designer_id: string | null
-          extra: Json
-          ffe: Json
-          header: Json
+          extra: NonNullable<Json>
+          ffe: NonNullable<Json>
+          header: NonNullable<Json>
           id: string
           lead_id: string
-          lists: Json
+          lists: NonNullable<Json>
           must_haves: string | null
           ready_at: string | null
           resubmitted_at: string | null
           revision_note: string | null
-          rooms: Json
+          rooms: NonNullable<Json>
           status: Database["public"]["Enums"]["brief_status"]
-          style: Json
+          style: NonNullable<Json>
           submitted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_notes?: string | null
           approved_at?: string | null
           assigned_at?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           avoid?: string | null
-          bedrooms?: Json
+          bedrooms?: NonNullable<Json>
           budget_notes?: string | null
           colour_notes?: string | null
-          colours?: Json
+          colours?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           designer_id?: string | null
-          extra?: Json
-          ffe?: Json
-          header?: Json
+          extra?: NonNullable<Json>
+          ffe?: NonNullable<Json>
+          header?: NonNullable<Json>
           id?: string
           lead_id: string
-          lists?: Json
+          lists?: NonNullable<Json>
           must_haves?: string | null
           ready_at?: string | null
           resubmitted_at?: string | null
           revision_note?: string | null
-          rooms?: Json
+          rooms?: NonNullable<Json>
           status?: Database["public"]["Enums"]["brief_status"]
-          style?: Json
+          style?: NonNullable<Json>
           submitted_at?: string | null
           updated_at?: string
         }
@@ -1747,28 +1878,28 @@ export type Database = {
           access_notes?: string | null
           approved_at?: string | null
           assigned_at?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           avoid?: string | null
-          bedrooms?: Json
+          bedrooms?: NonNullable<Json>
           budget_notes?: string | null
           colour_notes?: string | null
-          colours?: Json
+          colours?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           designer_id?: string | null
-          extra?: Json
-          ffe?: Json
-          header?: Json
+          extra?: NonNullable<Json>
+          ffe?: NonNullable<Json>
+          header?: NonNullable<Json>
           id?: string
           lead_id?: string
-          lists?: Json
+          lists?: NonNullable<Json>
           must_haves?: string | null
           ready_at?: string | null
           resubmitted_at?: string | null
           revision_note?: string | null
-          rooms?: Json
+          rooms?: NonNullable<Json>
           status?: Database["public"]["Enums"]["brief_status"]
-          style?: Json
+          style?: NonNullable<Json>
           submitted_at?: string | null
           updated_at?: string
         }
@@ -1789,6 +1920,73 @@ export type Database = {
           },
         ]
       }
+      simplify_requests: {
+        Row: {
+          client_budget: number
+          closed_at: string | null
+          cost_at_request: number
+          id: string
+          lead_id: string
+          new_amount: number | null
+          note: string | null
+          option_label: string
+          proposal_id: string | null
+          quoted_amount: number
+          requested_at: string
+          requested_by: string | null
+          status: string
+          target_cost: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_budget: number
+          closed_at?: string | null
+          cost_at_request: number
+          id?: string
+          lead_id: string
+          new_amount?: number | null
+          note?: string | null
+          option_label: string
+          proposal_id?: string | null
+          quoted_amount: number
+          requested_at?: string
+          requested_by?: string | null
+          status?: string
+          target_cost: number
+        }
+        Update: {
+          client_budget?: number
+          closed_at?: string | null
+          cost_at_request?: number
+          id?: string
+          lead_id?: string
+          new_amount?: number | null
+          note?: string | null
+          option_label?: string
+          proposal_id?: string | null
+          quoted_amount?: number
+          requested_at?: string
+          requested_by?: string | null
+          status?: string
+          target_cost?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "simplify_requests_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "simplify_requests_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       snags: {
         Row: {
           area: string
@@ -1804,6 +2002,7 @@ export type Database = {
           status: Database["public"]["Enums"]["snag_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           area: string
           created_at?: string
@@ -1865,6 +2064,7 @@ export type Database = {
           status: Database["public"]["Enums"]["supplier_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           contact?: string | null
@@ -1916,6 +2116,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           auto_kind?: string | null
@@ -1983,6 +2184,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -2006,6 +2208,7 @@ export type Database = {
           role: Database["public"]["Enums"]["workspace_role"]
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -2036,6 +2239,7 @@ export type Database = {
           title: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -2117,7 +2321,7 @@ export type Database = {
         Returns: undefined
       }
       ws_brief_queue: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           brief_id: string
           budget: number
@@ -2141,7 +2345,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      ws_can_cost_package: { Args: { _lead: string }; Returns: boolean }
+      ws_can_log_lead: { Args: { l: string; u: string }; Returns: boolean }
       ws_confirm_ffe_list: { Args: { _project: string }; Returns: undefined }
+      ws_contract_delivery_address: {
+        Args: { _doc: Json; _location: string }
+        Returns: string
+      }
       ws_contract_sections: { Args: { _lead: string }; Returns: Json }
       ws_convert_lead: {
         Args: { _handover: string; _lead: string }
@@ -2151,11 +2361,23 @@ export type Database = {
         Args: { _lead: string; _uid: string }
         Returns: boolean
       }
-      ws_costing_options: { Args: { _costing: string }; Returns: Json }
+      ws_cost_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cost: number
+          costing_status: string
+          items: number
+          lead_id: string
+          name: string
+          options: Json
+          project_code: string
+          ref: string
+          stage: string
+          uncosted: number
+        }[]
+      }
       ws_costing_notes: { Args: { _costing: string }; Returns: Json }
-      ws_ffe_price_suggestions: { Args: { _lead?: string; _project?: string }; Returns: { item_id: string; suggestion: string; unit_cost: number; room_class: string; closeness: number }[] }
-      ws_lead_budgets: { Args: Record<PropertyKey, never>; Returns: { lead_id: string; budget: number }[] }
-      ws_set_lead_budget: { Args: { _lead: string; _amount: number | null }; Returns: undefined }
+      ws_costing_options: { Args: { _costing: string }; Returns: Json }
       ws_cr_costs: {
         Args: { _project?: string }
         Returns: {
@@ -2176,8 +2398,21 @@ export type Database = {
         Args: { _approve: boolean; _note: string; _project: string }
         Returns: undefined
       }
+      ws_decide_discount: {
+        Args: {
+          _amount: number
+          _approve: boolean
+          _gm_note: string
+          _request: string
+        }
+        Returns: undefined
+      }
       ws_drawing_hours: { Args: { _kind: string }; Returns: number }
-      ws_drawing_kinds: { Args: never; Returns: string[] }
+      ws_drawing_kinds: { Args: Record<PropertyKey, never>; Returns: string[] }
+      ws_ffe_back_in_stock: {
+        Args: { _items: string[]; _note?: string }
+        Returns: number
+      }
       ws_ffe_band: {
         Args: {
           _category: string
@@ -2192,11 +2427,13 @@ export type Database = {
         Returns: undefined
       }
       ws_ffe_confirmed_edit: { Args: { _project: string }; Returns: undefined }
+      ws_ffe_cost_total: { Args: { _lead: string }; Returns: number }
       ws_ffe_decide_change: {
         Args: { _approve: boolean; _item: string; _note: string }
         Returns: undefined
       }
       ws_ffe_edit_notify_lead: { Args: { _lead: string }; Returns: undefined }
+      ws_ffe_fingerprint: { Args: { _lead: string }; Returns: string }
       ws_ffe_gaps: {
         Args: { _project: string }
         Returns: Record<string, unknown>
@@ -2207,21 +2444,34 @@ export type Database = {
         Returns: string
       }
       ws_ffe_line_total: { Args: { _item: string }; Returns: number }
+      ws_ffe_link: { Args: { _item: string; _room: string }; Returns: string }
       ws_ffe_online_supplier: { Args: { _supplier: string }; Returns: boolean }
       ws_ffe_out_of_stock: {
         Args: { _items: string[]; _note: string }
         Returns: number
       }
-      ws_ffe_back_in_stock: {
-        Args: { _items: string[]; _note?: string }
-        Returns: number
-      }
+      ws_ffe_pickup_supplier: { Args: { _supplier: string }; Returns: boolean }
       ws_ffe_price: { Args: { _item: string; _room: string }; Returns: number }
-      ws_ffe_reselected: { Args: { _item: string }; Returns: string }
-      ws_ffe_pickup_supplier: {
-        Args: { _supplier: string }
-        Returns: boolean
+      ws_ffe_price_suggest: {
+        Args: { _item: string; _room: string }
+        Returns: {
+          closeness: number
+          item: string
+          room_class: string
+          unit_cost: number
+        }[]
       }
+      ws_ffe_price_suggestions: {
+        Args: { _lead?: string; _project?: string }
+        Returns: {
+          closeness: number
+          item_id: string
+          room_class: string
+          suggestion: string
+          unit_cost: number
+        }[]
+      }
+      ws_ffe_reselected: { Args: { _item: string }; Returns: string }
       ws_ffe_split_parts: {
         Args: { _category: string; _item: string; _room: string }
         Returns: string[]
@@ -2245,16 +2495,20 @@ export type Database = {
         Returns: string
       }
       ws_handover_tasks: { Args: { _project: string }; Returns: undefined }
-      ws_lead_delete_block: {
-        Args: { _lead: string; _uid: string }
-        Returns: string
+      ws_has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["workspace_role"]
+          _uid: string
+        }
+        Returns: boolean
       }
+      ws_html_text: { Args: { _v: string }; Returns: string }
       ws_lead_attention: {
         Args: Record<PropertyKey, never>
         Returns: {
           days: number
           detail: string
-          due: string | null
+          due: string
           lead_id: string
           lead_name: string
           owner: string
@@ -2262,76 +2516,109 @@ export type Database = {
           ref: string
         }[]
       }
+      ws_lead_budgets: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          budget: number
+          lead_id: string
+        }[]
+      }
+      ws_lead_delete_block: {
+        Args: { _lead: string; _uid: string }
+        Returns: string
+      }
       ws_lead_delete_preview: { Args: { _lead: string }; Returns: Json }
+      ws_lead_digest_rows: { Args: { _owner: string }; Returns: string }
+      ws_lead_storage_paths: { Args: { _lead: string }; Returns: string[] }
       ws_lead_timeline: {
         Args: { _lead: string }
-        Returns: { at: string; kind: string; title: string }[]
+        Returns: {
+          at: string
+          kind: string
+          title: string
+        }[]
       }
-      ws_lead_storage_paths: { Args: { _lead: string }; Returns: string[] }
       ws_needs_budget: { Args: { _project: string }; Returns: boolean }
       ws_notify_ffe_completion: {
         Args: { _project: string }
         Returns: undefined
       }
+      ws_notify_lead_followups: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       ws_notify_once: {
         Args: { _kind: string; _lead: string; _title: string; _user: string }
         Returns: undefined
       }
-      ws_notify_overdue_drawings: { Args: never; Returns: undefined }
-      ws_order_tasks: { Args: { _project: string }; Returns: undefined }
-      ws_decide_discount: {
-        Args: { _amount: number; _approve: boolean; _gm_note: string; _request: string }
+      ws_notify_overdue_drawings: {
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
-      ws_price_floor: {
-        Args: { _label: string; _lead: string }
-        Returns: number
+      ws_order_tasks: { Args: { _project: string }; Returns: undefined }
+      ws_package_cost_refresh: {
+        Args: { _proposal: string }
+        Returns: undefined
       }
-      ws_request_simplify: {
-        Args: { _budget: number; _label: string; _note: string; _proposal: string }
-        Returns: string
+      ws_package_floor:
+        | { Args: { _label: string; _lead: string }; Returns: number }
+        | {
+            Args: { _label: string; _lead: string; _units: number }
+            Returns: number
+          }
+      ws_package_layout: { Args: { _unit: string }; Returns: string }
+      ws_package_lead_setup: { Args: { _lead: string }; Returns: undefined }
+      ws_package_save_costs: {
+        Args: { _items: Json; _proposal: string }
+        Returns: undefined
       }
-      ws_simplify_brief: {
-        Args: { _lead: string }
-        Returns: {
-          cost_at_request: number
-          id: string
-          note: string
-          requested_at: string
-          status: string
-          target_cost: number
-        }[]
+      ws_package_snapshot: {
+        Args: { _proposal: string; _request: string }
+        Returns: undefined
       }
-      ws_request_discount: {
-        Args: { _client_note: string; _discount: number; _label: string; _proposal: string }
-        Returns: string
-      }
+      ws_package_units: { Args: { _line_items: Json }; Returns: number }
       ws_price_book_apply: {
         Args: { _lead: string; _project?: string }
         Returns: number
       }
       ws_price_book_fill_from_lead: { Args: { _lead: string }; Returns: number }
+      ws_price_floor: {
+        Args: { _label: string; _lead: string }
+        Returns: number
+      }
       ws_project_coordinators: { Args: { _project: string }; Returns: string[] }
+      ws_quote_still_covers: { Args: { _lead: string }; Returns: boolean }
       ws_recompute_proc_pct: { Args: { _project: string }; Returns: undefined }
       ws_release_procurement: {
         Args: { _project: string; _title: string }
         Returns: boolean
       }
-      ws_request_ffe_confirm: { Args: { _project: string }; Returns: undefined }
-      ws_resubmit_design_package: {
-        Args: { _design: string; _note?: string }
+      ws_request_design_for_package: { Args: { _lead: string }; Returns: Json }
+      ws_request_discount: {
+        Args: {
+          _client_note: string
+          _discount: number
+          _label: string
+          _proposal: string
+        }
         Returns: string
       }
-      ws_package_cost_refresh: {
-        Args: { _proposal: string }
-        Returns: undefined
-      }
-      ws_package_save_costs: {
-        Args: { _proposal: string; _items: Json }
-        Returns: undefined
-      }
+      ws_request_ffe_confirm: { Args: { _project: string }; Returns: undefined }
       ws_request_redesign: {
-        Args: { _lead: string; _feedback: string; _proposal?: string }
+        Args: { _feedback: string; _lead: string; _proposal?: string }
+        Returns: string
+      }
+      ws_request_simplify: {
+        Args: {
+          _budget: number
+          _label: string
+          _note: string
+          _proposal: string
+        }
+        Returns: string
+      }
+      ws_resubmit_design_package: {
+        Args: { _design: string; _note?: string }
         Returns: string
       }
       ws_return_ffe_list: {
@@ -2352,19 +2639,44 @@ export type Database = {
         Args: { _lead: string; _project?: string }
         Returns: number
       }
+      ws_seed_ffe_from_package: {
+        Args: { _lead: string; _project?: string }
+        Returns: number
+      }
+      ws_send_lead_digest: { Args: { _force?: boolean }; Returns: Json }
+      ws_set_lead_budget: {
+        Args: { _amount: number; _lead: string }
+        Returns: undefined
+      }
       ws_sign_contract: {
         Args: { _contract: string; _handover: string }
         Returns: string
+      }
+      ws_simplify_brief: {
+        Args: { _lead: string }
+        Returns: {
+          cost_at_request: number
+          id: string
+          note: string
+          requested_at: string
+          status: string
+          target_cost: number
+        }[]
       }
       ws_submit_budget: { Args: { _project: string }; Returns: undefined }
       ws_submit_design_package: {
         Args: { _design: string }
         Returns: undefined
       }
+      ws_submit_package_ffe: { Args: { _lead: string }; Returns: undefined }
       ws_sync_contract_items: { Args: { _contract: string }; Returns: number }
       ws_sync_drawing_task: {
         Args: { _kind: string; _project: string }
         Returns: undefined
+      }
+      ws_sync_ffe_from_contract: {
+        Args: { _contract: string; _dry?: boolean }
+        Returns: Json
       }
       ws_sync_ffe_from_proposal: {
         Args: { _dry?: boolean; _proposal: string }
