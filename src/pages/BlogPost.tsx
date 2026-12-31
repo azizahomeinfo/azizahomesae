@@ -5,6 +5,7 @@ import BreadcrumbNav from "@/components/BreadcrumbNav";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { highPriorityImgProps } from "@/lib/whatsapp";
 import blogTopAgencies from "@/assets/blog-top-agencies.webp";
 import blogFurnishHome from "@/assets/blog-furnish-home.webp";
 import blogDubaiInvestment from "@/assets/blog-dubai-investment.webp";
@@ -151,8 +152,8 @@ const BlogPost = () => {
                   </li>
                 </ul>
                 
-                <div class="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                  🎯 Smart investment for long-term rental properties
+                <div class="inline-block bg-background text-foreground px-4 py-2 text-sm font-medium">
+                  Smart investment for long-term rental properties
                 </div>
               </div>
               
@@ -357,8 +358,8 @@ const BlogPost = () => {
               <h3 class="text-xl font-bold text-foreground mb-4">Get Your Custom ROI Proposal</h3>
               <form class="space-y-4" action="/contact" method="get">
                 <div class="grid md:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <input type="text" aria-label="Full Name" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
+                  <select aria-label="Property Tower" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">Property Tower</option>
                     <option value="act-one-two">Act One | Act Two Towers</option>
                     <option value="forte">Forte Tower</option>
@@ -370,7 +371,7 @@ const BlogPost = () => {
                 </div>
                 
                 <div class="grid md:grid-cols-2 gap-4">
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <select aria-label="Unit Size" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">Unit Size</option>
                     <option value="1b">1 Bedroom</option>
                     <option value="2b">2 Bedrooms</option>
@@ -896,8 +897,8 @@ const BlogPost = () => {
               <h3 class="text-xl font-bold text-foreground mb-4">Get Your Custom ROI Proposal</h3>
               <form class="space-y-4" action="/contact" method="get">
                 <div class="grid md:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <input type="text" aria-label="Full Name" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
+                  <select aria-label="Property Tower" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">Property Tower</option>
                     <option value="marina-gate">Marina Gate</option>
                     <option value="marina-promenade">Marina Promenade</option>
@@ -909,7 +910,7 @@ const BlogPost = () => {
                 </div>
                 
                 <div class="grid md:grid-cols-2 gap-4">
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <select aria-label="Unit Size" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">Unit Size</option>
                     <option value="studio">Studio</option>
                     <option value="1br">1 Bedroom</option>
@@ -1457,8 +1458,8 @@ const BlogPost = () => {
               <h3 class="text-xl font-bold text-foreground mb-4">Get Your Custom Family Rental Proposal</h3>
               <form class="space-y-4" action="/contact" method="get">
                 <div class="grid md:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <input type="text" aria-label="Full Name" placeholder="Full Name" class="w-full px-4 py-2 rounded-md border border-input bg-background" required />
+                  <select aria-label="Property Tower" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">JVC District</option>
                     <option value="district-10">District 10</option>
                     <option value="district-11">District 11</option>
@@ -1472,7 +1473,7 @@ const BlogPost = () => {
                 </div>
                 
                 <div class="grid md:grid-cols-2 gap-4">
-                  <select class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
+                  <select aria-label="Unit Size" class="w-full px-4 py-2 rounded-md border border-input bg-background" required>
                     <option value="">Unit Size</option>
                     <option value="1br">1 Bedroom</option>
                     <option value="2br">2 Bedrooms</option>
@@ -1567,7 +1568,7 @@ const BlogPost = () => {
           <img 
             src={article.image} 
             alt={`${article.title} - ${slug === 'top-7-interior-design-agencies-dubai' ? 'Top Interior Design Agencies Dubai Comparison Guide Downtown Marina Business Bay' : slug === 'quick-efficient-ways-to-furnish-your-home' ? 'Quick Efficient Home Furnishing Guide Dubai Apartment Packages Downtown Marina Creek Harbour' : 'Dubai Property Investment ROI Guide Best Areas Downtown Marina Creek Harbour Business Bay Furnishing'}`}
-            fetchPriority="high"
+            {...highPriorityImgProps}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />

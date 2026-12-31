@@ -95,7 +95,7 @@ const Blog = () => {
 
       <Navigation />
 
-      <main>
+      <main id="main-content">
         {/* Hero Section */}
         <section className="relative bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground pt-32 pb-24">
           <div className="container mx-auto px-4">

@@ -1,7 +1,6 @@
 // The homepage FAQ: shown on the page by HomeFaq and emitted as FAQPage JSON-LD by StructuredData,
-// from this one list, so the markup can never claim answers the page does not show. (Until
-// 2026-12-21 the FAQPage existed only in JSON-LD, with no visible FAQ on the homepage.)
-// Prices follow PACKAGE_PRICES / llms.txt; the timeline wording is Veronica's rule ("7–20 days
+// from this one list, so the markup can never claim answers the page does not show.
+// Prices follow PACKAGE_PRICES / llms.txt; the timeline wording is Veronica's rule ("7-20 days
 // depending on package and layout", never in a title or hero badge).
 export const homeFaqs: { q: string; a: string }[] = [
   {
@@ -14,7 +13,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How long does a turnkey furnishing package take?",
-    a: "A standard apartment takes 7–20 days from confirmation and building access, depending on the package and layout.",
+    a: "A standard apartment takes 7-20 days from confirmation and building access, depending on the package and layout.",
   },
   {
     q: "What areas in Dubai do you service?",

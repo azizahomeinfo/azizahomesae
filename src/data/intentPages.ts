@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import heroHoliday from "@/assets/service-holiday-home-new.webp";
-import heroVilla from "@/assets/portfolio-19-2.webp";
+import heroVilla from "@/assets/portfolio-19.webp";
 
 export interface IntentPageData {
   /** Full top-level path, e.g. "/holiday-home-furnishing-dubai" */

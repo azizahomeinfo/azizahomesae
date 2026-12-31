@@ -172,7 +172,7 @@ const PackagesOverview = () => {
       </Helmet>
       <Navigation />
       
-      <main className="pt-32 pb-16">
+      <main id="main-content" className="pt-28 pb-16">
         <div className="container mx-auto px-4">
           <BreadcrumbNav items={[{ label: "Packages" }]} />
           {/* Header: the answer first (price, scope, what is excluded), then the full price table */}
@@ -191,7 +191,7 @@ const PackagesOverview = () => {
             <h2 id="prices-heading" className="text-2xl md:text-3xl font-bold mb-6 text-center">
               Package prices by apartment size
             </h2>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="overflow-x-auto border rounded-lg" tabIndex={0} role="region" aria-label="Package prices by apartment size">
               <table className="w-full text-sm md:text-base">
                 <thead className="bg-secondary/40">
                   <tr>
@@ -283,7 +283,7 @@ const PackagesOverview = () => {
                         <p className="text-3xl font-bold">
                           from {pkg.prices[selectedRoom]}
                         </p>
-                        <p className="text-xs text-muted-foreground/80 mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Prices exclude VAT and appliances.
                         </p>
                       </div>
@@ -327,7 +327,7 @@ const PackagesOverview = () => {
             <h2 id="compare-heading" className="text-2xl md:text-3xl font-bold mb-6">
               Essential vs Premium vs Luxury
             </h2>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="overflow-x-auto border rounded-lg" tabIndex={0} role="region" aria-label="Essential vs Premium vs Luxury comparison">
               <table className="w-full min-w-[600px] text-sm">
                 <thead className="bg-secondary/40">
                   <tr>

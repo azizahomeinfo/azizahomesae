@@ -1,4 +1,4 @@
-import portfolio13New from "@/assets/portfolio-1-3.webp";
+import portfolio1 from "@/assets/portfolio-1.webp";
 import diningNew from "@/assets/dining-new.webp";
 import portfolio18 from "@/assets/portfolio-18.webp";
 import bedroomNew from "@/assets/bedroom-new.webp";
@@ -8,8 +8,8 @@ const projects = [
     id: 1,
     title: "Sophisticated Living Space",
     category: "Living Room",
-    image: portfolio13New,
-    description: "Sculptural furniture and warm walnut tones perfectly balanced with elegant coastal views",
+    image: portfolio1,
+    description: "Sculptural furniture and warm walnut tones balanced with coastal views",
   },
   {
     id: 2,

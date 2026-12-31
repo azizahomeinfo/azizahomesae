@@ -66,7 +66,7 @@ const StructuredData = () => {
     "url": baseUrl,
     "telephone": "+971-55-977-9635",
     "email": "info@azizahomes.com",
-    "priceRange": "AED 26,000–115,000",
+    "priceRange": "AED 26,000-115,000",
     "currenciesAccepted": "AED, USD, EUR",
     "paymentAccepted": "Cash, Credit Card, Bank Transfer",
     // Service-area business: no public street address (matches the Google
@@ -157,7 +157,7 @@ const StructuredData = () => {
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000",
+        "priceRange": "AED 26,000-115,000",
         "priceCurrency": "AED"
       },
       "category": "Turnkey Furnishing Package",
@@ -232,7 +232,7 @@ const StructuredData = () => {
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "priceRange": "AED 26,000-115,000"
       }
     },
     {
@@ -255,7 +255,7 @@ const StructuredData = () => {
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "priceRange": "AED 26,000-115,000"
       }
     },
     {
@@ -278,7 +278,7 @@ const StructuredData = () => {
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "priceRange": "AED 26,000-115,000"
       },
       "additionalType": "Investment Property Service"
     },
@@ -302,7 +302,7 @@ const StructuredData = () => {
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "priceRange": "AED 26,000-115,000"
       }
     }
   ];

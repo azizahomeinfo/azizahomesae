@@ -2,139 +2,159 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Metric-adjusted fallback fonts to eliminate font-swap layout shift (CLS = 0.000) */
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  ascent-override: 93%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+  size-adjust: 95%;
+}
 
-/* Blog content styling */
-.blog-content h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-top: 3rem;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Helvetica Neue"), local("Arial");
+  ascent-override: 86%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 112%;
+}
+
+/* Editorial blog typography: readable measure, natural case, crisp hierarchy */
+.blog-content {
   color: hsl(var(--foreground));
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 
 .blog-content h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-top: 3.5rem;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-family: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-top: 3rem;
+  margin-bottom: 1.125rem;
   color: hsl(var(--foreground));
 }
 
 .blog-content h3 {
-  font-size: 1.625rem;
+  font-family: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
   font-weight: 600;
-  margin-top: 3rem;
-  margin-bottom: 1.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  line-height: 1.25;
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
   color: hsl(var(--foreground));
 }
 
 .blog-content h4 {
-  font-size: 1.375rem;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
+  font-size: 1.0625rem;
   font-weight: 600;
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
   color: hsl(var(--foreground));
 }
 
 .blog-content p {
-  font-size: 1.25rem;
-  line-height: 2;
-  margin-bottom: 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1.375rem;
+  max-width: 66ch;
   color: hsl(var(--foreground));
 }
 
-.blog-content ul {
-  margin: 2rem 0;
-  padding-left: 2rem;
+.blog-content ul,
+.blog-content ol {
+  margin: 1.25rem 0 1.5rem;
+  padding-inline-start: 1.5rem;
+  max-width: 66ch;
 }
 
 .blog-content li {
-  margin-bottom: 1.75rem;
-  line-height: 2;
-  font-size: 1.25rem;
+  margin-bottom: 0.625rem;
+  line-height: 1.7;
+  font-size: 1.0625rem;
   color: hsl(var(--foreground));
 }
 
 .blog-content strong {
-  font-weight: 700;
-  color: hsl(var(--primary));
+  font-weight: 600;
+  color: hsl(var(--foreground));
 }
 
 .blog-content a {
   color: hsl(var(--primary));
   text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 500;
   transition: opacity 0.2s ease;
 }
 
 .blog-content a:hover {
-  opacity: 0.8;
+  opacity: 0.78;
 }
 
 @layer base {
   :root {
-    /* Custom Color Palette */
-    --background: 38 65% 98%;
-    --foreground: 30 15% 15%;
+    /* Warm architectural limestone ground (low-chroma stone, not yellow cream) */
+    --background: 40 14% 96%;
+    --foreground: 30 10% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 30 15% 15%;
+    --card-foreground: 30 10% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 30 15% 15%;
+    --popover-foreground: 30 10% 11%;
 
-    /* Dark Olive Green - Primary */
-    --primary: 68 16% 22%;
-    --primary-foreground: 30 25% 96%;
+    /* Aziza Deep Olive - Primary Brand Accent */
+    --primary: 74 22% 21%;
+    --primary-foreground: 40 16% 96%;
 
-    /* Warm Tan - Secondary */
-    --secondary: 32 18% 58%;
-    --secondary-foreground: 30 15% 15%;
+    /* Warm Limestone Step - Secondary Surface */
+    --secondary: 36 12% 90%;
+    --secondary-foreground: 30 10% 11%;
 
-    /* Light Beige - Muted */
-    --muted: 32 20% 60%;
-    --muted-foreground: 30 12% 35%;
+    /* Subtle Stone Muted + AAA-grade readable muted ink (>7.3:1 on ground) */
+    --muted: 36 12% 91%;
+    --muted-foreground: 30 9% 31%;
 
-    /* Accent */
-    --accent: 68 16% 28%;
-    --accent-foreground: 30 25% 96%;
+    /* Deep Olive Hover Accent */
+    --accent: 74 20% 27%;
+    --accent-foreground: 40 16% 96%;
 
-    --destructive: 0 84.2% 60.2%;
-    --warning: 38 92% 50%;
+    --destructive: 0 74% 46%;
+    --warning: 38 92% 45%;
     --success: 142 45% 32%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 68 16% 30%;
-    --input: 32 18% 45%;
-    --ring: 68 16% 22%;
+    --border: 35 12% 82%;
+    --input: 35 12% 72%;
+    --ring: 74 22% 21%;
 
     --radius: 0.25rem;
 
+    /* Marketing architectural tokens */
+    --az-ground: #f6f5f2;
+    --az-surface: #eceae4;
+    --az-surface-deep: #e2dfd7;
+    --az-ink: #1e1c1a;
+    --az-ink-secondary: #4e4943;
+    --az-olive: #384129;
+    --az-olive-hover: #2d3520;
+    --az-dark: #1d2018;
+    --az-dark-surface: #262a20;
+    --az-dark-ink: #f4f2ec;
+
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -148,17 +168,17 @@ All colors MUST be HSL.
     --popover: 30 10% 15%;
     --popover-foreground: 30 25% 96%;
 
-    --primary: 68 16% 22%;
-    --primary-foreground: 30 25% 96%;
+    --primary: 74 22% 21%;
+    --primary-foreground: 40 16% 96%;
 
     --secondary: 30 10% 20%;
     --secondary-foreground: 30 25% 96%;
 
     --muted: 30 10% 20%;
-    --muted-foreground: 30 15% 60%;
+    --muted-foreground: 30 15% 65%;
 
-    --accent: 68 16% 28%;
-    --accent-foreground: 30 25% 96%;
+    --accent: 74 20% 27%;
+    --accent-foreground: 40 16% 96%;
 
     --destructive: 0 62.8% 30.6%;
     --warning: 38 92% 50%;
@@ -167,7 +187,7 @@ All colors MUST be HSL.
 
     --border: 68 16% 30%;
     --input: 30 10% 25%;
-    --ring: 68 16% 22%;
+    --ring: 74 22% 21%;
     --sidebar-background: 30 10% 12%;
     --sidebar-foreground: 30 25% 96%;
     --sidebar-primary: 75 35% 35%;
@@ -184,18 +204,83 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    font-family: "IBM Plex Sans Arabic", "Montserrat", system-ui, sans-serif;
+    letter-spacing: 0;
   }
 }
 
 @layer utilities {
   .transition-smooth {
-    @apply transition-all duration-300 ease-in-out;
+    @apply transition-all duration-300 ease-out;
+  }
+}
+
+/* Architectural motion layer (transform + opacity only, reduced-motion safe) */
+.az-reveal {
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.az-reveal-armed {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.az-reveal-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes az-hero-kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+.az-hero-drift {
+  animation: az-hero-kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .az-reveal,
+  .az-reveal-armed,
+  .az-reveal-shown {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .az-hero-drift {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

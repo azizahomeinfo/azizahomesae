@@ -7,21 +7,20 @@ import StructuredData from "@/components/StructuredData";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
 import { Card } from "@/components/ui/card";
 import portfolio1 from "@/assets/portfolio-1.webp";
-import portfolio12 from "@/assets/portfolio-1-2.webp";
-import portfolio13New from "@/assets/portfolio-1-3.webp";
-import portfolio192 from "@/assets/portfolio-19-2.webp";
-import portfolio2 from "@/assets/portfolio-2.webp";
-import portfolio3 from "@/assets/portfolio-3.webp";
+import diningNew from "@/assets/dining-new.webp";
+import bedroomNew from "@/assets/bedroom-new.webp";
+import package2 from "@/assets/package-2.webp";
+import package3 from "@/assets/package-3.webp";
 import portfolio4 from "@/assets/portfolio-4.webp";
 import portfolio5 from "@/assets/portfolio-5.webp";
-import portfolio6 from "@/assets/portfolio-6.webp";
 import portfolio7 from "@/assets/portfolio-7.webp";
 import portfolio8 from "@/assets/portfolio-8.webp";
 import portfolio9 from "@/assets/portfolio-9.webp";
 import portfolio10 from "@/assets/portfolio-10.webp";
 import portfolio11 from "@/assets/portfolio-11.webp";
+import portfolio12 from "@/assets/portfolio-12.webp";
 import portfolio13 from "@/assets/portfolio-13.webp";
-import portfolio14 from "@/assets/portfolio-14.webp";
+import heroImageNew from "@/assets/hero-image-new.webp";
 import portfolio15 from "@/assets/portfolio-15.webp";
 import portfolio16 from "@/assets/portfolio-16.webp";
 import portfolio17 from "@/assets/portfolio-17.webp";
@@ -29,7 +28,6 @@ import portfolio18 from "@/assets/portfolio-18.webp";
 import portfolio19 from "@/assets/portfolio-19.webp";
 import portfolio20 from "@/assets/portfolio-20.webp";
 import portfolio21 from "@/assets/portfolio-21.webp";
-import portfolioMr089 from "@/assets/portfolio-mr089.webp";
 import portfolioMr076 from "@/assets/portfolio-mr076.webp";
 import portfolio22 from "@/assets/portfolio-22.webp";
 import portfolio23 from "@/assets/portfolio-23.webp";
@@ -41,13 +39,13 @@ const ProjectGallery = () => {
     {
       id: 1,
       title: "Palace Emaar Beachfront",
-      description: "A serene two-bedroom apartment at Palace Emaar Beachfront, designed in a classic yet minimalist style that blends warmth and sophistication. Soft neutral tones, walnut finishes, and sculptural furniture create a calm, refined atmosphere, while natural light and clean lines highlight the spacious layout and marina views — reflecting timeless coastal elegance with a modern Dubai touch.",
+      description: "A serene two-bedroom apartment at Palace Emaar Beachfront, designed in a classic yet minimalist style that blends warmth and sophistication. Soft neutral tones, walnut finishes, and sculptural furniture create a calm, refined atmosphere, while natural light and clean lines highlight the spacious layout and marina views, reflecting timeless coastal elegance with a modern Dubai touch.",
       images: [
-        portfolio13New,
-        portfolio192,
+        portfolio1,
+        portfolio19,
         portfolio10,
         portfolio13,
-        portfolio14,
+        heroImageNew,
         portfolio18,
         portfolio11,
         portfolio16,
@@ -56,16 +54,15 @@ const ProjectGallery = () => {
         portfolio15,
         portfolio12,
         portfolio21,
-        portfolioMr089,
+        package2,
         portfolioMr076,
         portfolio22,
         portfolio23,
-        portfolio1,
-        portfolio2,
-        portfolio3,
+        package3,
+        diningNew,
         portfolio4,
         portfolio5,
-        portfolio6,
+        bedroomNew,
         portfolio7,
         portfolio8,
         portfolio9,
@@ -84,9 +81,9 @@ const ProjectGallery = () => {
       />
       <StructuredData />
       <Navigation />
-      
+      <main id="main-content">
       {/* Hero Section */}
-      <section className="pt-32 pb-12 px-4">
+      <section className="pt-28 pb-12 px-4">
         <div className="container mx-auto max-w-6xl">
           <BreadcrumbNav items={[{ label: "Portfolio" }]} />
           <h1 className="font-heading text-5xl md:text-6xl text-center mb-6">
@@ -173,6 +170,7 @@ const ProjectGallery = () => {
           </Card>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/accordion";
 import { getIntentPage } from "@/data/intentPages";
 import { locationPages, locationPricing } from "@/data/locationPages";
+import { highPriorityImgProps } from "@/lib/whatsapp";
 
 const BASE_URL = "https://www.azizahomes.com";
 const WA_BASE = "https://wa.me/971559779635";
@@ -52,6 +53,7 @@ const IntentFurnishing = () => {
       rel="noopener noreferrer"
       data-cta={tracking}
       aria-label={label}
+      className="inline-flex"
       onClick={() => trackWhatsAppClick(tracking, label, page.path)}
       onAuxClick={() => trackWhatsAppClick(tracking, label, page.path)}
     >
@@ -99,11 +101,11 @@ const IntentFurnishing = () => {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <Navigation />
-
+      <main id="main-content">
       {/* Hero */}
       <section className="relative pt-24 pb-12 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img src={page.heroImage} alt={page.heroAlt} width={1920} height={1080} fetchPriority="high" className="w-full h-full object-cover" />
+          <img src={page.heroImage} alt={page.heroAlt} width={1600} height={1200} {...highPriorityImgProps} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
         </div>
         <div className="container mx-auto px-4 pt-4">
@@ -117,9 +119,9 @@ const IntentFurnishing = () => {
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">{page.subtitle}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
             <CTA label="Get Started on WhatsApp" tracking="cta_hero_whatsapp_intent" />
-            <Link to="/portfolio">
-              <Button size="lg" variant="outline">View Our Work</Button>
-            </Link>
+            <Button size="lg" variant="outline" asChild className="min-h-[46px]">
+              <Link to="/portfolio">View Our Work</Link>
+            </Button>
           </div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-primary" /> All Dubai communities</span>
@@ -180,7 +182,7 @@ const IntentFurnishing = () => {
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-bold mb-3">Starting Package Prices</h2>
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Starting package prices">
               <table className="w-full text-sm md:text-base">
                 <thead className="bg-secondary/50">
                   <tr>
@@ -274,6 +276,7 @@ const IntentFurnishing = () => {
           <CTA label="Start on WhatsApp" tracking="cta_final_whatsapp" />
         </div>
       </section>
+      </main>
 
       {/* Sticky mobile WhatsApp */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background/95 backdrop-blur-md border-t border-border">

@@ -4,17 +4,18 @@
     "services": "Services",
     "packages": "Packages",
     "portfolio": "Portfolio",
+    "investors": "Investors",
     "about": "About Us",
     "blog": "Blog",
     "contact": "Contact"
   },
   "hero": {
-    "title": "Furnish Faster.|Rent Better. Earn More.",
-    "subtitle": "Turnkey furnishing packages for Dubai investors, landlords, and holiday-home owners who want their apartment ready to list, lease, and perform.",
+    "title": "Turnkey Dubai|interiors.",
+    "subtitle": "Fixed-scope apartment and villa furnishing packages from AED 26,000, designed, delivered, installed and styled in 7-20 days.",
     "cta": "Free Consultation",
-    "titleB": "Your Dream Home,|Designed and Furnished Effortlessly",
-    "subtitleB": "From design direction to furniture, décor, delivery, installation, and final styling — Aziza Home creates a beautiful ready-to-live home without you managing the process.",
-    "ctaB": "Create My Dream Home"
+    "titleB": "Turnkey Dubai|interiors.",
+    "subtitleB": "Fixed-scope apartment and villa furnishing packages from AED 26,000, designed, delivered, installed and styled in 7-20 days.",
+    "ctaB": "Free Consultation"
   },
   "about": {
     "title": "About Aziza Home",

@@ -1,153 +1,181 @@
-import { useState } from "react";
-import { Menu, X, LogOut, LogIn } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import logo from "@/assets/aziza-logo.png";
-import { CartDrawer } from "./CartDrawer";
-import { useAuth } from "@/hooks/useAuth";
-import { Button } from "./ui/button";
+import logo from "@/assets/aziza-wordmark.png";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { whatsappUrl } from "@/lib/whatsapp";
 
-const Navigation = () => {
+interface NavigationProps {
+  /** Optional transparent-over-hero mode used on full-bleed editorial covers */
+  overHero?: boolean;
+}
+
+const Navigation = ({ overHero = false }: NavigationProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const { t } = useTranslation();
-  const isInvestorsLandingPage = location.pathname === "/investors-furnishing-dubai";
 
-  const scrollToSection = (id: string) => {
-    if (typeof window === 'undefined') return;
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMenuOpen(false);
-    }
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const handleAuthClick = () => {
-    if (user) {
-      signOut();
-    } else {
-      navigate("/auth");
-    }
+  useEffect(() => {
     setIsMenuOpen(false);
-  };
+  }, [location.pathname]);
+
+  const inverted = overHero && !scrolled && !isMenuOpen;
+
+  const navItems = [
+    { to: "/packages", label: t("nav.packages") },
+    { to: "/portfolio", label: t("nav.portfolio") },
+    { to: "/services", label: t("nav.services") },
+    { to: "/investors-furnishing-dubai", label: t("nav.investors", { defaultValue: "Investors" }) },
+    { to: "/about", label: t("nav.about") },
+  ];
+
+  const isActive = (to: string) =>
+    location.pathname === to || (to !== "/" && location.pathname.startsWith(`${to}/`));
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="transition-smooth hover:opacity-70">
-            <img src={logo} alt="Aziza Home Logo - Dubai Interior Design Furniture Packages Downtown Marina Business Bay" className="h-20 md:h-24" />
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        inverted
+          ? "bg-transparent text-white"
+          : scrolled
+            ? "bg-background text-foreground shadow-[0_1px_16px_rgba(30,28,26,0.06)]"
+            : "bg-background text-foreground"
+      }`}
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-[60] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
+      <nav aria-label="Primary" className="mx-auto max-w-[1376px] px-5 sm:px-8">
+        <div className="flex h-[72px] items-center justify-between gap-6">
+          <Link
+            to="/"
+            className="flex items-center shrink-0 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            aria-label="Aziza Home homepage"
+          >
+            <img
+              src={logo}
+              alt="Aziza Home"
+              width={84}
+              height={40}
+              decoding="async"
+              className={`h-9 w-auto object-contain transition-all ${
+                inverted ? "brightness-0 invert" : ""
+              }`}
+            />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link to="/services" className="text-sm font-medium text-foreground hover:text-primary transition-smooth">
-              {t('nav.services').toUpperCase()}
-            </Link>
-            <Link to="/portfolio" className="text-sm font-medium text-foreground hover:text-primary transition-smooth">
-              {t('nav.portfolio').toUpperCase()}
-            </Link>
-            <Link to="/packages" className="text-sm font-medium text-foreground hover:text-primary transition-smooth">
-              {t('nav.packages').toUpperCase()}
-            </Link>
-            <Link to="/investors-furnishing-dubai" className="text-sm font-medium text-primary hover:opacity-80 transition-smooth">
-              INVESTORS
-            </Link>
-            <Link to="/about" className="text-sm font-medium text-foreground hover:text-primary transition-smooth">
-              {t('nav.about').toUpperCase()}
-            </Link>
-            <Link to="/contact" className="text-sm font-medium text-foreground hover:text-primary transition-smooth">
-              {t('nav.contact').toUpperCase()}
-            </Link>
-            <LanguageSwitcher />
-            <CartDrawer />
-            {!isInvestorsLandingPage && (
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={handleAuthClick}
-                className="flex items-center gap-2"
+          {/* Desktop links */}
+          <div className="hidden lg:flex items-center gap-7">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={isActive(item.to) ? "page" : undefined}
+                className={`text-sm font-medium transition-colors py-1 ${
+                  inverted
+                    ? isActive(item.to)
+                      ? "text-white underline underline-offset-8 decoration-2"
+                      : "text-white/90 hover:text-white"
+                    : isActive(item.to)
+                      ? "text-primary underline underline-offset-8 decoration-2"
+                      : "text-foreground hover:text-primary"
+                }`}
               >
-                {user ? (
-                  <>
-                    <LogOut size={16} />
-                    Sign Out
-                  </>
-                ) : (
-                  <>
-                    <LogIn size={16} />
-                    Sign In
-                  </>
-                )}
-              </Button>
-            )}
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile Menu Button & Cart */}
-          <div className="md:hidden flex items-center gap-2">
-            <CartDrawer />
+          {/* Desktop actions */}
+          <div className="hidden lg:flex items-center gap-3">
+            <LanguageSwitcher inverted={inverted} />
+            <Link
+              to="/contact"
+              className={`inline-flex items-center justify-center min-h-[42px] px-5 text-sm font-medium transition-colors ${
+                inverted
+                  ? "bg-white text-[#1e1c1a] hover:bg-white/90"
+                  : "bg-primary text-primary-foreground hover:bg-accent"
+              }`}
+            >
+              {t("nav.contact")}
+            </Link>
+          </div>
+
+          {/* Mobile controls */}
+          <div className="flex lg:hidden items-center gap-1.5">
+            <LanguageSwitcher inverted={inverted} />
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-foreground"
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${
+                inverted ? "text-white" : "text-foreground"
+              }`}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Drawer */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-            <Link to="/services" className="text-sm font-medium text-foreground hover:text-primary transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              {t('nav.services').toUpperCase()}
-            </Link>
-            <Link to="/portfolio" className="text-sm font-medium text-foreground hover:text-primary transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              {t('nav.portfolio').toUpperCase()}
-            </Link>
-            <Link to="/packages" className="text-sm font-medium text-foreground hover:text-primary transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              {t('nav.packages').toUpperCase()}
-            </Link>
-            <Link to="/investors-furnishing-dubai" className="text-sm font-medium text-primary hover:opacity-80 transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              INVESTORS
-            </Link>
-            <Link to="/about" className="text-sm font-medium text-foreground hover:text-primary transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              {t('nav.about').toUpperCase()}
-            </Link>
-            <Link to="/contact" className="text-sm font-medium text-foreground hover:text-primary transition-smooth text-left" onClick={() => setIsMenuOpen(false)}>
-              {t('nav.contact').toUpperCase()}
-            </Link>
-            <div className="pt-2">
-              <LanguageSwitcher />
-            </div>
-            {!isInvestorsLandingPage && (
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={handleAuthClick}
-                className="flex items-center gap-2 justify-start"
+          <div className="lg:hidden pb-6 pt-3 bg-background text-foreground">
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex items-center min-h-[44px] px-2 text-base font-medium transition-colors ${
+                    isActive(item.to) ? "text-primary bg-secondary" : "text-foreground hover:bg-secondary/60"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                to="/blog"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-2 text-base font-medium text-foreground hover:bg-secondary/60"
               >
-                {user ? (
-                  <>
-                    <LogOut size={16} />
-                    Sign Out
-                  </>
-                ) : (
-                  <>
-                    <LogIn size={16} />
-                    Sign In
-                  </>
-                )}
-              </Button>
-            )}
+                {t("nav.blog")}
+              </Link>
+              <div className="grid grid-cols-2 gap-3 pt-4">
+                <Link
+                  to="/contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="inline-flex items-center justify-center min-h-[46px] px-4 bg-primary text-primary-foreground text-sm font-medium"
+                >
+                  {t("nav.contact")}
+                </Link>
+                <a
+                  href={whatsappUrl("Hi Aziza Home, I would like to discuss furnishing my Dubai property.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center min-h-[46px] px-4 bg-secondary text-foreground text-sm font-medium"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

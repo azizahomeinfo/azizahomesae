@@ -1,19 +1,22 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { getProductByHandle } from "@/lib/shopify";
+import { getProductByHandle, type ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { ArrowLeft, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { CartDrawer } from "@/components/CartDrawer";
 
 const ProductDetail = () => {
   const { handle } = useParams();
-  const [product, setProduct] = useState<any>(null);
+  type ProductNode = ShopifyProduct["node"];
+  type VariantNode = ProductNode["variants"]["edges"][number]["node"];
+  const [product, setProduct] = useState<ProductNode | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedVariant, setSelectedVariant] = useState<any>(null);
+  const [selectedVariant, setSelectedVariant] = useState<VariantNode | null>(null);
   const addItem = useCartStore(state => state.addItem);
 
   useEffect(() => {
@@ -134,15 +137,18 @@ const ProductDetail = () => {
       
       <div className="min-h-screen">
         <Navigation />
-        <div className="container mx-auto px-4 py-20 md:py-32">
-        <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground mb-8">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to packages
-        </Link>
+        <main id="main-content" className="container mx-auto px-4 pt-28 pb-20 md:pt-32 md:pb-24">
+        <div className="flex items-center justify-between mb-8">
+          <Link to="/packages" className="inline-flex items-center text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to packages
+          </Link>
+          <CartDrawer />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-4">
-            {product.images?.edges?.map((image: any, index: number) => (
+            {product.images?.edges?.map((image, index) => (
               <div key={index} className="rounded-lg overflow-hidden bg-secondary/20">
                 <img 
                   src={image.node.url} 
@@ -167,13 +173,13 @@ const ProductDetail = () => {
 
             {product.options?.length > 0 && product.options[0].values.length > 1 && (
               <div className="space-y-4">
-                {product.options.map((option: any) => (
+                {product.options.map((option) => (
                   <div key={option.name}>
                     <label className="block text-sm font-medium mb-2">{option.name}</label>
                     <div className="flex gap-2 flex-wrap">
                       {option.values.map((value: string) => {
-                        const variant = product.variants.edges.find((v: any) =>
-                          v.node.selectedOptions.some((opt: any) => opt.name === option.name && opt.value === value)
+                        const variant = product.variants.edges.find((v) =>
+                          v.node.selectedOptions.some((opt) => opt.name === option.name && opt.value === value)
                         );
                         const isSelected = selectedVariant?.id === variant?.node.id;
                         
@@ -205,7 +211,7 @@ const ProductDetail = () => {
             </Button>
           </div>
         </div>
-      </div>
+        </main>
       <Footer />
     </div>
     </>

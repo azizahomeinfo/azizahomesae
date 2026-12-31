@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
@@ -8,26 +8,31 @@ import About from "@/components/About";
 import HomeFaq from "@/components/HomeFaq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import ClientInfoDialog from "@/components/ClientInfoDialog";
 import StructuredData from "@/components/StructuredData";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
+
+const ClientInfoDialog = lazy(() => import("@/components/ClientInfoDialog"));
 
 const Index = () => {
   const [packageClicked, setPackageClicked] = useState(false);
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen">
-      <MultilingualSEO 
-        title={t('pages:home.title')}
-        description={t('pages:home.description')}
-        keywords={t('pages:home.keywords')}
+    <div className="min-h-[100svh] bg-background">
+      <MultilingualSEO
+        title={t("pages:home.title")}
+        description={t("pages:home.description")}
+        keywords={t("pages:home.keywords")}
         path="/"
       />
       <StructuredData />
-      <ClientInfoDialog triggerOnPackageClick={packageClicked} />
+      {packageClicked && (
+        <Suspense fallback={null}>
+          <ClientInfoDialog triggerOnPackageClick={packageClicked} />
+        </Suspense>
+      )}
       <Navigation />
-      <main>
+      <main id="main-content">
         <Hero />
         <Projects />
         <Packages onPackageClick={() => setPackageClicked(true)} />

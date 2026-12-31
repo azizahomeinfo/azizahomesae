@@ -22,7 +22,7 @@ const AboutUs = () => {
       <StructuredData />
       <Navigation />
       
-      <main className="pt-32 pb-20">
+      <main id="main-content" className="pt-28 pb-20">
         <div className="container mx-auto px-4">
           <BreadcrumbNav items={[{ label: "About Us" }]} />
           {/* Header */}

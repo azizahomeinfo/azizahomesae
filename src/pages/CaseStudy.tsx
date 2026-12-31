@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { getCaseStudy, caseStudies } from "@/data/caseStudies";
 import { locationPages } from "@/data/locationPages";
+import { highPriorityImgProps } from "@/lib/whatsapp";
 
 const BASE_URL = "https://www.azizahomes.com";
 const WA_BASE = "https://wa.me/971559779635";
@@ -48,6 +49,7 @@ const CaseStudy = () => {
       rel="noopener noreferrer"
       data-cta={tracking}
       aria-label={label}
+      className="inline-flex"
       onClick={() => trackWhatsAppClick(tracking, label, PATH)}
       onAuxClick={() => trackWhatsAppClick(tracking, label, PATH)}
     >
@@ -81,11 +83,11 @@ const CaseStudy = () => {
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
       <Navigation />
-
+      <main id="main-content">
       {/* Hero */}
       <section className="relative pt-24 pb-12 md:pb-16 overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img src={hero.src} alt={hero.alt} width={1920} height={1080} fetchPriority="high" className="w-full h-full object-cover" />
+          <img src={hero.src} alt={hero.alt} width={1280} height={1024} {...highPriorityImgProps} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
         </div>
         <div className="container mx-auto px-4 pt-4">
@@ -182,6 +184,7 @@ const CaseStudy = () => {
           )}
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

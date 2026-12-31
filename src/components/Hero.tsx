@@ -1,119 +1,81 @@
-import heroImage from "@/assets/hero-image-new.webp";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { Play } from "lucide-react";
+import heroImage from "@/assets/case-palace-emaar-beachfront-1.webp";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useABVariant } from "@/hooks/useABVariant";
+import { highPriorityImgProps } from "@/lib/whatsapp";
 
 const Hero = () => {
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const youtubeVideoId = "BnkV-TlYDJQ";
   const { t } = useTranslation();
   const { variant, ready, trackClick } = useABVariant("hero_headline_v1");
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-
   const scrollToSection = (id: string) => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  const handlePlayClick = () => {
-    setIsVideoPlaying(true);
-  };
-
   const titleKey = variant === "B" ? "hero.titleB" : "hero.title";
   const subtitleKey = variant === "B" ? "hero.subtitleB" : "hero.subtitle";
   const ctaText = variant === "B" ? t("hero.ctaB") : t("hero.cta");
-  const ctaTarget = "contact";
 
   const handleCtaClick = () => {
     trackClick();
-    scrollToSection(ctaTarget);
+    scrollToSection("contact");
   };
 
   return (
-    <>
-      <header
-        id="hero"
-        data-ab-variant={ready ? variant : undefined}
-        className="relative min-h-[600px] h-[85vh] flex items-center justify-center overflow-hidden pt-24 md:pt-28"
-      >
-        <div className="absolute inset-0">
-          <img 
-            src={heroImage} 
-            alt="Elegant Japandi interior design featuring minimalist furniture, natural materials, and serene aesthetic by Aziza Home" 
-            className="w-full h-full object-cover object-center scale-105"
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/50 to-background/80" />
-        </div>
-
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-heading font-semibold text-foreground mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 uppercase tracking-wide leading-tight">
-            {t(titleKey).split('|').map((line, i) => (
-              <span key={i} className="block">{line.trim()}</span>
-            ))}
+    <section
+      id="hero"
+      data-ab-variant={ready ? variant : undefined}
+      className="pt-[72px] bg-background"
+    >
+      <div className="mx-auto max-w-[1376px] px-5 sm:px-8 py-10 md:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="lg:col-span-5 space-y-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-heading font-semibold text-foreground leading-[1.02] tracking-[-0.02em]">
+            {t(titleKey)
+              .split("|")
+              .map((line, i) => (
+                <span key={i} className="block">
+                  {line.trim()}
+                </span>
+              ))}
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+          <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[52ch]">
             {t(subtitleKey)}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
-            <Button onClick={handleCtaClick} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={handleCtaClick}
+              className="inline-flex items-center justify-center min-h-[48px] px-7 bg-primary text-primary-foreground text-sm font-medium transition-colors hover:bg-accent"
+            >
               {ctaText}
-            </Button>
-            <Button onClick={() => scrollToSection("packages")} size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              {t('nav.packages')}
-            </Button>
+            </button>
+            <Link
+              to="/packages"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-secondary text-foreground text-sm font-medium transition-colors hover:bg-secondary/80"
+            >
+              {t("nav.packages")}
+            </Link>
           </div>
         </div>
-      </header>
-
-      {/* YouTube Video Section */}
-      {isMounted && (
-        <section className="relative w-full h-[50vh] overflow-hidden bg-background" aria-label="Portfolio showcase video">
-          {!isVideoPlaying ? (
-            <div 
-              onClick={handlePlayClick}
-              className="relative w-full h-full cursor-pointer group"
-            >
-              <img 
-                src={heroImage} 
-                alt="Play Aziza Home portfolio showcase video"
-                className="w-full h-full object-cover transition-transform group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Play className="w-10 h-10 text-primary-foreground ml-1" fill="currentColor" />
-                </div>
-              </div>
-              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-sm animate-pulse">
-                Click to play video
-              </div>
-            </div>
-          ) : (
-            <iframe
-              className="w-full h-full"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&rel=0`}
-              title="Aziza Home Portfolio Showcase"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+        <div className="lg:col-span-7">
+          <div className="relative aspect-[5/4] overflow-hidden bg-secondary">
+            <img
+              src={heroImage}
+              alt="Open-plan living and dining room at Palace Emaar Beachfront furnished in warm Japandi style by Aziza Home"
+              width={1280}
+              height={1024}
+              decoding="async"
+              {...highPriorityImgProps}
+              className="w-full h-full object-cover az-hero-drift"
             />
-          )}
-        </section>
-      )}
-    </>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

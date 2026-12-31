@@ -160,7 +160,7 @@ const TurnkeyVsInteriorDesigner = () => {
       </Helmet>
       <Navigation />
 
-      <main className="pt-24">
+      <main id="main-content" className="pt-24">
         <div className="container mx-auto px-4 pt-8">
           <BreadcrumbNav items={[{ label: "Turnkey vs Interior Designer" }]} />
         </div>
@@ -184,7 +184,7 @@ const TurnkeyVsInteriorDesigner = () => {
           </p>
 
           <h2 className="text-2xl md:text-3xl font-bold mb-6">The four options side by side</h2>
-          <div className="overflow-x-auto border rounded-lg mb-4">
+          <div className="overflow-x-auto border rounded-lg mb-4" tabIndex={0} role="region" aria-label="Comparison of four Dubai apartment furnishing options">
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-secondary/40">
                 <tr>
@@ -229,7 +229,7 @@ const TurnkeyVsInteriorDesigner = () => {
             design, building permits and service-elevator bookings, styling, and a feature wall from the Premium
             tier up. If the lowest price is the goal, a budget package or DIY will cost less.
           </p>
-          <div className="overflow-x-auto border rounded-lg mb-12">
+          <div className="overflow-x-auto border rounded-lg mb-12" tabIndex={0} role="region" aria-label="Aziza Home package starting prices">
             <table className="w-full min-w-[480px] text-sm">
               <thead className="bg-secondary/40">
                 <tr>

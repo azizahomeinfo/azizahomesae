@@ -14,11 +14,12 @@ import {
 } from "@/components/ui/accordion";
 import hero from "@/assets/investors-furnishing-hero.webp";
 import g1 from "@/assets/portfolio-1.webp";
-import g2 from "@/assets/portfolio-2.webp";
+import g2 from "@/assets/package-3.webp";
 import g3 from "@/assets/portfolio-10.webp";
 import g4 from "@/assets/portfolio-12.webp";
 import g5 from "@/assets/portfolio-15.webp";
 import g6 from "@/assets/portfolio-18.webp";
+import { highPriorityImgProps } from "@/lib/whatsapp";
 
 const PATH = "/investors-furnishing-dubai";
 const TITLE = "Dubai Apartment Furnishing Packages for Investors | Aziza Home";
@@ -165,6 +166,7 @@ const CTA = ({ label, tracking, variant = "default", size = "lg", className = ""
     rel="noopener noreferrer"
     data-cta={tracking}
     aria-label={label}
+    className="inline-flex"
     onClick={() => trackWhatsAppClick(tracking, label)}
     onAuxClick={() => trackWhatsAppClick(tracking, label)}
   >
@@ -216,11 +218,11 @@ const InvestorsFurnishingDubai = () => {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <Navigation />
-
+      <main id="main-content">
       {/* Hero */}
       <section className="relative pt-24 pb-12 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img src={hero} alt="Premium furnished Dubai apartment with skyline view" width={1920} height={1080} fetchPriority="high" className="w-full h-full object-cover" />
+          <img src={hero} alt="Premium furnished Dubai apartment with skyline view" width={1920} height={1080} {...highPriorityImgProps} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
         </div>
         <div className="container mx-auto px-4 pt-4">
@@ -236,7 +238,7 @@ const InvestorsFurnishingDubai = () => {
           <p className="text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
             Turnkey furnishing packages for Dubai investors, landlords, and holiday-home owners who want their apartment ready to list, lease, and perform.
           </p>
-          <p className="text-sm md:text-base text-muted-foreground/80 mb-8 max-w-xl mx-auto">
+          <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-xl mx-auto">
             Studio, 1BR, 2BR and 3BR packages — from design direction to sourcing, delivery, installation, styling and handover.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
@@ -301,7 +303,7 @@ const InvestorsFurnishingDubai = () => {
               </div>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground/80 text-center max-w-2xl mx-auto mb-8 italic">
+          <p className="text-xs text-muted-foreground text-center max-w-2xl mx-auto mb-8 italic">
             Rental results are not guaranteed and depend on market conditions, pricing, location, and property management.
           </p>
           <div className="text-center">
@@ -353,7 +355,7 @@ const InvestorsFurnishingDubai = () => {
               Final quotation depends on layout, appliance selection, access, scope, and selected package tier.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Starting package prices for investors">
             <table className="w-full text-sm md:text-base">
               <thead className="bg-secondary/50">
                 <tr>
@@ -438,6 +440,7 @@ const InvestorsFurnishingDubai = () => {
           </p>
         </div>
       </section>
+      </main>
 
       {/* Sticky mobile WhatsApp */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background/95 backdrop-blur-md border-t border-border">

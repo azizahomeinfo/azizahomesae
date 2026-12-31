@@ -17,11 +17,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { supabase } from "@/lib/supabase-ssr";
+import { loadSupabase } from "@/lib/supabase-lazy";
 import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import hero from "@/assets/minimalist-dubai-hero.webp";
 import g1 from "@/assets/portfolio-1.webp";
-import g2 from "@/assets/portfolio-2.webp";
+import g2 from "@/assets/package-3.webp";
 import g3 from "@/assets/portfolio-10.webp";
 import g4 from "@/assets/portfolio-12.webp";
 import g5 from "@/assets/portfolio-15.webp";
@@ -113,6 +113,7 @@ const MinimalistApartmentDubai = () => {
         message: `[Minimalist Apartment Furnishing Dubai] ${fd.get("message") as string}`,
       };
       const validated = formSchema.parse(data);
+      const supabase = await loadSupabase();
       const { data: { user } } = await supabase.auth.getUser();
       const { error } = await supabase.from("contact_messages").insert({
         user_id: user?.id || null,
@@ -159,7 +160,7 @@ const MinimalistApartmentDubai = () => {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
       <Navigation />
-
+      <main id="main-content">
       {/* Hero */}
       <section className="relative pt-24">
         <div className="container mx-auto px-4 pt-8">
@@ -305,6 +306,7 @@ const MinimalistApartmentDubai = () => {
           </form>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
