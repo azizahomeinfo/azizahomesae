@@ -94,7 +94,7 @@ const AboutUs = () => {
             </Reveal>
 
             <Reveal delay={90} className="lg:col-span-6 order-1 lg:order-2">
-              <div className="relative aspect-[4/5] max-h-[600px] overflow-hidden bg-background">
+              <div className="relative w-full h-[440px] sm:h-[540px] overflow-hidden bg-background">
                 <img
                   src={founderImage}
                   alt="Veronica Xu, founder of Aziza Home, seated inside a completed Dubai residence"
@@ -102,7 +102,7 @@ const AboutUs = () => {
                   height={1600}
                   decoding="async"
                   {...highPriorityImgProps}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[center_72%]"
                 />
               </div>
             </Reveal>

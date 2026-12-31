@@ -97,7 +97,7 @@ const CaseStudy = () => {
 
             {/* Lead Architectural Plate */}
             <figure className="bg-secondary overflow-hidden">
-              <div className="relative aspect-[16/10] max-h-[680px] overflow-hidden">
+              <div className="relative w-full h-[300px] sm:h-[460px] lg:h-[600px] overflow-hidden">
                 <img
                   src={hero.src}
                   alt={hero.alt}

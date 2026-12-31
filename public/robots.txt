@@ -1,4 +1,4 @@
-# Aziza Home — www.azizahomes.com
+# Aziza Home - www.azizahomes.com
 # Search engines and AI assistants are welcome on every public page.
 # Note: a crawler obeys only the most specific group that names it, so the
 # private paths are repeated in each group rather than listed once under *.
