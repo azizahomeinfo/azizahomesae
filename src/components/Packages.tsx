@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import package1 from "@/assets/package-1.webp";
 import package2 from "@/assets/package-2.webp";
 import package3 from "@/assets/package-3.webp";
@@ -19,8 +20,12 @@ const TIER_IMAGES: Record<TierKey, { src: string; width: number; height: number 
 };
 
 const Packages = ({ onPackageClick }: PackagesProps) => {
+  const { t } = useTranslation();
   const [selectedLayout, setSelectedLayout] = useState<LayoutKey>("1b");
   const activeLayout = LAYOUTS.find((l) => l.key === selectedLayout) || LAYOUTS[1];
+  const activeLayoutLabel = t(`packages.layouts.${activeLayout.key}`, {
+    defaultValue: activeLayout.label,
+  });
 
   return (
     <section
@@ -35,21 +40,29 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
               id="packages-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04] tracking-[-0.02em]"
             >
-              Fixed-scope furnishing packages
+              {t("packages.heading", { defaultValue: "Fixed-scope furnishing packages" })}
             </h2>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-6 space-y-4">
             <p className="text-base text-foreground/90 leading-relaxed max-w-[54ch]">
-              Select your apartment size to see transparent starting prices. Every tier covers design, furniture, curtains, rugs, lighting, delivery, tower permits and styling. Prices exclude 5% VAT and appliances.
+              {t("packages.subhead", {
+                defaultValue:
+                  "Select your apartment size to see transparent starting prices. Every tier covers design, furniture, curtains, rugs, lighting, delivery, tower permits and styling. Prices exclude 5% VAT and appliances.",
+              })}
             </p>
             {/* Interactive Layout Selector */}
             <div
               role="group"
-              aria-label="Choose apartment layout"
+              aria-label={t("packages.chooseLayoutAria", {
+                defaultValue: "Choose apartment layout",
+              })}
               className="flex flex-wrap gap-2 pt-1"
             >
               {LAYOUTS.map((layout) => {
                 const active = layout.key === selectedLayout;
+                const label = t(`packages.layouts.${layout.key}`, {
+                  defaultValue: layout.label,
+                });
                 return (
                   <button
                     key={layout.key}
@@ -63,7 +76,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                         : "bg-secondary text-foreground hover:bg-secondary/75"
                     }`}
                   >
-                    {layout.label}
+                    {label}
                   </button>
                 );
               })}
@@ -77,6 +90,19 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
             const media = TIER_IMAGES[tier.id];
             const isFeatured = Boolean(tier.featured);
             const price = formatAed(tier.prices[selectedLayout]);
+            const tierName = t(`packages.tiers.${tier.id}.name`, { defaultValue: tier.name });
+            const tierShort = t(`packages.tiers.${tier.id}.shortName`, {
+              defaultValue: tier.shortName,
+            });
+            const tierDesc = t(`packages.tiers.${tier.id}.description`, {
+              defaultValue: tier.description,
+            });
+            const tierWall = t(`packages.tiers.${tier.id}.wallDesign`, {
+              defaultValue: tier.wallDesign,
+            });
+            const tierBest = t(`packages.tiers.${tier.id}.bestFor`, {
+              defaultValue: tier.bestFor,
+            });
             const waHref = whatsappUrl(
               `Hi Aziza Home, I am interested in the ${tier.name} package for a ${activeLayout.label} apartment in Dubai.`
             );
@@ -95,7 +121,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <img
                     src={media.src}
-                    alt={`${tier.name} ${activeLayout.label} Dubai apartment furnishing package`}
+                    alt={`${tierName} ${activeLayoutLabel}`}
                     width={media.width}
                     height={media.height}
                     loading="lazy"
@@ -106,18 +132,24 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
 
                 <div className="p-7 flex flex-col flex-1 gap-5">
                   <div className="space-y-1.5">
-                    <h3 className="text-2xl font-heading font-semibold">
-                      {tier.name}
-                    </h3>
-                    <p className="text-3xl font-heading font-semibold tabular-nums pt-1">
-                      {price}
+                    <h3 className="text-2xl font-heading font-semibold">{tierName}</h3>
+                    <p className="text-3xl font-heading font-semibold tabular-nums lining-nums pt-1">
+                      <span dir="ltr" className="inline-block">
+                        {price}
+                      </span>
                     </p>
                     <p
                       className={`text-sm ${
                         isFeatured ? "text-primary-foreground/85" : "text-muted-foreground"
                       }`}
                     >
-                      Starting price for {activeLayout.label}{isFeatured ? " (most chosen)" : ""}
+                      {t("packages.startingPrice", {
+                        layout: activeLayoutLabel,
+                        defaultValue: `Starting price for ${activeLayoutLabel}`,
+                      })}
+                      {isFeatured
+                        ? ` ${t("packages.mostChosen", { defaultValue: "(most chosen)" })}`
+                        : ""}
                     </p>
                   </div>
 
@@ -126,7 +158,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                       isFeatured ? "text-primary-foreground/90" : "text-foreground/90"
                     }`}
                   >
-                    {tier.description}
+                    {tierDesc}
                   </p>
 
                   <dl
@@ -135,12 +167,16 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                     }`}
                   >
                     <div className="flex justify-between gap-4">
-                      <dt className="shrink-0">Feature wall</dt>
-                      <dd className="font-medium text-end">{tier.wallDesign}</dd>
+                      <dt className="shrink-0">
+                        {t("packages.featureWallLabel", { defaultValue: "Feature wall" })}
+                      </dt>
+                      <dd className="font-medium text-end">{tierWall}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <dt className="shrink-0">Best fit</dt>
-                      <dd className="font-medium text-end">{tier.bestFor}</dd>
+                      <dt className="shrink-0">
+                        {t("packages.bestFitLabel", { defaultValue: "Best fit" })}
+                      </dt>
+                      <dd className="font-medium text-end">{tierBest}</dd>
                     </div>
                   </dl>
 
@@ -156,7 +192,12 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                       }`}
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>Ask about {tier.shortName} on WhatsApp</span>
+                      <span>
+                        {t("packages.askWhatsapp", {
+                          tier: tierShort,
+                          defaultValue: `Ask about ${tierShort} on WhatsApp`,
+                        })}
+                      </span>
                     </a>
                     <Link
                       to="/packages"
@@ -167,8 +208,12 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                           : "text-foreground hover:text-primary"
                       }`}
                     >
-                      <span>See full matrix &amp; inclusions</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {t("packages.seeMatrix", {
+                          defaultValue: "See full matrix & inclusions",
+                        })}
+                      </span>
+                      <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -178,16 +223,24 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
         </div>
 
         {/* Comparison callout */}
-        <Reveal delay={120} className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-secondary px-6 py-5">
+        <Reveal
+          delay={120}
+          className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-secondary px-6 py-5"
+        >
           <p className="text-base text-foreground max-w-[60ch]">
-            Villas and townhouses are quoted per floor plan. Comparing turnkey packages against hiring an independent designer or buying retail yourself?
+            {t("packages.villaCallout", {
+              defaultValue:
+                "Villas and townhouses are quoted per floor plan. Comparing turnkey packages against hiring an independent designer or buying retail yourself?",
+            })}
           </p>
           <Link
             to="/turnkey-vs-interior-designer-dubai"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 shrink-0 hover:opacity-80"
           >
-            <span>Read the 2026 cost comparison</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <span>
+              {t("packages.compareCta", { defaultValue: "Read the 2026 cost comparison" })}
+            </span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </Reveal>
       </div>

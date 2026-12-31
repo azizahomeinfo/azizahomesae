@@ -6,33 +6,265 @@
     "portfolio": "作品集",
     "investors": "投资者",
     "about": "关于我们",
-    "blog": "博客",
-    "contact": "联系我们"
+    "blog": "日志",
+    "contact": "联系我们",
+    "skipToContent": "跳至正文内容",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "whatsapp": "WhatsApp"
   },
   "hero": {
-    "title": "更快装修。|更优出租。赚得更多。",
-    "subtitle": "一站式家具套餐，专为迪拜的投资者、房东和度假屋业主打造——让您的公寓随时可挂牌、可出租、可盈利。",
+    "title": "迪拜拎包入住|全案软装。",
+    "subtitle": "迪拜公寓与别墅固定范围软装套餐 26,000 迪拉姆起，涵盖设计、采购、配送、安装与陈设，7-20 天交付。",
     "cta": "免费咨询",
-    "titleB": "您的梦想之家，|轻松设计与布置",
-    "subtitleB": "从设计指导到家具、装饰、配送、安装和最终造型——Aziza Home 为您打造美丽的拎包入住之家，全程无需您操心。",
-    "ctaB": "打造我的梦想之家"
+    "titleB": "迪拜拎包入住|全案软装。",
+    "subtitleB": "迪拜公寓与别墅固定范围软装套餐 26,000 迪拉姆起，涵盖设计、采购、配送、安装与陈设，7-20 天交付。",
+    "ctaB": "免费咨询",
+    "caseStudyLink": "Emaar Beachfront 实景案例",
+    "plateLiving": "Palace Emaar Beachfront 客餐厅",
+    "plateLivingMeta": "Luxury 奢享档，15 天交付",
+    "plateSuite": "主卧套房与拱形造型墙",
+    "estimatorLabel": "按户型查看起售价（不含 5% 增值税及家电）",
+    "estimatorAria": "选择房产户型",
+    "layoutStudio": "开间",
+    "layout1br": "一居室",
+    "layout2br": "两居室",
+    "layout3br": "三居室",
+    "layoutVilla": "别墅",
+    "tierEssential": "基础档",
+    "tierPremium": "优选档",
+    "tierLuxury": "奢享档",
+    "villaHeading": "按户型图定制报价",
+    "villaDesc": "别墅与联排全屋软装方案，覆盖客厅、餐厅、卧室及户外露台空间。",
+    "villaCta": "获取别墅报价"
+  },
+  "projects": {
+    "heading": "迪拜实景交付案例",
+    "subhead": "全部拍摄自迪拜真实交付项目。每个房间均含家具、窗帘、灯具、地毯及最终陈设。",
+    "caseStudyCta": "阅读 Emaar Beachfront 案例研究",
+    "fullGalleryCta": "查看完整作品集",
+    "rooms": {
+      "living": {
+        "title": "开放式海景客厅",
+        "room": "客厅，Palace Emaar Beachfront",
+        "description": "象牙白羊羔绒沙发、胡桃木定制木作与开阔的迪拜港海景视野。"
+      },
+      "dining": {
+        "title": "雕塑感胡桃木餐厅",
+        "room": "用餐区，Luxury 奢享档",
+        "description": "天然纹理圆石餐桌搭配锥形胡桃木底座与软包餐椅。"
+      },
+      "media": {
+        "title": "建筑格栅电视背景墙",
+        "room": "特色墙，优选档与奢享档",
+        "description": "内嵌木饰面、悬浮电视柜与柔和暖光展示层板。"
+      },
+      "bedroom": {
+        "title": "拱形肌理墙主卧空间",
+        "room": "主卧，Palace Emaar Beachfront",
+        "description": "通高弧形肌理墙两侧配胡桃木立柱、暖光壁灯与天然亚麻床品。"
+      }
+    }
+  },
+  "packages": {
+    "heading": "透明固定范围软装套餐",
+    "subhead": "选择公寓户型即可查看起售价。所有档位均含设计、家具、窗帘、地毯、灯具、物业许可、配送与现场安装（不含 5% 增值税及家电）。",
+    "chooseLayoutAria": "选择公寓户型",
+    "startingPrice": "{{layout}}起售价",
+    "mostChosen": "（最受欢迎）",
+    "featureWallLabel": "特色背景墙",
+    "bestFitLabel": "适合人群",
+    "askWhatsapp": "通过 WhatsApp 咨询{{tier}}",
+    "seeMatrix": "查看完整价格矩阵与清单",
+    "villaCallout": "别墅与联排按实际平面图报价。正在对比拎包套餐、独立设计师和自行采购的成本差异？",
+    "compareCta": "查看 2026 成本对比指南",
+    "layouts": {
+      "studio": "开间 Studio",
+      "1b": "一居室 1BR",
+      "2b": "两居室 2BR",
+      "3b": "三居室 3BR"
+    },
+    "tiers": {
+      "essential": {
+        "name": "Essential 基础套餐",
+        "shortName": "基础套餐",
+        "description": "完整全屋家具、窗帘、地毯、灯具与软装配饰，含物业许可、配送及安装，不含墙面工程。",
+        "wallDesign": "不含特色墙",
+        "bestFor": "长租收益与实用自住"
+      },
+      "premium": {
+        "name": "Premium 优选套餐",
+        "shortName": "优选套餐",
+        "description": "在基础套餐上增加客厅定制特色墙与升级陈设，显著提升房源挂牌照片质感与居住体验。",
+        "wallDesign": "客厅特色墙（1-4 面墙饰）",
+        "bestFor": "注重回报率的投资者与短租民宿"
+      },
+      "luxury": {
+        "name": "Luxury 奢享套餐",
+        "shortName": "奢享套餐",
+        "description": "客厅与卧室均配建筑级特色背景墙，升级天然石材、木作、艺术灯具与画廊级软装陈设。",
+        "wallDesign": "客厅及卧室建筑特色墙",
+        "bestFor": "核心海景豪宅与品质自住"
+      }
+    }
+  },
+  "styles": {
+    "heading": "七大精选美学风格",
+    "subhead": "每套方案均围绕七种完整材质方向展开，从招牌日式北欧 Japandi 到深色烟熏胡桃木与海滨浅石色系。",
+    "tablistAria": "Aziza Home 风格主题",
+    "materialsLabel": "核心材质",
+    "compareInTheme": "对比 {{theme}} 风格各档位",
+    "livingOverview": "{{theme}} 客厅整体视觉",
+    "finishLabel": "{{theme}}（{{tier}} 工艺）",
+    "previewTier": "切换工艺档位",
+    "themes": {
+      "japandi": {
+        "summary": "品牌招牌风格：日式克制宁静与温暖北欧工艺的自然融合。",
+        "materials": "浅色橡木、亚麻织物、木格栅、天然洞石"
+      },
+      "aura": {
+        "summary": "通透柔和的海滨质感，呼应迪拜码头与海港自然光线。",
+        "materials": "象牙白羊羔绒、拉丝香槟黄铜、浅色天然石材"
+      },
+      "terra": {
+        "summary": "沉稳木饰面与沙漠大地色系，营造温润触感。",
+        "materials": "烟熏胡桃木、暖陶色调织物、哑光大理石"
+      },
+      "modern-elite": {
+        "summary": "利落现代商务格调，契合市中心与商业湾高层公寓。",
+        "materials": "炭灰木皮、天然纹理石材、利落建筑线条"
+      },
+      "prestige": {
+        "summary": "经典酒店套房比例，搭配克制优雅的护墙线脚。",
+        "materials": "护墙造型板、暖古铜金属、丝绒软包"
+      },
+      "regal": {
+        "summary": "庄重大气的美学气场，适合大户型与核心海景豪宅。",
+        "materials": "雕塑感大理石、深色胡桃木、艺术主灯"
+      },
+      "minimalistic": {
+        "summary": "克制留白与开阔视线，消除一切视觉冗余。",
+        "materials": "哑光石灰石、低矮体量沙发、同色系亚麻"
+      }
+    }
   },
   "about": {
     "title": "关于 Aziza Home",
-    "description": "迪拜值得信赖的投资者和外籍人士室内设计合作伙伴"
+    "description": "迪拜值得信赖的投资者与外籍业主软装设计工作室",
+    "heading": "从毛坯交房到钥匙交付，一支团队全程负责",
+    "p1": "Aziza Home 将日本工艺的克制宁静与北欧实用主义结合，为迪拜公寓与别墅打造拎包入住空间。客户在下单前即可确认统一风格、逐房清单与固定价格。",
+    "p2": "我们多数业主身在海外。迪拜本地团队直接对接大楼物业办理进场许可与货梯预约，全程监督安装与墙面施工，完成后即可拍照挂牌、出租或自住。",
+    "disambiguation": "Aziza Home 是 2022 年成立于迪拜的独立室内设计工作室，与开发商 Azizi Developments 无任何关联。",
+    "meetFounder": "了解创始人 Veronica Xu 与工作室",
+    "exploreServices": "查看服务流程",
+    "playVideoAria": "播放 Aziza Home 实景交付公寓漫游视频",
+    "watchFilm": "观看实景交付影片",
+    "facts": {
+      "founded": {
+        "value": "2022",
+        "label": "由 Veronica Xu 创立于迪拜"
+      },
+      "turnaround": {
+        "value": "7-20 天",
+        "label": "确认订单及物业准入后的常规交付周期"
+      },
+      "themes": {
+        "value": "7 大主题",
+        "label": "覆盖基础、优选与奢享三档的精选色板"
+      },
+      "remote": {
+        "value": "100% 远程",
+        "label": "现场代办物业许可、货梯预约、安装与摆场"
+      }
+    }
+  },
+  "faq": {
+    "heading": "常见问题",
+    "subhead": "关于固定套餐定价、迪拜大厦进场许可、工期安排与海外远程交付的直接解答。",
+    "items": [
+      {
+        "q": "你们在迪拜提供拎包入住全案软装套餐吗？",
+        "a": "是的，我们为迪拜码头、市中心 Downtown、商业湾、迪拜港和 JLT 等全城社区公寓提供可直接出租或入住的一站式软装套餐。"
+      },
+      {
+        "q": "迪拜一套公寓的软装套餐费用是多少？",
+        "a": "按户型与档位固定定价：开间基础档 26,000 迪拉姆起，三居室奢享档 115,000 迪拉姆起（不含 5% 增值税及家电）。别墅与联排按项目单独报价。"
+      },
+      {
+        "q": "一套软装方案需要多久完成？",
+        "a": "确认订单并取得物业进场许可后，标准公寓通常在 7-20 天内完成交付，具体取决于套餐档位和户型大小。"
+      },
+      {
+        "q": "你们的服务覆盖迪拜哪些区域？",
+        "a": "我们服务迪拜全城住宅社区，包括迪拜码头、市中心、商业湾、朱美拉棕榈岛、JVC、迪拜云溪港和迪拜山庄。"
+      },
+      {
+        "q": "我在海外可以远程完成迪拜投资房软装吗？",
+        "a": "完全可以。海外业主远程交付是我们的核心优势，我们包办选品、物业 NOC 许可、安装和实景交付验收。"
+      },
+      {
+        "q": "Aziza Home 主打什么室内设计风格？",
+        "a": "我们主打日式北欧融合的 Japandi 风格，同时提供另外六种精选材质主题，兼顾投资房转化率与居家质感。"
+      },
+      {
+        "q": "Aziza Home 属于 Azizi Developments 吗？",
+        "a": "不属于。Aziza Home 是 2022 年在迪拜创立的独立室内设计公司，与房地产开发商 Azizi Developments 无任何隶属或合作关系。"
+      }
+    ]
   },
   "contact": {
     "title": "联系我们",
-    "cta": "申请免费咨询"
+    "cta": "申请免费咨询",
+    "heading": "预约免费软装咨询",
+    "subhead": "告诉我们楼盘名称、户型与预计收房日期，我们将回复推荐档位与透明报价。",
+    "emailLabel": "电子邮箱",
+    "phoneLabel": "WhatsApp 与电话",
+    "serviceAreaLabel": "服务范围",
+    "serviceAreaValue": "阿联酋迪拜全城。团队直接上门对接项目（无实体展厅）。",
+    "hoursLabel": "工作室时间",
+    "hoursValue": "周一至周五，9:00 - 18:00（迪拜时间）",
+    "form": {
+      "name": "您的姓名",
+      "namePlaceholder": "请输入全名",
+      "email": "电子邮箱",
+      "emailPlaceholder": "name@example.com",
+      "phone": "WhatsApp 或联系电话（选填）",
+      "phonePlaceholder": "+971 50 000 0000",
+      "message": "房产信息",
+      "messagePlaceholder": "楼盘名称、户型（开间/一至三居/别墅）、出租或自住用途及预计交房日期",
+      "submit": "提交咨询请求",
+      "submitting": "正在发送...",
+      "success": "感谢您的留言，我们的团队将尽快与您联系。",
+      "error": "发送失败，请重试或直接通过 WhatsApp 联系我们。"
+    }
   },
   "footer": {
+    "tagline": "迪拜公寓与别墅拎包入住软装套餐：固定范围涵盖设计、采购、物业许可、安装与陈设。",
+    "disambiguation": "Aziza Home 是 2022 年成立于迪拜的独立室内设计工作室，与 Azizi Developments 无任何关联。",
     "rights": "版权所有。",
     "quickLinks": "快速链接",
-    "followUs": "关注我们"
+    "guides": "指南",
+    "studio": "工作室",
+    "areasHeading": "服务覆盖的迪拜社区",
+    "followUs": "关注我们",
+    "caseStudyLink": "Palace Emaar Beachfront",
+    "dubaiAll": "阿联酋迪拜（全城社区）",
+    "hoursShort": "周一至周五 9:00 - 18:00",
+    "priceGuide": "2026 价格指南",
+    "staffPortal": "员工入口",
+    "whatsappAria": "通过 WhatsApp 联系 Aziza Home",
+    "guideLinks": {
+      "investor": "投资房软装",
+      "holiday": "度假短租软装",
+      "villa": "别墅全案软装",
+      "minimalist": "极简公寓软装",
+      "comparison": "拎包套餐对比设计师",
+      "journal": "设计日志"
+    }
   },
   "common": {
     "learnMore": "了解更多",
-    "getStarted": "开始",
+    "getStarted": "开始咨询",
     "viewMore": "查看更多",
     "whatsapp": "WhatsApp 咨询"
   }

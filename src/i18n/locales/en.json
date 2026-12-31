@@ -7,7 +7,11 @@
     "investors": "Investors",
     "about": "About Us",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "whatsapp": "WhatsApp"
   },
   "hero": {
     "title": "Turnkey Dubai|interiors.",
@@ -34,18 +38,229 @@
     "villaDesc": "Whole-home villa and townhouse packages covering living, dining, bedrooms and outdoor spaces.",
     "villaCta": "Request villa quote"
   },
+  "projects": {
+    "heading": "Completed Dubai interiors",
+    "subhead": "Photographed in real Dubai handovers. Every room is delivered complete with furniture, curtains, lighting, rugs and styling.",
+    "caseStudyCta": "Read the Emaar Beachfront case study",
+    "fullGalleryCta": "Full gallery",
+    "rooms": {
+      "living": {
+        "title": "Open-plan coastal living",
+        "room": "Living room, Palace Emaar Beachfront",
+        "description": "Ivory boucle seating, walnut millwork and open sea sightlines across Dubai Harbour."
+      },
+      "dining": {
+        "title": "Sculptural walnut dining",
+        "room": "Dining corner, Luxury tier",
+        "description": "Round veined marble set on a conical walnut base with upholstered keyhole chairs."
+      },
+      "media": {
+        "title": "Fluted architectural media wall",
+        "room": "Feature wall, Premium and Luxury",
+        "description": "Recessed joinery, floating timber console and warm integrated shelving lighting."
+      },
+      "bedroom": {
+        "title": "Arched plaster bedroom sanctuary",
+        "room": "Primary suite, Palace Emaar Beachfront",
+        "description": "Full-height curved plaster relief framed by walnut piers, warm sconces and linen bedding."
+      }
+    }
+  },
+  "packages": {
+    "heading": "Fixed-scope furnishing packages",
+    "subhead": "Select your apartment size to see transparent starting prices. Every tier covers design, furniture, curtains, rugs, lighting, delivery, tower permits and styling. Prices exclude 5% VAT and appliances.",
+    "chooseLayoutAria": "Choose apartment layout",
+    "startingPrice": "Starting price for {{layout}}",
+    "mostChosen": "(most chosen)",
+    "featureWallLabel": "Feature wall",
+    "bestFitLabel": "Best fit",
+    "askWhatsapp": "Ask about {{tier}} on WhatsApp",
+    "seeMatrix": "See full matrix & inclusions",
+    "villaCallout": "Villas and townhouses are quoted per floor plan. Comparing turnkey packages against hiring an independent designer or buying retail yourself?",
+    "compareCta": "Read the 2026 cost comparison",
+    "layouts": {
+      "studio": "Studio",
+      "1b": "1 Bedroom",
+      "2b": "2 Bedrooms",
+      "3b": "3 Bedrooms"
+    },
+    "tiers": {
+      "essential": {
+        "name": "Essential Package",
+        "shortName": "Essential",
+        "description": "Complete apartment furniture, curtains, rugs, lighting and curated decor with delivery, tower permits and installation included. No wall works.",
+        "wallDesign": "No feature wall",
+        "bestFor": "Long-term rentals & practical move-in"
+      },
+      "premium": {
+        "name": "Premium Package",
+        "shortName": "Premium",
+        "description": "Everything in Essential plus a designed feature wall in the living area and elevated styling built to lift listing photography and daily comfort.",
+        "wallDesign": "Living-area feature wall (1-4 wall finishes)",
+        "bestFor": "ROI-focused investors & holiday homes"
+      },
+      "luxury": {
+        "name": "Luxury Package",
+        "shortName": "Luxury",
+        "description": "Upgraded feature walls across living room and bedrooms, richer stone and timber finishes, sculptural lighting and gallery-grade styling.",
+        "wallDesign": "Living & bedroom architectural walls",
+        "bestFor": "Prime waterfront towers & personal homes"
+      }
+    }
+  },
+  "styles": {
+    "heading": "Seven style worlds, ready to specify",
+    "subhead": "Every package is built around one of seven curated material directions, from our signature Japandi house style to darker smoked walnut and coastal ivory palettes.",
+    "tablistAria": "Aziza Home style themes",
+    "materialsLabel": "Materials",
+    "compareInTheme": "Compare tiers in {{theme}}",
+    "livingOverview": "{{theme}} living area overview",
+    "finishLabel": "{{theme}} ({{tier}} finish)",
+    "previewTier": "Preview tier finish",
+    "themes": {
+      "japandi": {
+        "summary": "Our house style: Japanese calm paired with warm Scandinavian craft.",
+        "materials": "Pale oak, linen weave, fluted timber, travertine"
+      },
+      "aura": {
+        "summary": "Bright coastal softness built to reflect Dubai Marina and Harbour light.",
+        "materials": "Ivory boucle, brushed champagne brass, soft stone"
+      },
+      "terra": {
+        "summary": "Grounded timber walls and desert earth tones with tactile warmth.",
+        "materials": "Smoked walnut, warm clay textiles, honed marble"
+      },
+      "modern-elite": {
+        "summary": "Tailored executive clarity suited to Downtown and Business Bay towers.",
+        "materials": "Charcoal veneer, veined stone, crisp architectural lines"
+      },
+      "prestige": {
+        "summary": "Refined hotel-suite proportion with classic architectural panelling.",
+        "materials": "Panelled moulding, warm bronze, velvet upholstery"
+      },
+      "regal": {
+        "summary": "Formal presence designed for larger residences and prime waterfront views.",
+        "materials": "Sculpted marble, deep walnut, curated statement lighting"
+      },
+      "minimalistic": {
+        "summary": "Quiet restraint with clean sightlines and zero visual clutter.",
+        "materials": "Matte limestone, low-profile seating, monochrome linen"
+      }
+    }
+  },
   "about": {
     "title": "About Aziza Home",
-    "description": "Dubai's trusted interior design partner for investors and expats"
+    "description": "Dubai's trusted interior design partner for investors and expats",
+    "heading": "One team from bare handover to keys back",
+    "p1": "Aziza Home pairs the calm restraint of Japanese craft with Scandinavian function to furnish apartments and villas across Dubai. Clients approve one design direction, one room-by-room item list and one fixed price before a single piece is ordered.",
+    "p2": "Most of our clients live overseas. Our Dubai studio coordinates directly with building management for delivery permits and service-elevator bookings, oversees installation and wall treatments, and hands over the unit photo-ready for tenants, holiday-home operators or your own move-in.",
+    "disambiguation": "Aziza Home is an independent Dubai interior design studio founded in 2022 and is not affiliated with Azizi Developments.",
+    "meetFounder": "Meet founder Veronica Xu and the studio",
+    "exploreServices": "Explore our services",
+    "playVideoAria": "Play Aziza Home completed apartment walkthrough film",
+    "watchFilm": "Watch completed handover film",
+    "facts": {
+      "founded": {
+        "value": "2022",
+        "label": "Founded in Dubai by Veronica Xu"
+      },
+      "turnaround": {
+        "value": "7-20 days",
+        "label": "Typical turnaround from confirmation and building access"
+      },
+      "themes": {
+        "value": "7 themes",
+        "label": "Curated palettes across Essential, Premium and Luxury tiers"
+      },
+      "remote": {
+        "value": "100% remote",
+        "label": "Permits, service elevators, delivery and styling handled on site"
+      }
+    }
+  },
+  "faq": {
+    "heading": "Common questions",
+    "subhead": "Straight answers on fixed pricing, Dubai tower permits, delivery timelines and remote handovers.",
+    "items": [
+      {
+        "q": "Do you provide turnkey furnishing packages in Dubai?",
+        "a": "Yes, we offer complete turnkey furnishing packages for Dubai apartments in Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, and JLT. Our packages are rent-ready and move-in ready for investors and expats."
+      },
+      {
+        "q": "How much does a furnishing package cost in Dubai?",
+        "a": "Packages are priced by layout and tier. A studio starts from AED 26,000 (Essential) and a 3-bedroom Luxury package from AED 115,000, excluding VAT and appliances. Villas and townhouses are quoted per project."
+      },
+      {
+        "q": "How long does a turnkey furnishing package take?",
+        "a": "A standard apartment takes 7-20 days from confirmation and building access, depending on the package and layout."
+      },
+      {
+        "q": "What areas in Dubai do you service?",
+        "a": "We provide furniture packages and interior design services across premium Dubai areas including Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, JLT, and Dubai Creek Harbour for both holiday homes and investment properties."
+      },
+      {
+        "q": "Can you furnish my investment apartment remotely in Dubai?",
+        "a": "Yes, we specialize in remote investor apartment furnishing for Dubai properties. Our turnkey service includes furniture selection, production, delivery, and complete setup - perfect for increasing rental value and achieving higher ROI."
+      },
+      {
+        "q": "What style of furniture do you offer for Dubai apartments?",
+        "a": "We specialize in Japandi-style furniture - a blend of Japanese minimalism and Scandinavian functionality. Our luxury furniture packages feature designer pieces, modern living room sets, and custom furniture perfect for Dubai's premium properties."
+      },
+      {
+        "q": "Is Aziza Home part of Azizi Developments?",
+        "a": "No. Aziza Home is an independent interior design company founded in Dubai in 2022. It is not affiliated with the property developer Azizi Developments."
+      }
+    ]
   },
   "contact": {
     "title": "Get in Touch",
-    "cta": "Request Free Consultation"
+    "cta": "Request Free Consultation",
+    "heading": "Request a consultation",
+    "subhead": "Share your building, apartment size and target handover date. We reply with a recommended tier and transparent pricing.",
+    "emailLabel": "Email",
+    "phoneLabel": "WhatsApp and phone",
+    "serviceAreaLabel": "Service area",
+    "serviceAreaValue": "Dubai, UAE. Our team comes to your property across all Dubai communities (no showroom).",
+    "hoursLabel": "Studio hours",
+    "hoursValue": "Mon - Fri, 9:00 AM - 6:00 PM GST",
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "Full name",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "phone": "WhatsApp or phone number (optional)",
+      "phonePlaceholder": "+971 50 000 0000",
+      "message": "Property details",
+      "messagePlaceholder": "Building, layout (studio, 1BR, 2BR, 3BR or villa), rental or personal use, target handover date",
+      "submit": "Send consultation request",
+      "submitting": "Sending...",
+      "success": "Thank you for your message. We will get back to you shortly.",
+      "error": "Failed to send message. Please try again or reach us on WhatsApp."
+    }
   },
   "footer": {
+    "tagline": "Turnkey apartment and villa furnishing packages across Dubai: one fixed scope covering design, sourcing, permits, installation and styling.",
+    "disambiguation": "Aziza Home is an independent Dubai interior design studio founded in 2022 and is not affiliated with Azizi Developments.",
     "rights": "All rights reserved.",
     "quickLinks": "Quick Links",
-    "followUs": "Follow Us"
+    "guides": "Guides",
+    "studio": "Studio",
+    "areasHeading": "Dubai communities we furnish",
+    "followUs": "Follow Us",
+    "caseStudyLink": "Palace Emaar Beachfront",
+    "dubaiAll": "Dubai, UAE (all communities)",
+    "hoursShort": "Mon - Fri, 9:00 AM - 6:00 PM",
+    "priceGuide": "2026 Price Guide",
+    "staffPortal": "Staff portal",
+    "whatsappAria": "Chat with Aziza Home on WhatsApp",
+    "guideLinks": {
+      "investor": "Investor Furnishing",
+      "holiday": "Holiday Home Furnishing",
+      "villa": "Villa Furnishing",
+      "minimalist": "Minimalist Furnishing",
+      "comparison": "Turnkey vs Interior Designer",
+      "journal": "Design Journal"
+    }
   },
   "common": {
     "learnMore": "Learn More",

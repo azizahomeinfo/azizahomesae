@@ -1,9 +1,10 @@
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { loadSupabase } from "@/lib/supabase-lazy";
-import { useState } from "react";
 import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import { trackAbConversion } from "@/hooks/useABVariant";
 import { BRAND_CONTACT } from "@/data/brand";
@@ -30,6 +31,7 @@ const validateContact = (raw: {
 };
 
 const Contact = () => {
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -85,11 +87,19 @@ const Contact = () => {
         console.error("Error sending email notification:", emailError);
       }
 
-      toast.success("Thank you for your message. We will get back to you shortly.");
+      toast.success(
+        t("contact.form.success", {
+          defaultValue: "Thank you for your message. We will get back to you shortly.",
+        })
+      );
       form.reset();
     } catch (error) {
       console.error("Error submitting contact form:", error);
-      toast.error("Failed to send message. Please try again or reach us on WhatsApp.");
+      toast.error(
+        t("contact.form.error", {
+          defaultValue: "Failed to send message. Please try again or reach us on WhatsApp.",
+        })
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -106,10 +116,13 @@ const Contact = () => {
                 id="contact-heading"
                 className="text-3xl md:text-5xl font-heading font-semibold text-foreground leading-[1.05]"
               >
-                Request a consultation
+                {t("contact.heading", { defaultValue: "Request a consultation" })}
               </h2>
               <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[46ch]">
-                Share your building, apartment size and target handover date. We reply with a recommended tier and transparent pricing.
+                {t("contact.subhead", {
+                  defaultValue:
+                    "Share your building, apartment size and target handover date. We reply with a recommended tier and transparent pricing.",
+                })}
               </p>
             </div>
 
@@ -117,10 +130,13 @@ const Contact = () => {
               <div className="flex items-start gap-4">
                 <Mail className="h-5 w-5 text-primary shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <div className="text-sm font-semibold text-foreground">Email</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    {t("contact.emailLabel", { defaultValue: "Email" })}
+                  </div>
                   <a
                     href={BRAND_CONTACT.emailHref}
-                    className="text-base text-foreground/90 hover:text-primary underline underline-offset-4"
+                    dir="ltr"
+                    className="inline-block text-base text-foreground/90 hover:text-primary underline underline-offset-4"
                   >
                     {BRAND_CONTACT.email}
                   </a>
@@ -129,10 +145,13 @@ const Contact = () => {
               <div className="flex items-start gap-4">
                 <Phone className="h-5 w-5 text-primary shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <div className="text-sm font-semibold text-foreground">WhatsApp and phone</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    {t("contact.phoneLabel", { defaultValue: "WhatsApp and phone" })}
+                  </div>
                   <a
                     href={BRAND_CONTACT.phoneHref}
-                    className="text-base text-foreground/90 hover:text-primary underline underline-offset-4"
+                    dir="ltr"
+                    className="inline-block text-base text-foreground/90 hover:text-primary underline underline-offset-4"
                   >
                     {BRAND_CONTACT.phoneDisplay}
                   </a>
@@ -141,17 +160,26 @@ const Contact = () => {
               <div className="flex items-start gap-4">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <div className="text-sm font-semibold text-foreground">Service area</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    {t("contact.serviceAreaLabel", { defaultValue: "Service area" })}
+                  </div>
                   <p className="text-base text-foreground/90">
-                    Dubai, UAE. Our team comes to your property across all Dubai communities (no showroom).
+                    {t("contact.serviceAreaValue", {
+                      defaultValue:
+                        "Dubai, UAE. Our team comes to your property across all Dubai communities (no showroom).",
+                    })}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="bg-background p-6">
-              <h3 className="text-lg font-heading font-semibold text-foreground mb-1">Studio hours</h3>
-              <p className="text-sm text-muted-foreground">{BRAND_CONTACT.hours}</p>
+              <h3 className="text-lg font-heading font-semibold text-foreground mb-1">
+                {t("contact.hoursLabel", { defaultValue: "Studio hours" })}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {t("contact.hoursValue", { defaultValue: BRAND_CONTACT.hours })}
+              </p>
             </div>
           </div>
 
@@ -161,13 +189,13 @@ const Contact = () => {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
                   <label htmlFor="home-contact-name" className="block text-sm font-medium text-foreground">
-                    Your name
+                    {t("contact.form.name", { defaultValue: "Your name" })}
                   </label>
                   <Input
                     id="home-contact-name"
                     type="text"
                     name="name"
-                    placeholder="Full name"
+                    placeholder={t("contact.form.namePlaceholder", { defaultValue: "Full name" })}
                     required
                     maxLength={100}
                     className="w-full h-11 rounded-none bg-background"
@@ -175,13 +203,15 @@ const Contact = () => {
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="home-contact-email" className="block text-sm font-medium text-foreground">
-                    Email address
+                    {t("contact.form.email", { defaultValue: "Email address" })}
                   </label>
                   <Input
                     id="home-contact-email"
                     type="email"
                     name="email"
-                    placeholder="name@example.com"
+                    placeholder={t("contact.form.emailPlaceholder", {
+                      defaultValue: "name@example.com",
+                    })}
                     required
                     maxLength={255}
                     className="w-full h-11 rounded-none bg-background"
@@ -191,26 +221,34 @@ const Contact = () => {
 
               <div className="space-y-1.5">
                 <label htmlFor="home-contact-phone" className="block text-sm font-medium text-foreground">
-                  WhatsApp or phone number (optional)
+                  {t("contact.form.phone", {
+                    defaultValue: "WhatsApp or phone number (optional)",
+                  })}
                 </label>
                 <Input
                   id="home-contact-phone"
                   type="tel"
                   name="phone"
-                  placeholder="+971 50 000 0000"
+                  dir="ltr"
+                  placeholder={t("contact.form.phonePlaceholder", {
+                    defaultValue: "+971 50 000 0000",
+                  })}
                   maxLength={20}
-                  className="w-full h-11 rounded-none bg-background"
+                  className="w-full h-11 rounded-none bg-background text-start"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label htmlFor="home-contact-message" className="block text-sm font-medium text-foreground">
-                  Property details
+                  {t("contact.form.message", { defaultValue: "Property details" })}
                 </label>
                 <Textarea
                   id="home-contact-message"
                   name="message"
-                  placeholder="Building, layout (studio, 1BR, 2BR, 3BR or villa), rental or personal use, target handover date"
+                  placeholder={t("contact.form.messagePlaceholder", {
+                    defaultValue:
+                      "Building, layout (studio, 1BR, 2BR, 3BR or villa), rental or personal use, target handover date",
+                  })}
                   required
                   maxLength={2000}
                   className="w-full min-h-[140px] rounded-none bg-background"
@@ -222,7 +260,9 @@ const Contact = () => {
                 disabled={isSubmitting}
                 className="w-full min-h-[48px] px-6 bg-primary text-primary-foreground text-sm font-medium transition-colors hover:bg-accent disabled:opacity-60"
               >
-                {isSubmitting ? "Sending..." : "Send consultation request"}
+                {isSubmitting
+                  ? t("contact.form.submitting", { defaultValue: "Sending..." })
+                  : t("contact.form.submit", { defaultValue: "Send consultation request" })}
               </button>
               <SpamTrap />
             </form>

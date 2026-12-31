@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTranslation } from "react-i18next";
+import { ensureLanguageLoaded } from "@/i18n/config";
 
 const SUPPORTED_LANGUAGES = [
   { code: "en", short: "EN", name: "English" },
@@ -37,6 +38,7 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
   // Sync ?lang=xx or previously saved language strictly after hydration (keeps SSR markup exact)
   useEffect(() => {
     if (typeof window === "undefined") return;
+    let cancelled = false;
     const paramLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
     const storedLang = (() => {
       try {
@@ -45,21 +47,31 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
         return null;
       }
     })();
-    const target = paramLang && VALID_CODES.has(paramLang)
-      ? paramLang
-      : storedLang && VALID_CODES.has(storedLang)
-        ? storedLang
-        : null;
+    const target =
+      paramLang && VALID_CODES.has(paramLang)
+        ? paramLang
+        : storedLang && VALID_CODES.has(storedLang)
+          ? storedLang
+          : null;
+
     if (target && target !== i18n.language) {
-      void i18n.changeLanguage(target);
-      applyDocumentLanguage(target);
+      void ensureLanguageLoaded(target).then(() => {
+        if (cancelled) return;
+        void i18n.changeLanguage(target);
+        applyDocumentLanguage(target);
+      });
     } else {
       applyDocumentLanguage(i18n.language || "en");
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [i18n]);
 
-  const changeLanguage = (lng: string) => {
-    void i18n.changeLanguage(lng);
+  const changeLanguage = async (lng: string) => {
+    await ensureLanguageLoaded(lng);
+    await i18n.changeLanguage(lng);
     applyDocumentLanguage(lng);
     try {
       window.localStorage.setItem("aziza_lang", lng);
@@ -93,7 +105,7 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
         {SUPPORTED_LANGUAGES.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => changeLanguage(lang.code)}
+            onClick={() => void changeLanguage(lang.code)}
             data-lang-option={lang.code}
             className={
               i18n.language === lang.code

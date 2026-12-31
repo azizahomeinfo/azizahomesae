@@ -55,7 +55,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-4 focus:z-[60] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
       >
-        Skip to content
+        {t("nav.skipToContent", { defaultValue: "Skip to content" })}
       </a>
 
       <nav aria-label="Primary" className="mx-auto max-w-[1376px] px-5 sm:px-8">
@@ -123,7 +123,11 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
               className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] ${
                 inverted ? "text-white" : "text-foreground"
               }`}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-label={
+                isMenuOpen
+                  ? t("nav.closeMenu", { defaultValue: "Close menu" })
+                  : t("nav.openMenu", { defaultValue: "Open menu" })
+              }
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
@@ -168,7 +172,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center min-h-[46px] px-4 bg-secondary text-foreground text-sm font-medium"
                 >
-                  WhatsApp
+                  {t("nav.whatsapp", { defaultValue: "WhatsApp" })}
                 </a>
               </div>
             </div>

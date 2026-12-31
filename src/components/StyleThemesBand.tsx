@@ -1,21 +1,25 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { STYLE_THEMES, type TierKey } from "@/data/brand";
 import Reveal from "@/components/Reveal";
 
-const TIERS: { key: TierKey; label: string }[] = [
-  { key: "essential", label: "Essential" },
-  { key: "premium", label: "Premium" },
-  { key: "luxury", label: "Luxury" },
+const TIERS: { key: TierKey; labelKey: string; fallback: string }[] = [
+  { key: "essential", labelKey: "hero.tierEssential", fallback: "Essential" },
+  { key: "premium", labelKey: "hero.tierPremium", fallback: "Premium" },
+  { key: "luxury", labelKey: "hero.tierLuxury", fallback: "Luxury" },
 ];
 
 const StyleThemesBand = () => {
+  const { t } = useTranslation();
   const [activeSlug, setActiveSlug] = useState(STYLE_THEMES[0].slug);
   const [activeTier, setActiveTier] = useState<TierKey>("premium");
 
   const activeTheme =
     STYLE_THEMES.find((theme) => theme.slug === activeSlug) || STYLE_THEMES[0];
+  const activeTierObj = TIERS.find((item) => item.key === activeTier) || TIERS[1];
+  const activeTierLabel = t(activeTierObj.labelKey, { defaultValue: activeTierObj.fallback });
 
   return (
     <section
@@ -30,12 +34,15 @@ const StyleThemesBand = () => {
               id="styles-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04] tracking-[-0.02em]"
             >
-              Seven style worlds, ready to specify
+              {t("styles.heading", { defaultValue: "Seven style worlds, ready to specify" })}
             </h2>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5">
             <p className="text-base text-foreground/90 leading-relaxed max-w-[52ch]">
-              Every package is built around one of seven curated material directions, from our signature Japandi house style to darker smoked walnut and coastal ivory palettes.
+              {t("styles.subhead", {
+                defaultValue:
+                  "Every package is built around one of seven curated material directions, from our signature Japandi house style to darker smoked walnut and coastal ivory palettes.",
+              })}
             </p>
           </Reveal>
         </div>
@@ -46,7 +53,7 @@ const StyleThemesBand = () => {
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             <div
               role="tablist"
-              aria-label="Aziza Home style themes"
+              aria-label={t("styles.tablistAria", { defaultValue: "Aziza Home style themes" })}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"
             >
               {STYLE_THEMES.map((theme) => {
@@ -84,17 +91,27 @@ const StyleThemesBand = () => {
 
             <div className="bg-secondary p-6 space-y-3">
               <p className="text-base font-medium text-foreground">
-                {activeTheme.summary}
+                {t(`styles.themes.${activeTheme.slug}.summary`, {
+                  defaultValue: activeTheme.summary,
+                })}
               </p>
               <p className="text-sm text-muted-foreground">
-                Materials: {activeTheme.materials}
+                {t("styles.materialsLabel", { defaultValue: "Materials" })}:{" "}
+                {t(`styles.themes.${activeTheme.slug}.materials`, {
+                  defaultValue: activeTheme.materials,
+                })}
               </p>
               <Link
                 to="/packages"
                 className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 pt-1 hover:opacity-80"
               >
-                <span>Compare tiers in {activeTheme.name}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  {t("styles.compareInTheme", {
+                    theme: activeTheme.name,
+                    defaultValue: `Compare tiers in ${activeTheme.name}`,
+                  })}
+                </span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -115,7 +132,10 @@ const StyleThemesBand = () => {
                   />
                 </div>
                 <figcaption className="px-4 py-3 text-sm text-foreground bg-secondary">
-                  {activeTheme.name} living area overview
+                  {t("styles.livingOverview", {
+                    theme: activeTheme.name,
+                    defaultValue: `${activeTheme.name} living area overview`,
+                  })}
                 </figcaption>
               </figure>
 
@@ -123,7 +143,7 @@ const StyleThemesBand = () => {
                 <div className="relative aspect-[4/5] sm:aspect-auto sm:flex-1 min-h-[280px] overflow-hidden">
                   <img
                     src={activeTheme.tierImages[activeTier]}
-                    alt={`${activeTheme.name} ${activeTier} tier interior finish by Aziza Home`}
+                    alt={`${activeTheme.name} ${activeTierLabel} tier interior finish by Aziza Home`}
                     width={584}
                     height={793}
                     loading="lazy"
@@ -131,15 +151,19 @@ const StyleThemesBand = () => {
                     className="w-full h-full object-cover transition-transform duration-500"
                   />
                 </div>
-                <figcaption className="px-4 py-3 text-sm text-foreground bg-secondary capitalize">
-                  {activeTheme.name} ({activeTier} finish)
+                <figcaption className="px-4 py-3 text-sm text-foreground bg-secondary">
+                  {t("styles.finishLabel", {
+                    theme: activeTheme.name,
+                    tier: activeTierLabel,
+                    defaultValue: `${activeTheme.name} (${activeTierLabel} finish)`,
+                  })}
                 </figcaption>
               </figure>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 bg-secondary px-4 py-3">
               <span className="text-sm font-medium text-foreground">
-                Preview tier finish
+                {t("styles.previewTier", { defaultValue: "Preview tier finish" })}
               </span>
               <div className="flex gap-2">
                 {TIERS.map((tier) => (
@@ -154,7 +178,7 @@ const StyleThemesBand = () => {
                         : "bg-background text-foreground hover:bg-background/80"
                     }`}
                   >
-                    {tier.label}
+                    {t(tier.labelKey, { defaultValue: tier.fallback })}
                   </button>
                 ))}
               </div>
