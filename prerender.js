@@ -65,7 +65,7 @@ const PAGE_SOURCES = {
   '/packages': ['src/i18n/locales', 'src/pages/PackagesOverview.tsx'],
   '/portfolio': ['src/i18n/locales', 'src/pages/ProjectGallery.tsx', 'src/data/caseStudies.ts'],
   '/contact': ['src/i18n/locales', 'src/pages/ContactPage.tsx'],
-  '/blog': ['src/i18n/locales', 'src/pages/Blog.tsx'],
+  '/blog': ['src/i18n/locales', 'src/pages/Blog.tsx', 'src/data/blogPosts.ts'],
   '/minimalist-apartment-furnishing-dubai': ['src/pages/MinimalistApartmentDubai.tsx'],
   '/investors-furnishing-dubai': ['src/pages/InvestorsFurnishingDubai.tsx'],
   '/turnkey-vs-interior-designer-dubai': ['src/pages/TurnkeyVsInteriorDesigner.tsx'],
@@ -74,7 +74,7 @@ const PAGE_SOURCES = {
 }
 const pageSources = (route) => {
   if (PAGE_SOURCES[route]) return PAGE_SOURCES[route]
-  if (route.startsWith('/blog/')) return ['src/pages/BlogPost.tsx']
+  if (route.startsWith('/blog/')) return ['src/pages/BlogPost.tsx', 'src/data/blogPosts.ts']
   if (route.startsWith('/furnishing/')) return ['src/pages/LocationFurnishing.tsx', 'src/data/locationPages.ts']
   if (route.startsWith('/portfolio/')) return ['src/pages/CaseStudy.tsx', 'src/data/caseStudies.ts']
   return null
