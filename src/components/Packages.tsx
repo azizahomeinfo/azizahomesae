@@ -1,108 +1,195 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import package1 from "@/assets/package-1.webp";
 import package2 from "@/assets/package-2.webp";
 import package3 from "@/assets/package-3.webp";
-import { Button } from "@/components/ui/button";
-import { MessageCircle } from "lucide-react";
+import { LAYOUTS, PACKAGE_TIERS, formatAed, type LayoutKey, type TierKey } from "@/data/brand";
+import { whatsappUrl } from "@/lib/whatsapp";
+import Reveal from "@/components/Reveal";
 
 interface PackagesProps {
   onPackageClick?: () => void;
 }
 
-const localPackages = [
-  {
-    handle: "essential",
-    title: "Aziza Essential Furnishing",
-    price: "26,000",
-    image: package1,
-    description: "All furniture, decorative wall frames, rugs, lighting and table décor — everything you need for a complete, stylish living space.",
-  },
-  {
-    handle: "premium",
-    title: "Aziza Premium Furnishing",
-    price: "30,500",
-    image: package2,
-    description: "Everything in Essential plus a focal feature wall and 1–4 wallpaper or paint applications for a designer-elevated finish.",
-  },
-  {
-    handle: "luxury",
-    title: "Aziza Luxury Furnishing",
-    price: "52,500",
-    image: package3,
-    description: "Everything in Essential plus full feature wall design throughout the apartment for a complete luxury transformation.",
-  },
-];
+const TIER_IMAGES: Record<TierKey, { src: string; width: number; height: number }> = {
+  essential: { src: package1, width: 896, height: 1152 },
+  premium: { src: package2, width: 1067, height: 1600 },
+  luxury: { src: package3, width: 1290, height: 895 },
+};
 
 const Packages = ({ onPackageClick }: PackagesProps) => {
-  const handleWhatsAppClick = (title: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const message = encodeURIComponent(`Hi, I'm interested in ${title}`);
-    window.open(`https://wa.me/971559779635?text=${message}`, '_blank');
-  };
+  const [selectedLayout, setSelectedLayout] = useState<LayoutKey>("1b");
+  const activeLayout = LAYOUTS.find((l) => l.key === selectedLayout) || LAYOUTS[1];
 
   return (
-    <section id="packages" className="py-20 md:py-32 bg-secondary/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-heading font-semibold text-foreground mb-4 uppercase tracking-wide">
-            Furnishing Packages
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Complete A-Z solutions tailored to your vision. From essential pieces to bespoke luxury.
-          </p>
+    <section
+      id="packages"
+      className="py-24 md:py-32 bg-background"
+      aria-labelledby="packages-heading"
+    >
+      <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
+        <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
+          <Reveal className="lg:col-span-6 space-y-4">
+            <h2
+              id="packages-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04] tracking-[-0.02em]"
+            >
+              Fixed-scope furnishing packages
+            </h2>
+          </Reveal>
+          <Reveal delay={80} className="lg:col-span-6 space-y-4">
+            <p className="text-base text-foreground/90 leading-relaxed max-w-[54ch]">
+              Select your apartment size to see transparent starting prices. Every tier covers design, furniture, curtains, rugs, lighting, delivery, tower permits and styling. Prices exclude 5% VAT and appliances.
+            </p>
+            {/* Interactive Layout Selector */}
+            <div
+              role="group"
+              aria-label="Choose apartment layout"
+              className="flex flex-wrap gap-2 pt-1"
+            >
+              {LAYOUTS.map((layout) => {
+                const active = layout.key === selectedLayout;
+                return (
+                  <button
+                    key={layout.key}
+                    type="button"
+                    data-layout-tab={layout.key}
+                    aria-pressed={active}
+                    onClick={() => setSelectedLayout(layout.key)}
+                    className={`min-h-[44px] px-5 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-foreground hover:bg-secondary/75"
+                    }`}
+                  >
+                    {layout.label}
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {localPackages.map((pkg, index) => {
-            const isFeatured = index === 1;
-            const roomLabel = index === 0 ? 'Studio' : index === 1 ? '1 Bedroom' : '2 Bedroom';
+        {/* Three-tier architectural comparison (flat tone steps, zero shadows, zero 1px outlines) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {PACKAGE_TIERS.map((tier, idx) => {
+            const media = TIER_IMAGES[tier.id];
+            const isFeatured = Boolean(tier.featured);
+            const price = formatAed(tier.prices[selectedLayout]);
+            const waHref = whatsappUrl(
+              `Hi Aziza Home, I am interested in the ${tier.name} package for a ${activeLayout.label} apartment in Dubai.`
+            );
+
             return (
-              <Link
-                key={pkg.handle}
-                to="/packages"
-                onClick={onPackageClick}
-                className={`relative bg-card rounded-lg border transition-smooth hover:shadow-lg block overflow-hidden group ${
-                  isFeatured ? "border-primary shadow-md" : "border-border"
+              <Reveal
+                key={tier.id}
+                as="article"
+                delay={idx * 80}
+                className={`flex flex-col overflow-hidden ${
+                  isFeatured
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary text-foreground"
                 }`}
               >
-                {isFeatured && (
-                  <div className="absolute top-4 right-4 z-10 bg-primary text-primary-foreground text-xs font-medium px-3 py-1 rounded-full">
-                    MOST POPULAR
-                  </div>
-                )}
-                <div className="relative aspect-[4/3] overflow-hidden bg-secondary/20">
-                  <div className="absolute top-4 left-4 z-10 bg-black/70 text-white text-xs font-medium px-3 py-1 rounded-full backdrop-blur-sm">
-                    Studio
-                  </div>
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <img
-                    src={pkg.image}
-                    alt={`${pkg.title} - Dubai ${roomLabel} Apartment Furnishing Package Downtown Dubai Marina Business Bay`}
+                    src={media.src}
+                    alt={`${tier.name} ${activeLayout.label} Dubai apartment furnishing package`}
+                    width={media.width}
+                    height={media.height}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-smooth"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-heading font-semibold text-foreground mb-2">
-                    {pkg.title}
-                  </h3>
-                  <p className="text-2xl font-bold text-primary mb-3">
-                    from {pkg.price} AED
-                  </p>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{pkg.description}</p>
-                  <Button
-                    onClick={(e) => handleWhatsAppClick(pkg.title, e)}
-                    className="w-full"
-                    variant={isFeatured ? "default" : "outline"}
+
+                <div className="p-7 flex flex-col flex-1 gap-5">
+                  <div className="space-y-1.5">
+                    <h3 className="text-2xl font-heading font-semibold">
+                      {tier.name}
+                    </h3>
+                    <p className="text-3xl font-heading font-semibold tabular-nums pt-1">
+                      {price}
+                    </p>
+                    <p
+                      className={`text-sm ${
+                        isFeatured ? "text-primary-foreground/85" : "text-muted-foreground"
+                      }`}
+                    >
+                      Starting price for {activeLayout.label}{isFeatured ? " (most chosen)" : ""}
+                    </p>
+                  </div>
+
+                  <p
+                    className={`text-base leading-relaxed flex-1 ${
+                      isFeatured ? "text-primary-foreground/90" : "text-foreground/90"
+                    }`}
                   >
-                    <MessageCircle className="w-4 h-4 mr-2" />
-                    More Info on WhatsApp
-                  </Button>
+                    {tier.description}
+                  </p>
+
+                  <dl
+                    className={`space-y-2 text-sm pt-2 ${
+                      isFeatured ? "text-primary-foreground/85" : "text-foreground/85"
+                    }`}
+                  >
+                    <div className="flex justify-between gap-4">
+                      <dt className="shrink-0">Feature wall</dt>
+                      <dd className="font-medium text-end">{tier.wallDesign}</dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className="shrink-0">Best fit</dt>
+                      <dd className="font-medium text-end">{tier.bestFor}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-2 min-h-[46px] px-5 text-sm font-medium transition-colors ${
+                        isFeatured
+                          ? "bg-background text-foreground hover:bg-background/90"
+                          : "bg-primary text-primary-foreground hover:bg-accent"
+                      }`}
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Ask about {tier.shortName} on WhatsApp</span>
+                    </a>
+                    <Link
+                      to="/packages"
+                      onClick={onPackageClick}
+                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] text-sm font-medium underline underline-offset-4 ${
+                        isFeatured
+                          ? "text-primary-foreground hover:opacity-80"
+                          : "text-foreground hover:text-primary"
+                      }`}
+                    >
+                      <span>See full matrix &amp; inclusions</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-              </Link>
+              </Reveal>
             );
           })}
         </div>
+
+        {/* Comparison callout */}
+        <Reveal delay={120} className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-secondary px-6 py-5">
+          <p className="text-base text-foreground max-w-[60ch]">
+            Villas and townhouses are quoted per floor plan. Comparing turnkey packages against hiring an independent designer or buying retail yourself?
+          </p>
+          <Link
+            to="/turnkey-vs-interior-designer-dubai"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 shrink-0 hover:opacity-80"
+          >
+            <span>Read the 2026 cost comparison</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

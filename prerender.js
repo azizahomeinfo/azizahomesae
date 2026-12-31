@@ -59,7 +59,7 @@ const defaultConfig = { priority: '0.7', changefreq: 'monthly' }
 // is deliberately not counted: a menu edit is not new content. Pages built with useTranslation keep
 // much of their copy in src/i18n/locales, so those routes count that folder too.
 const PAGE_SOURCES = {
-  '/': ['src/i18n/locales', 'src/pages/Index.tsx', 'src/components/Hero.tsx', 'src/components/Projects.tsx', 'src/components/Packages.tsx', 'src/components/About.tsx', 'src/components/HomeFaq.tsx', 'src/data/homeFaqs.ts'],
+  '/': ['src/i18n/locales', 'src/pages/Index.tsx', 'src/components/Hero.tsx', 'src/components/Projects.tsx', 'src/components/Packages.tsx', 'src/components/StyleThemesBand.tsx', 'src/components/About.tsx', 'src/components/HomeFaq.tsx', 'src/data/homeFaqs.ts', 'src/data/brand.ts'],
   '/about': ['src/i18n/locales', 'src/pages/AboutUs.tsx'],
   '/services': ['src/i18n/locales', 'src/pages/Services.tsx'],
   '/packages': ['src/i18n/locales', 'src/pages/PackagesOverview.tsx'],

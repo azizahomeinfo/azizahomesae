@@ -237,20 +237,20 @@
   }
 }
 
-/* Architectural motion layer (transform + opacity only, reduced-motion safe) */
-.az-reveal {
-  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+/* Architectural motion layer (transform + opacity only, never leaves content hidden) */
+@keyframes az-rise-in {
+  0% {
+    opacity: 0.2;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.az-reveal-armed {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.az-reveal-shown {
-  opacity: 1;
-  transform: translateY(0);
+.az-enter {
+  animation: az-rise-in 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes az-hero-kenburns {
@@ -271,12 +271,10 @@
   html {
     scroll-behavior: auto;
   }
-  .az-reveal,
-  .az-reveal-armed,
-  .az-reveal-shown {
+  .az-enter {
+    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
   .az-hero-drift {
     animation: none !important;

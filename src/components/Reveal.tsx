@@ -9,10 +9,10 @@ interface RevealProps {
 }
 
 /**
- * Progressive-enhancement scroll reveal.
- * - Renders fully visible on SSR and initial paint (zero hydration mismatch, zero invisible bands).
- * - When the user scrolls to below-the-fold elements, applies a subtle 18px opacity/transform
- *   entrance once. Respects prefers-reduced-motion.
+ * Progressive-enhancement architectural entrance.
+ * Content is ALWAYS visible by default (never trapped at opacity: 0 on fast scroll,
+ * full-page captures, or SSR). When an element enters the viewport on scroll, a single
+ * subtle GPU transform+opacity entrance plays once. Reduced-motion safe.
  */
 export const Reveal = ({
   children,
@@ -21,33 +21,32 @@ export const Reveal = ({
   as: Tag = "div",
 }: RevealProps) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [phase, setPhase] = useState<"idle" | "armed" | "shown">("idle");
+  const [entered, setEntered] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof window === "undefined") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("shown");
-      return;
-    }
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+    const trigger = () => setEntered(true);
+
     const rect = el.getBoundingClientRect();
-    // Elements already in viewport animate gently from initial paint or stay visible
-    if (rect.top < window.innerHeight * 0.92) {
-      setPhase("shown");
+    if (rect.top < window.innerHeight * 0.98) {
+      trigger();
       return;
     }
-    setPhase("armed");
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setPhase("shown");
+            trigger();
             observer.disconnect();
             break;
           }
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -56,13 +55,8 @@ export const Reveal = ({
   return (
     <Tag
       ref={ref as never}
-      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn(
-        "az-reveal",
-        phase === "armed" && "az-reveal-armed",
-        phase === "shown" && "az-reveal-shown",
-        className
-      )}
+      style={entered && delay > 0 ? { animationDelay: `${delay}ms` } : undefined}
+      className={cn(entered && "az-enter", className)}
     >
       {children}
     </Tag>

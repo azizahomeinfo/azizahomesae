@@ -47,7 +47,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
         inverted
           ? "bg-transparent text-white"
           : scrolled
-            ? "bg-background text-foreground shadow-[0_1px_16px_rgba(30,28,26,0.06)]"
+            ? "bg-secondary text-foreground"
             : "bg-background text-foreground"
       }`}
     >
@@ -71,7 +71,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
               width={84}
               height={40}
               decoding="async"
-              className={`h-9 w-auto object-contain transition-all ${
+              className={`h-9 w-auto object-contain transition-opacity ${
                 inverted ? "brightness-0 invert" : ""
               }`}
             />
