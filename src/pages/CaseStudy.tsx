@@ -36,6 +36,8 @@ const CaseStudy = () => {
     "@type": "Article",
     headline: `${project.building} - ${project.packageTier} Furnishing Project`,
     image: project.images.map((i) => `${BASE_URL}${i.src}`),
+    datePublished: "2026-07-01",
+    dateModified: "2026-12-09",
     author: { "@type": "Organization", name: "Aziza Home", url: BASE_URL },
     publisher: {
       "@type": "Organization",
@@ -53,6 +55,7 @@ const CaseStudy = () => {
         description={project.metaDescription}
         keywords={project.keywords}
         path={PATH}
+        image="https://www.azizahomes.com/portfolio-1-3.jpg"
       />
       <StructuredData />
       <Helmet>

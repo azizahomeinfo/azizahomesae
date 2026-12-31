@@ -28,6 +28,15 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
   const inverted = overHero && !scrolled && !isMenuOpen;
 
   const navItems = [
@@ -129,6 +138,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
                   : t("nav.openMenu", { defaultValue: "Open menu" })
               }
               aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
@@ -137,7 +147,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
 
         {/* Mobile Drawer */}
         {isMenuOpen && (
-          <div className="lg:hidden pb-6 pt-3 bg-background text-foreground">
+          <div id="mobile-nav-drawer" className="lg:hidden pb-6 pt-3 bg-background text-foreground">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <Link

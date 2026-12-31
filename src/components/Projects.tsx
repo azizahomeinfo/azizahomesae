@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import portfolio1 from "@/assets/portfolio-1.webp";
+import portfolio19 from "@/assets/portfolio-19.webp";
 import diningNew from "@/assets/dining-new.webp";
 import portfolio18 from "@/assets/portfolio-18.webp";
-import bedroomNew from "@/assets/bedroom-new.webp";
+import portfolio20 from "@/assets/portfolio-20.webp";
 import Reveal from "@/components/Reveal";
 
 const ROOM_MEDIA = [
   {
     id: "living" as const,
-    image: portfolio1,
+    image: portfolio19,
     width: 1600,
-    height: 1280,
+    height: 1279,
     href: "/portfolio/palace-emaar-beachfront",
     colClass: "md:col-span-7",
     aspectClass: "aspect-[5/4] md:aspect-auto md:h-[500px]",
@@ -43,9 +43,9 @@ const ROOM_MEDIA = [
   },
   {
     id: "bedroom" as const,
-    image: bedroomNew,
-    width: 960,
-    height: 1280,
+    image: portfolio20,
+    width: 1290,
+    height: 895,
     href: "/portfolio/palace-emaar-beachfront",
     colClass: "md:col-span-7",
     aspectClass: "aspect-[5/4] md:aspect-auto md:h-[480px]",
@@ -77,7 +77,7 @@ const Projects = () => {
             <p className="text-base text-foreground/90 leading-relaxed max-w-[50ch]">
               {t("projects.subhead", {
                 defaultValue:
-                  "Photographed in real Dubai handovers. Every room is delivered complete with furniture, curtains, lighting, rugs and styling.",
+                  "Photographed in real Dubai handovers. We deliver every room complete with furniture, curtains, lighting, rugs and styling.",
               })}
             </p>
             <div className="flex flex-wrap gap-6">
@@ -102,7 +102,7 @@ const Projects = () => {
           </Reveal>
         </div>
 
-        {/* Asymmetric Architectural Plate Grid */}
+        {/* Asymmetric Architectural Plate Grid (4 distinct rooms, zero repetition of Hero plates) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {ROOM_MEDIA.map((item) => {
             const title = t(`projects.rooms.${item.id}.title`);

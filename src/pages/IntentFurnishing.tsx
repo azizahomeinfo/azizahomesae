@@ -334,7 +334,7 @@ const IntentFurnishing = () => {
         </section>
       </main>
 
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background border-t border-foreground/10">
         <a
           href={waLink}
           target="_blank"
@@ -348,9 +348,8 @@ const IntentFurnishing = () => {
           <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
-      <div className="md:hidden h-16" aria-hidden="true" />
 
-      <Footer />
+      <Footer hideMobileFab />
     </div>
   );
 };

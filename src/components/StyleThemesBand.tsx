@@ -52,7 +52,7 @@ const StyleThemesBand = () => {
           {/* Style rail */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             <div
-              role="tablist"
+              role="group"
               aria-label={t("styles.tablistAria", { defaultValue: "Aziza Home style themes" })}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"
             >
@@ -62,8 +62,7 @@ const StyleThemesBand = () => {
                   <button
                     key={theme.slug}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
+                    aria-pressed={selected}
                     data-style-tab={theme.slug}
                     onClick={() => setActiveSlug(theme.slug)}
                     className={`w-full text-start px-5 py-3.5 min-h-[52px] flex items-center justify-between gap-4 transition-colors ${

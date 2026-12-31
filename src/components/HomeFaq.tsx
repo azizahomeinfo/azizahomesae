@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { homeFaqs } from "@/data/homeFaqs";
-import faqPhoto from "@/assets/case-palace-emaar-beachfront-2.webp";
+import faqPhoto from "@/assets/case-palace-emaar-beachfront-3.webp";
 import Reveal from "@/components/Reveal";
 
 const HomeFaq = () => {
@@ -36,7 +36,7 @@ const HomeFaq = () => {
             <div className="hidden lg:block aspect-[5/4] overflow-hidden bg-secondary">
               <img
                 src={faqPhoto}
-                alt="Completed arched feature wall bedroom in Palace Emaar Beachfront by Aziza Home"
+                alt="Sunlit boucle lounge corner in a delivered Aziza Home Dubai apartment"
                 width={1280}
                 height={1024}
                 loading="lazy"

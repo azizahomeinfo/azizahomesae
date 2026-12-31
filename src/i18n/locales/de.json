@@ -15,10 +15,10 @@
   },
   "hero": {
     "title": "Schlüsselfertige|Interiors in Dubai.",
-    "subtitle": "Festpreis-Möblierungspakete für Wohnungen und Villen ab AED 26.000, geplant, geliefert, montiert und gestylt in 7-20 Tagen.",
+    "subtitle": "Festpreis-Möblierungspakete für Wohnungen ab AED 26.000 in 7-20 Tagen. Villen und Reihenhäuser nach Grundriss.",
     "cta": "Kostenlose Beratung",
     "titleB": "Schlüsselfertige|Interiors in Dubai.",
-    "subtitleB": "Festpreis-Möblierungspakete für Wohnungen und Villen ab AED 26.000, geplant, geliefert, montiert und gestylt in 7-20 Tagen.",
+    "subtitleB": "Festpreis-Möblierungspakete für Wohnungen ab AED 26.000 in 7-20 Tagen. Villen und Reihenhäuser nach Grundriss.",
     "ctaB": "Kostenlose Beratung",
     "caseStudyLink": "Fallstudie Emaar Beachfront",
     "plateLiving": "Palace Emaar Beachfront, Wohnen & Essen",
@@ -45,9 +45,9 @@
     "fullGalleryCta": "Gesamte Galerie",
     "rooms": {
       "living": {
-        "title": "Offenes Küsten-Wohnzimmer",
-        "room": "Wohnbereich, Palace Emaar Beachfront",
-        "description": "Cremefarbene Bouclé-Sitzmöbel, Walnuss-Tischlerarbeiten und freie Sichtachsen über Dubai Harbour."
+        "title": "Helles Wohnzimmer mit Modulsofa",
+        "room": "Realisierte Residenz in Dubai",
+        "description": "Cremefarbene Sitzlandschaft, Natursteintische und geriffelte Wandverkleidung."
       },
       "dining": {
         "title": "Skulpturaler Walnuss-Essbereich",
@@ -60,9 +60,9 @@
         "description": "Eingelassene Holzverkleidung, schwebendes Sideboard und warm integrierte Regalbeleuchtung."
       },
       "bedroom": {
-        "title": "Schlafzimmer mit Putzbogen",
-        "room": "Hauptsuite, Palace Emaar Beachfront",
-        "description": "Raumhoher Putzbogen gerahmt von Walnusspfeilern, warmen Wandleuchten und Leinenbettwäsche."
+        "title": "Schlafzimmer mit geriffelter Eiche",
+        "room": "Realisierte Residenz in Dubai",
+        "description": "Wandbreites Eichenkopfteil, warmes Licht und raumhohe Verdunklungsvorhänge."
       }
     }
   },
@@ -239,7 +239,7 @@
     }
   },
   "footer": {
-    "tagline": "Schlüsselfertige Möblierungspakete für Wohnungen und Villen in Dubai: ein fester Leistungsumfang für Design, Einkauf, Genehmigungen, Montage und Styling.",
+    "tagline": "Schlüsselfertige Wohnungspakete (AED 26.000-115.000, 7-20 Tage) und maßgeschneiderte Villenprojekte in Dubai.",
     "disambiguation": "Aziza Home ist ein unabhängiges Innenarchitektur-Studio in Dubai (gegründet 2022) und steht in keiner Verbindung zu Azizi Developments.",
     "rights": "Alle Rechte vorbehalten.",
     "quickLinks": "Schnelllinks",

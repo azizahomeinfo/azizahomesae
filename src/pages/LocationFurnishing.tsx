@@ -130,7 +130,8 @@ const LocationFurnishing = () => {
                   </Link>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Dubai-based studio · Full remote coordination for overseas owners · 7-20 days turnaround
+                  Dubai-based studio · 100% remote handover ·{" "}
+                  {page.slug === "arabian-ranches" ? "2-4 weeks phased installation" : "7-20 days turnaround"}
                 </p>
               </div>
 
@@ -147,8 +148,8 @@ const LocationFurnishing = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                    Turnkey Japandi apartment styling delivered across {page.areaName}.
+                  <figcaption className="px-4 py-3 text-sm text-foreground/75">
+                    {page.heroAlt}
                   </figcaption>
                 </figure>
               </div>
@@ -500,7 +501,7 @@ const LocationFurnishing = () => {
       </main>
 
       {/* Clean mobile WhatsApp bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background border-t border-foreground/10">
         <a
           href={waLink}
           target="_blank"
@@ -514,9 +515,8 @@ const LocationFurnishing = () => {
           <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
-      <div className="md:hidden h-16" aria-hidden="true" />
 
-      <Footer />
+      <Footer hideMobileFab />
     </div>
   );
 };

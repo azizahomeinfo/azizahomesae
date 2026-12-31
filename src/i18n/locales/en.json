@@ -15,10 +15,10 @@
   },
   "hero": {
     "title": "Turnkey Dubai|interiors.",
-    "subtitle": "Fixed-scope apartment and villa furnishing packages from AED 26,000, designed, delivered, installed and styled in 7-20 days.",
+    "subtitle": "Fixed-scope apartment furnishing packages from AED 26,000 in 7-20 days. Villas and townhouses quoted per floor plan.",
     "cta": "Free Consultation",
     "titleB": "Turnkey Dubai|interiors.",
-    "subtitleB": "Fixed-scope apartment and villa furnishing packages from AED 26,000, designed, delivered, installed and styled in 7-20 days.",
+    "subtitleB": "Fixed-scope apartment furnishing packages from AED 26,000 in 7-20 days. Villas and townhouses quoted per floor plan.",
     "ctaB": "Free Consultation",
     "caseStudyLink": "Emaar Beachfront case study",
     "plateLiving": "Palace Emaar Beachfront, Living & Dining",
@@ -45,9 +45,9 @@
     "fullGalleryCta": "Full gallery",
     "rooms": {
       "living": {
-        "title": "Open-plan coastal living",
-        "room": "Living room, Palace Emaar Beachfront",
-        "description": "Ivory boucle seating, walnut millwork and open sea sightlines across Dubai Harbour."
+        "title": "Sunlit tufted lounge & oak tables",
+        "room": "Delivered Dubai residence",
+        "description": "Modular cream seating, travertine tables and fluted architectural wall panelling."
       },
       "dining": {
         "title": "Sculptural walnut dining",
@@ -60,9 +60,9 @@
         "description": "Recessed joinery, floating timber console and warm integrated shelving lighting."
       },
       "bedroom": {
-        "title": "Arched plaster bedroom sanctuary",
-        "room": "Primary suite, Palace Emaar Beachfront",
-        "description": "Full-height curved plaster relief framed by walnut piers, warm sconces and linen bedding."
+        "title": "Fluted oak bedroom sanctuary",
+        "room": "Delivered Dubai residence",
+        "description": "Full-width fluted timber headboard, warm lantern lighting and blackout drapery."
       }
     }
   },
@@ -239,7 +239,7 @@
     }
   },
   "footer": {
-    "tagline": "Turnkey apartment and villa furnishing packages across Dubai: one fixed scope covering design, sourcing, permits, installation and styling.",
+    "tagline": "Fixed-scope apartment furnishing packages (AED 26,000-115,000, 7-20 days) and custom villa projects across Dubai.",
     "disambiguation": "Aziza Home is an independent Dubai interior design studio founded in 2022 and is not affiliated with Azizi Developments.",
     "rights": "All rights reserved.",
     "quickLinks": "Quick Links",

@@ -21,82 +21,6 @@
   size-adjust: 106%;
 }
 
-/* Editorial blog typography: readable measure, natural case, crisp hierarchy */
-.blog-content {
-  color: hsl(var(--foreground));
-  font-size: 1.0625rem;
-  line-height: 1.75;
-}
-
-.blog-content h2 {
-  font-family: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  margin-top: 3rem;
-  margin-bottom: 1.125rem;
-  color: hsl(var(--foreground));
-}
-
-.blog-content h3 {
-  font-family: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
-  font-weight: 600;
-  line-height: 1.25;
-  margin-top: 2.25rem;
-  margin-bottom: 0.875rem;
-  color: hsl(var(--foreground));
-}
-
-.blog-content h4 {
-  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  margin-top: 1.75rem;
-  margin-bottom: 0.625rem;
-  color: hsl(var(--foreground));
-}
-
-.blog-content p {
-  font-size: 1.0625rem;
-  line-height: 1.75;
-  margin-bottom: 1.375rem;
-  max-width: 66ch;
-  color: hsl(var(--foreground));
-}
-
-.blog-content ul,
-.blog-content ol {
-  margin: 1.25rem 0 1.5rem;
-  padding-inline-start: 1.5rem;
-  max-width: 66ch;
-}
-
-.blog-content li {
-  margin-bottom: 0.625rem;
-  line-height: 1.7;
-  font-size: 1.0625rem;
-  color: hsl(var(--foreground));
-}
-
-.blog-content strong {
-  font-weight: 600;
-  color: hsl(var(--foreground));
-}
-
-.blog-content a {
-  color: hsl(var(--primary));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
-}
-
-.blog-content a:hover {
-  opacity: 0.78;
-}
-
 @layer base {
   :root {
     /* Warm architectural limestone ground (low-chroma stone, not yellow cream) */
@@ -130,8 +54,8 @@
     --success: 142 45% 32%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 35 12% 82%;
-    --input: 35 12% 72%;
+    --border: 35 12% 78%;
+    --input: 34 14% 52%;
     --ring: 74 22% 21%;
 
     --radius: 0.25rem;
@@ -221,12 +145,16 @@
     text-wrap: pretty;
   }
 
-  [dir="rtl"] body,
+  [dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Montserrat", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
   [dir="rtl"] h1,
   [dir="rtl"] h2,
   [dir="rtl"] h3,
   [dir="rtl"] h4 {
-    font-family: "IBM Plex Sans Arabic", "Montserrat", system-ui, sans-serif;
+    font-family: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
     letter-spacing: 0;
   }
 }
@@ -283,6 +211,23 @@
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Preserve exact baseline contrast tokens for untouched /workspace ERP (RISK_DOT.Yellow & status pills) */
+.az-workspace-tokens {
+  --background: 30 33% 97%;
+  --foreground: 30 15% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 15% 15%;
+  --primary: 68 16% 22%;
+  --primary-foreground: 30 25% 96%;
+  --secondary: 32 18% 58%;
+  --secondary-foreground: 30 15% 15%;
+  --muted: 32 20% 92%;
+  --muted-foreground: 0 0% 40%;
+  --border: 32 20% 85%;
+  --input: 32 18% 45%;
+  --ring: 68 16% 22%;
 }
 
 /* Contract document tokens (the offline generator's names, mapped to our palette). Always light: it's a printed page. */

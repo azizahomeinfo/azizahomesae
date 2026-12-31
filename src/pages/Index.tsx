@@ -1,7 +1,7 @@
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
+import Hero, { type EstimatorKey } from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Packages from "@/components/Packages";
 import StyleThemesBand from "@/components/StyleThemesBand";
@@ -11,12 +11,13 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
-
-const ClientInfoDialog = lazy(() => import("@/components/ClientInfoDialog"));
+import type { LayoutKey } from "@/data/brand";
 
 const Index = () => {
-  const [packageClicked, setPackageClicked] = useState(false);
   const { t } = useTranslation();
+  // Synchronize the hero price ribbon and full packages matrix below (default Studio -> from AED 26,000)
+  const [heroLayout, setHeroLayout] = useState<EstimatorKey>("studio");
+  const packageLayout: LayoutKey = heroLayout === "villa" ? "3b" : heroLayout;
 
   return (
     <div className="min-h-[100svh] bg-background">
@@ -27,16 +28,11 @@ const Index = () => {
         path="/"
       />
       <StructuredData />
-      {packageClicked && (
-        <Suspense fallback={null}>
-          <ClientInfoDialog triggerOnPackageClick={packageClicked} />
-        </Suspense>
-      )}
       <Navigation />
       <main id="main-content">
-        <Hero />
+        <Hero layout={heroLayout} onLayoutChange={setHeroLayout} />
         <Projects />
-        <Packages onPackageClick={() => setPackageClicked(true)} />
+        <Packages selectedLayout={packageLayout} onLayoutChange={setHeroLayout} />
         <StyleThemesBand />
         <About />
         <HomeFaq />

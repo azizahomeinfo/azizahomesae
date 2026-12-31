@@ -155,8 +155,8 @@ const ProductDetail = () => {
         <Navigation />
         <main id="main-content" className="container mx-auto px-4 pt-28 pb-20 md:pt-32 md:pb-24">
         <div className="flex items-center justify-between mb-8">
-          <Link to="/packages" className="inline-flex items-center text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="w-4 h-4 mr-2" />
+          <Link to="/packages" className="inline-flex items-center min-h-[44px] text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="w-4 h-4 me-2 rtl:rotate-180" aria-hidden="true" />
             Back to packages
           </Link>
           <CartDrawer />
@@ -222,7 +222,7 @@ const ProductDetail = () => {
               size="lg"
               disabled={!selectedVariant?.availableForSale}
             >
-              <ShoppingCart className="w-4 h-4 mr-2" />
+              <ShoppingCart className="w-4 h-4 me-2" aria-hidden="true" />
               Add to Cart
             </Button>
           </div>

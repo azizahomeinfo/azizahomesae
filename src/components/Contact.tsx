@@ -6,10 +6,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { loadSupabase } from "@/lib/supabase-lazy";
 import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
-import { trackAbConversion } from "@/hooks/useABVariant";
 import { BRAND_CONTACT } from "@/data/brand";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type FieldErrors = Partial<Record<"name" | "email" | "phone" | "message", string>>;
 
 const validateContact = (raw: {
   name: string;
@@ -21,18 +22,28 @@ const validateContact = (raw: {
   const email = raw.email.trim();
   const phone = raw.phone.trim();
   const message = raw.message.trim();
-  if (!name) return { error: "Name is required" } as const;
-  if (name.length > 100) return { error: "Name must be less than 100 characters" } as const;
-  if (!EMAIL_RE.test(email) || email.length > 255) return { error: "Please enter a valid email address" } as const;
-  if (phone.length > 20) return { error: "Phone must be less than 20 characters" } as const;
-  if (!message) return { error: "Message is required" } as const;
-  if (message.length > 2000) return { error: "Message must be less than 2000 characters" } as const;
+  const errors: FieldErrors = {};
+
+  if (!name) errors.name = "Please enter your name.";
+  else if (name.length > 100) errors.name = "Name must be under 100 characters.";
+
+  if (!EMAIL_RE.test(email) || email.length > 255) {
+    errors.email = "Please enter a valid email address.";
+  }
+
+  if (phone.length > 20) errors.phone = "Phone number must be under 20 characters.";
+
+  if (!message) errors.message = "Please share brief details about your property.";
+  else if (message.length > 2000) errors.message = "Message must be under 2,000 characters.";
+
+  if (Object.keys(errors).length > 0) return { errors } as const;
   return { data: { name, email, phone: phone || undefined, message } } as const;
 };
 
 const Contact = () => {
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,22 +52,25 @@ const Contact = () => {
       toast.error(TRAPPED_MESSAGE);
       return;
     }
+
+    const formData = new FormData(form);
+    const checked = validateContact({
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      message: String(formData.get("message") ?? ""),
+    });
+
+    if ("errors" in checked) {
+      setFieldErrors(checked.errors);
+      toast.error(Object.values(checked.errors)[0]);
+      return;
+    }
+
+    setFieldErrors({});
     setIsSubmitting(true);
 
     try {
-      const formData = new FormData(form);
-      const checked = validateContact({
-        name: String(formData.get("name") ?? ""),
-        email: String(formData.get("email") ?? ""),
-        phone: String(formData.get("phone") ?? ""),
-        message: String(formData.get("message") ?? ""),
-      });
-
-      if ("error" in checked) {
-        toast.error(checked.error);
-        return;
-      }
-
       const validated = checked.data;
       const supabase = await loadSupabase();
       const {
@@ -72,8 +86,6 @@ const Contact = () => {
       });
 
       if (error) throw error;
-
-      void trackAbConversion("hero_headline_v1");
 
       try {
         await supabase.functions.invoke("send-form-notification", {
@@ -185,7 +197,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-7 bg-background p-6 sm:p-10">
-            <form onSubmit={handleSubmit} className="relative space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
                   <label htmlFor="home-contact-name" className="block text-sm font-medium text-foreground">
@@ -198,8 +210,16 @@ const Contact = () => {
                     placeholder={t("contact.form.namePlaceholder", { defaultValue: "Full name" })}
                     required
                     maxLength={100}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={fieldErrors.name ? "home-contact-name-error" : undefined}
+                    onChange={() => fieldErrors.name && setFieldErrors((p) => ({ ...p, name: undefined }))}
                     className="w-full h-11 rounded-none bg-background"
                   />
+                  {fieldErrors.name && (
+                    <p id="home-contact-name-error" role="alert" className="text-xs text-destructive">
+                      {fieldErrors.name}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="home-contact-email" className="block text-sm font-medium text-foreground">
@@ -214,8 +234,16 @@ const Contact = () => {
                     })}
                     required
                     maxLength={255}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "home-contact-email-error" : undefined}
+                    onChange={() => fieldErrors.email && setFieldErrors((p) => ({ ...p, email: undefined }))}
                     className="w-full h-11 rounded-none bg-background"
                   />
+                  {fieldErrors.email && (
+                    <p id="home-contact-email-error" role="alert" className="text-xs text-destructive">
+                      {fieldErrors.email}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -234,8 +262,16 @@ const Contact = () => {
                     defaultValue: "+971 50 000 0000",
                   })}
                   maxLength={20}
-                  className="w-full h-11 rounded-none bg-background text-start"
+                  aria-invalid={Boolean(fieldErrors.phone)}
+                  aria-describedby={fieldErrors.phone ? "home-contact-phone-error" : undefined}
+                  onChange={() => fieldErrors.phone && setFieldErrors((p) => ({ ...p, phone: undefined }))}
+                  className="w-full h-11 rounded-none bg-background rtl:text-right"
                 />
+                {fieldErrors.phone && (
+                  <p id="home-contact-phone-error" role="alert" className="text-xs text-destructive">
+                    {fieldErrors.phone}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -251,8 +287,16 @@ const Contact = () => {
                   })}
                   required
                   maxLength={2000}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={fieldErrors.message ? "home-contact-message-error" : undefined}
+                  onChange={() => fieldErrors.message && setFieldErrors((p) => ({ ...p, message: undefined }))}
                   className="w-full min-h-[140px] rounded-none bg-background"
                 />
+                {fieldErrors.message && (
+                  <p id="home-contact-message-error" role="alert" className="text-xs text-destructive">
+                    {fieldErrors.message}
+                  </p>
+                )}
               </div>
 
               <button

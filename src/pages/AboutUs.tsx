@@ -85,10 +85,10 @@ const AboutUs = () => {
                   Veronica Xu founded Aziza Home in Dubai in 2022 to solve a recurring frustration for property owners: furnishing a newly handed-over Dubai apartment typically meant weeks of showroom trips, missed deliveries, tower permit rejections and mismatched furniture.
                 </p>
                 <p>
-                  Her design language merges Japanese wabi-sabi calm with functional Scandinavian craft. Rather than treating every apartment as an open-ended consulting project, Veronica built fixed-scope packages with clear layout pricing so investors, landlords and relocating families know what they are getting before work begins.
+                  Her design language merges Japanese wabi-sabi calm with functional Scandinavian craft. Veronica built fixed-scope apartment packages with clear layout pricing so investors, landlords and relocating families know what they are getting before work begins.
                 </p>
                 <p>
-                  Today the studio delivers apartments and villas across Dubai Marina, Downtown, Emaar Beachfront, Business Bay, Palm Jumeirah, JVC and Dubai Hills in 7-20 days from confirmation and building access.
+                  Today the studio delivers apartments in 7-20 days and phased villa installations across Dubai Marina, Downtown, Emaar Beachfront, Business Bay, Palm Jumeirah, JVC and Dubai Hills.
                 </p>
               </div>
             </Reveal>

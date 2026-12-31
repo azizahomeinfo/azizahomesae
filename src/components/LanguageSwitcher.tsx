@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Globe } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ensureLanguageLoaded } from "@/i18n/config";
 
@@ -15,10 +16,18 @@ const SUPPORTED_LANGUAGES = [
 
 const VALID_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
 
-const applyDocumentLanguage = (lng: string) => {
+let initialSyncDone = false;
+
+const applyDocumentLanguage = (lng: string, pathname: string) => {
   if (typeof document === "undefined") return;
-  document.documentElement.dir = lng === "ar" ? "rtl" : "ltr";
-  document.documentElement.lang = lng;
+  const isHome = pathname === "/" || pathname === "";
+  if (isHome) {
+    document.documentElement.dir = lng === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lng;
+  } else {
+    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "en";
+  }
 };
 
 interface LanguageSwitcherProps {
@@ -27,13 +36,16 @@ interface LanguageSwitcherProps {
 
 export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) => {
   const { i18n } = useTranslation();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  // Sync ?lang=xx or previously saved language strictly after hydration (keeps SSR markup exact)
+  // Sync ?lang=xx or previously saved language strictly once after hydration (keeps SSR markup exact)
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    let cancelled = false;
+    if (typeof window === "undefined" || initialSyncDone) return;
+    initialSyncDone = true;
     const paramLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
     const storedLang = (() => {
       try {
@@ -51,28 +63,32 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
 
     if (target && target !== i18n.language) {
       void ensureLanguageLoaded(target).then(() => {
-        if (cancelled) return;
         void i18n.changeLanguage(target);
-        applyDocumentLanguage(target);
+        applyDocumentLanguage(target, window.location.pathname);
       });
     } else {
-      applyDocumentLanguage(i18n.language || "en");
+      applyDocumentLanguage(i18n.language || "en", window.location.pathname);
     }
-
-    return () => {
-      cancelled = true;
-    };
   }, [i18n]);
 
   useEffect(() => {
     if (!open) return;
+    const activeIdx = Math.max(
+      0,
+      SUPPORTED_LANGUAGES.findIndex((l) => l.code === i18n.language)
+    );
+    itemRefs.current[activeIdx]?.focus();
+
     const onPointerDown = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -80,17 +96,38 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, i18n.language]);
 
-  const changeLanguage = async (lng: string) => {
+  const changeLanguage = async (lng: string, restoreFocus = false) => {
     setOpen(false);
     await ensureLanguageLoaded(lng);
     await i18n.changeLanguage(lng);
-    applyDocumentLanguage(lng);
+    applyDocumentLanguage(lng, pathname);
     try {
       window.localStorage.setItem("aziza_lang", lng);
     } catch {
       // ignore storage restrictions
+    }
+    if (restoreFocus) triggerRef.current?.focus();
+  };
+
+  const onMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const count = SUPPORTED_LANGUAGES.length;
+    const currentIdx = itemRefs.current.findIndex((el) => el === document.activeElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      itemRefs.current[(currentIdx + 1) % count]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      itemRefs.current[(currentIdx - 1 + count) % count]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      itemRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      itemRefs.current[count - 1]?.focus();
+    } else if (e.key === "Tab") {
+      setOpen(false);
     }
   };
 
@@ -100,8 +137,15 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
         data-lang-switcher="true"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -120,18 +164,23 @@ export const LanguageSwitcher = ({ inverted = false }: LanguageSwitcherProps) =>
         <div
           role="menu"
           aria-label="Select language"
+          onKeyDown={onMenuKeyDown}
           className="absolute end-0 top-full mt-1 z-50 min-w-[156px] bg-background border border-foreground/15 py-1 shadow-md"
         >
-          {SUPPORTED_LANGUAGES.map((lang) => {
+          {SUPPORTED_LANGUAGES.map((lang, index) => {
             const active = i18n.language === lang.code;
             return (
               <button
                 key={lang.code}
+                ref={(el) => {
+                  itemRefs.current[index] = el;
+                }}
                 type="button"
                 role="menuitem"
-                onClick={() => void changeLanguage(lang.code)}
+                tabIndex={-1}
+                onClick={(e) => void changeLanguage(lang.code, e.detail === 0)}
                 data-lang-option={lang.code}
-                className={`w-full flex items-center text-start px-3.5 py-2.5 min-h-[40px] text-sm transition-colors ${
+                className={`w-full flex items-center text-start px-3.5 py-2.5 min-h-[40px] text-sm transition-colors focus-visible:bg-secondary focus-visible:outline-none ${
                   active
                     ? "bg-secondary font-semibold text-foreground"
                     : "text-foreground hover:bg-secondary/60"

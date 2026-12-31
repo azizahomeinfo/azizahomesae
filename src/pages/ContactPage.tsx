@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SpamTrap, { isTrapped, TRAPPED_MESSAGE } from "@/components/SpamTrap";
 import { loadSupabase } from "@/lib/supabase-lazy";
-import { trackAbConversion } from "@/hooks/useABVariant";
 import { BRAND_CONTACT } from "@/data/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -87,8 +86,6 @@ const ContactPage = () => {
       });
       if (error) throw error;
 
-      void trackAbConversion("hero_headline_v1");
-
       try {
         await supabase.functions.invoke("send-form-notification", {
           body: {
@@ -158,7 +155,7 @@ const ContactPage = () => {
                     <Phone className="w-5 h-5 text-primary shrink-0 mt-1" aria-hidden="true" />
                     <div>
                       <span className="block text-sm font-semibold text-foreground">WhatsApp &amp; phone</span>
-                      <a href={BRAND_CONTACT.phoneHref} className="underline underline-offset-4 hover:text-primary">
+                      <a href={BRAND_CONTACT.phoneHref} dir="ltr" className="inline-flex items-center min-h-[44px] underline underline-offset-4 hover:text-primary">
                         {BRAND_CONTACT.phoneDisplay}
                       </a>
                     </div>
@@ -167,7 +164,7 @@ const ContactPage = () => {
                     <Mail className="w-5 h-5 text-primary shrink-0 mt-1" aria-hidden="true" />
                     <div>
                       <span className="block text-sm font-semibold text-foreground">Email</span>
-                      <a href={BRAND_CONTACT.emailHref} className="underline underline-offset-4 hover:text-primary">
+                      <a href={BRAND_CONTACT.emailHref} dir="ltr" className="inline-flex items-center min-h-[44px] underline underline-offset-4 hover:text-primary">
                         {BRAND_CONTACT.email}
                       </a>
                     </div>
@@ -283,9 +280,10 @@ const ContactPage = () => {
                     id="contact-page-phone"
                     name="phone"
                     type="tel"
+                    dir="ltr"
                     maxLength={20}
                     placeholder="+971 50 000 0000"
-                    className="h-11 rounded-none bg-background"
+                    className="h-11 rounded-none bg-background rtl:text-right"
                   />
                 </div>
 

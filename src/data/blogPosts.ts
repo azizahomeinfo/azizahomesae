@@ -1,7 +1,7 @@
 import casePalace1 from "@/assets/case-palace-emaar-beachfront-1.webp";
 import casePalace2 from "@/assets/case-palace-emaar-beachfront-2.webp";
 import casePalace3 from "@/assets/case-palace-emaar-beachfront-3.webp";
-import casePalace5 from "@/assets/case-palace-emaar-beachfront-5.webp";
+import portfolio1 from "@/assets/portfolio-1.webp";
 import portfolio15 from "@/assets/portfolio-15.webp";
 import portfolio19 from "@/assets/portfolio-19.webp";
 import portfolio20 from "@/assets/portfolio-20.webp";
@@ -20,6 +20,7 @@ export interface BlogBenchmark {
   beforeValue: string;
   afterLabel: string;
   afterValue: string;
+  delta?: string;
   note: string;
 }
 
@@ -52,6 +53,7 @@ export interface BlogSection {
 export interface BlogArticle {
   slug: string;
   title: string;
+  seoTitle?: string;
   shortTitle: string;
   excerpt: string;
   description: string;
@@ -77,6 +79,7 @@ export const BLOG_POSTS: BlogArticle[] = [
   {
     slug: "cost-to-furnish-apartment-dubai",
     title: "How Much Does It Cost to Furnish an Apartment in Dubai? (2026 Price Guide)",
+    seoTitle: "Cost to Furnish an Apartment in Dubai (2026 Price Guide)",
     shortTitle: "Cost to Furnish an Apartment in Dubai (2026)",
     excerpt:
       "Real numbers for studios to 3-bedroom apartments: package prices from AED 26,000, what each tier covers, hidden DIY costs and how to budget by rental strategy.",
@@ -240,17 +243,15 @@ export const BLOG_POSTS: BlogArticle[] = [
       "How turnkey furnishing affects annual rents in Downtown Dubai towers including Act One | Act Two, Forte Tower, Burj Crown, Burj Royale and Grande Signature Residence.",
     description:
       "How furnishing affects rental returns in Downtown Dubai: furnished vs unfurnished rents, package costs by layout, and simple payback maths for investors.",
-    image: casePalace5,
-    imageWidth: 1280,
-    imageHeight: 1024,
-    imageAlt: "Furnished Dubai apartment living room with sculpted plaster media wall, floating walnut credenza and olive armchair",
+    image: portfolio1,
+    imageWidth: 1600,
+    imageHeight: 1280,
+    imageAlt: "Sunlit open-plan Dubai apartment living and dining room with ivory seating and walnut joinery",
     imageCaption: "Calm architectural styling built for long-term executive tenants in prime Dubai towers.",
     ogImage: "https://www.azizahomes.com/blog-rental-roi-downtown.jpg",
     date: "November 14, 2025",
     readTime: "9 min read",
     category: "Investment Guide",
-    leadNote:
-      "Built for landlords in Grande Signature Residence, Forte Tower, Act One | Act Two Towers, Burj Crown and Burj Royale.",
     whatsappMessage: "Hi Aziza Home, I own an apartment in Downtown Dubai and would like a furnishing quote for annual rental.",
     sections: [
       {
@@ -281,6 +282,7 @@ export const BLOG_POSTS: BlogArticle[] = [
             beforeValue: "AED 180,000-200,000/yr",
             afterLabel: "Furnished benchmark",
             afterValue: "AED 250,000/yr",
+            delta: "+25-39%",
             note: "Stronger positioning with corporate tenants and faster absorption.",
           },
           {
@@ -290,6 +292,7 @@ export const BLOG_POSTS: BlogArticle[] = [
             beforeValue: "AED 75,000-80,000/yr",
             afterLabel: "Furnished benchmark",
             afterValue: "AED 105,000-115,000/yr",
+            delta: "+35-44%",
             note: "Reduced vacancy between developer handover and first lease.",
           },
         ],
@@ -433,6 +436,7 @@ export const BLOG_POSTS: BlogArticle[] = [
   {
     slug: "jvc-family-rental-furnishing-roi-guide",
     title: "JVC Family Rental Furnishing: Maximize Your ROI with Long-Term Tenants",
+    seoTitle: "JVC Family Rental Furnishing ROI Guide",
     shortTitle: "JVC Family Rental Furnishing Guide",
     excerpt:
       "Attract longer-staying family tenants in Jumeirah Village Circle with durable, child-safe layouts, smart storage and fixed-price furnishing packages.",

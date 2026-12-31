@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Play, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import walkthroughPoster from "@/assets/case-palace-emaar-beachfront-5.webp";
+import walkthroughPoster from "@/assets/portfolio-15.webp";
 import { BRAND_CONTACT } from "@/data/brand";
 import Reveal from "@/components/Reveal";
 
@@ -84,9 +84,9 @@ const About = () => {
                 >
                   <img
                     src={walkthroughPoster}
-                    alt="Completed floating walnut media wall and living room walkthrough by Aziza Home"
-                    width={1280}
-                    height={1024}
+                    alt="Sunlit waterfront bedroom suite delivered by Aziza Home in Dubai"
+                    width={1600}
+                    height={1142}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -114,15 +114,15 @@ const About = () => {
           </Reveal>
         </div>
 
-        {/* Verified factual architectural ledger (unboxed editorial columns) */}
+        {/* Verified factual architectural ledger (semantic dt=label, dd=value via flex-col-reverse) */}
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-4">
           {FACT_KEYS.map((key, idx) => (
-            <Reveal key={key} delay={idx * 60} className="space-y-2">
-              <dt className="text-4xl md:text-5xl font-heading font-semibold text-primary tabular-nums lining-nums leading-none">
-                {t(`about.facts.${key}.value`)}
-              </dt>
-              <dd className="text-sm text-foreground/90 leading-relaxed max-w-[26ch]">
+            <Reveal key={key} delay={idx * 60} className="flex flex-col-reverse gap-2">
+              <dt className="text-sm text-foreground/90 leading-relaxed max-w-[26ch]">
                 {t(`about.facts.${key}.label`)}
+              </dt>
+              <dd className="text-4xl md:text-5xl font-heading font-semibold text-primary tabular-nums lining-nums leading-none">
+                {t(`about.facts.${key}.value`)}
               </dd>
             </Reveal>
           ))}

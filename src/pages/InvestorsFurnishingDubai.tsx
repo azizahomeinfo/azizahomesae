@@ -27,7 +27,7 @@ import g6 from "@/assets/portfolio-18.webp";
 const PATH = "/investors-furnishing-dubai";
 const TITLE = "Dubai Apartment Furnishing Packages for Investors | Aziza Home";
 const DESCRIPTION =
-  "Turnkey apartment furnishing packages in Dubai for investors, landlords and holiday-home owners. Design, sourcing, tower permits, installation and styling from AED 26,000.";
+  "Turnkey apartment furnishing packages in Dubai for investors and landlords: design, sourcing, tower permits, installation and styling from AED 26,000.";
 const KEYWORDS =
   "dubai apartment furnishing packages, apartment furnishing dubai, investor furnishing dubai, rental-ready apartment dubai, holiday home furnishing dubai, airbnb furnishing dubai, turnkey furnishing dubai, furniture packages dubai";
 
@@ -37,7 +37,7 @@ const PORTFOLIO_PLATES = [
   { src: g1, width: 1600, height: 1280, label: "Palace Emaar Beachfront, 2BR" },
   { src: g2, width: 1290, height: 895, label: "JVC 1BR rental-ready setup" },
   { src: g3, width: 998, height: 1280, label: "Business Bay investor apartment" },
-  { src: g4, width: 1600, height: 1067, label: "Dubai Marina rental suite" },
+  { src: g4, width: 1290, height: 895, label: "Fluted oak rental bedroom" },
   { src: g5, width: 1600, height: 1142, label: "Dubai Harbour holiday suite" },
   { src: g6, width: 1280, height: 1920, label: "Feature media wall installation" },
 ];
@@ -204,9 +204,9 @@ const InvestorsFurnishingDubai = () => {
                 <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                   <img
                     src={hero}
-                    alt="Turnkey furnished Dubai investment apartment with skyline view"
-                    width={1920}
-                    height={1080}
+                    alt="Turnkey furnished Dubai investment apartment with sunlit terrace"
+                    width={1600}
+                    height={1279}
                     decoding="async"
                     {...highPriorityImgProps}
                     className="w-full h-full object-cover"
@@ -449,7 +449,7 @@ const InvestorsFurnishingDubai = () => {
         </section>
       </main>
 
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background border-t border-foreground/10">
         <a
           href={WA_LINK}
           target="_blank"
@@ -463,9 +463,8 @@ const InvestorsFurnishingDubai = () => {
           <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
-      <div className="md:hidden h-16" aria-hidden="true" />
 
-      <Footer />
+      <Footer hideMobileFab />
     </div>
   );
 };

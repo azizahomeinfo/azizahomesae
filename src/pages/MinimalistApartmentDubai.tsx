@@ -216,8 +216,8 @@ const MinimalistApartmentDubai = () => {
                 <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                   <img
                     src={hero}
-                    alt="Minimalist Dubai apartment living space with skyline view"
-                    width={1600}
+                    alt="Minimalist Dubai apartment living space with boucle seating and fluted wall"
+                    width={1280}
                     height={1024}
                     decoding="async"
                     {...highPriorityImgProps}
@@ -236,7 +236,7 @@ const MinimalistApartmentDubai = () => {
               <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
                 Three minimalist furnishing tiers
               </h2>
-              <Link to="/packages" className="text-sm font-medium text-primary underline underline-offset-4">
+              <Link to="/packages" className="inline-flex items-center min-h-[44px] text-sm font-medium text-primary underline underline-offset-4">
                 See full AED pricing matrix
               </Link>
             </div>
@@ -350,7 +350,7 @@ const MinimalistApartmentDubai = () => {
                 <label htmlFor="min-phone" className="block text-sm font-medium text-foreground">
                   WhatsApp or phone (optional)
                 </label>
-                <Input id="min-phone" name="phone" type="tel" maxLength={20} placeholder="+971 50 000 0000" className="h-11 rounded-none bg-background" />
+                <Input id="min-phone" name="phone" type="tel" dir="ltr" maxLength={20} placeholder="+971 50 000 0000" className="h-11 rounded-none bg-background rtl:text-right" />
               </div>
               <div className="space-y-1.5">
                 <label htmlFor="min-msg" className="block text-sm font-medium text-foreground">

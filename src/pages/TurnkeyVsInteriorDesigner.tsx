@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import { LAYOUTS, PACKAGE_TIERS } from "@/data/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
+import studioPlate from "@/assets/case-palace-emaar-beachfront-3.webp";
 
 const PATH = "/turnkey-vs-interior-designer-dubai";
 const UPDATED = "December 9, 2026";
@@ -149,7 +150,9 @@ const TurnkeyVsInteriorDesigner = () => {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "Turnkey furnishing package vs interior designer vs DIY in Dubai (2026)",
+    image: "https://www.azizahomes.com/og-image.jpg",
     description: DESCRIPTION,
+    datePublished: "2026-07-01",
     dateModified: UPDATED_ISO,
     author: { "@type": "Organization", name: "Aziza Home", url: "https://www.azizahomes.com" },
     publisher: { "@type": "Organization", name: "Aziza Home", url: "https://www.azizahomes.com" },
@@ -157,8 +160,8 @@ const TurnkeyVsInteriorDesigner = () => {
     citation: Object.values(SOURCES).map((s) => s.url),
   };
 
-  const maxK = 80;
-  const xPos = (k: number) => 170 + (k / maxK) * 410;
+  const maxK = 90;
+  const xPos = (k: number) => 158 + (k / maxK) * 410;
 
   return (
     <div className="min-h-[100svh] bg-background">
@@ -175,11 +178,20 @@ const TurnkeyVsInteriorDesigner = () => {
           <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
             <BreadcrumbNav items={[{ label: "Turnkey vs Interior Designer" }]} />
 
-            <header className="space-y-4 pt-2 mb-10">
+            <header className="space-y-4 pt-2 mb-8">
               <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-heading font-semibold text-foreground leading-[1.02] tracking-[-0.02em]">
                 Turnkey furnishing package vs interior designer vs DIY in Dubai (2026)
               </h1>
-              <p className="text-sm text-muted-foreground">Updated {UPDATED}</p>
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-b border-foreground/15 pb-4">
+                <p className="text-sm text-muted-foreground">Updated {UPDATED}</p>
+                <nav aria-label="Jump to section" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  <a href="#compare-four-heading" className="text-foreground/80 hover:text-primary underline underline-offset-4">Comparison</a>
+                  <a href="#spectrum-heading" className="text-foreground/80 hover:text-primary underline underline-offset-4">Market band</a>
+                  <a href="#aziza-matrix-heading" className="text-foreground/80 hover:text-primary underline underline-offset-4">Pricing</a>
+                  <a href="#verdict-heading" className="text-foreground/80 hover:text-primary underline underline-offset-4">Verdict</a>
+                  <a href="#faq-heading" className="text-foreground/80 hover:text-primary underline underline-offset-4">FAQ</a>
+                </nav>
+              </div>
             </header>
 
             <div className="space-y-4 text-base md:text-lg text-foreground/90 leading-relaxed max-w-[66ch] mb-12">
@@ -267,7 +279,7 @@ const TurnkeyVsInteriorDesigner = () => {
 
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="1-bedroom furnishing cost spectrum chart">
                 <svg
-                  viewBox="0 0 880 248"
+                  viewBox="0 0 900 248"
                   className="w-full min-w-[600px] h-auto"
                   role="img"
                   aria-label="Horizontal range chart showing 1-bedroom Dubai furnishing costs: Budget turnkey AED 7.5k to 12.5k, Mid-range AED 12.5k to 30k, DIY retail AED 15k to 35k, Premium market AED 30k to 54k+, and Aziza Home Essential to Luxury AED 34.5k to 76k."
@@ -282,8 +294,8 @@ const TurnkeyVsInteriorDesigner = () => {
                           x={x}
                           y={230}
                           textAnchor="middle"
-                          fill="#57524c"
-                          fontSize="11"
+                          fill="#4e4943"
+                          fontSize="12"
                           fontFamily="Montserrat, system-ui, sans-serif"
                         >
                           {tick === 0 ? "0" : `${tick}k`}
@@ -291,7 +303,7 @@ const TurnkeyVsInteriorDesigner = () => {
                       </g>
                     );
                   })}
-                  <line x1={xPos(7.5)} y1={208} x2={xPos(76)} y2={208} stroke="#57524c" strokeWidth={1} />
+                  <line x1={xPos(7.5)} y1={208} x2={xPos(76)} y2={208} stroke="#4e4943" strokeWidth={1} />
 
                   {COST_BANDS.map((band, idx) => {
                     const y = 34 + idx * 36;
@@ -301,7 +313,7 @@ const TurnkeyVsInteriorDesigner = () => {
                     return (
                       <g key={band.label}>
                         <text
-                          x={156}
+                          x={144}
                           y={y + 4}
                           textAnchor="end"
                           fill={band.highlight ? "#1e1c1a" : "#4e4943"}
@@ -321,7 +333,7 @@ const TurnkeyVsInteriorDesigner = () => {
                         <text
                           x={x2 + 12}
                           y={y + 4}
-                          fill={band.highlight ? "#384129" : "#57524c"}
+                          fill={band.highlight ? "#384129" : "#4e4943"}
                           fontWeight={band.highlight ? "600" : "400"}
                           fontSize="12.5"
                           fontFamily="Georgia, serif"
@@ -393,19 +405,32 @@ const TurnkeyVsInteriorDesigner = () => {
               </div>
             </section>
 
-            {/* Founder Pull-Quote */}
-            <blockquote className="bg-secondary p-6 sm:p-8 mb-14 space-y-3 max-w-[66ch]">
-              <p className="text-xl sm:text-2xl font-heading text-foreground leading-snug">
-                "Most of our clients have never stood in the apartment. The package exists so they can approve one price and one design and get the keys back photo-ready."
-              </p>
-              <footer className="text-sm text-muted-foreground">
-                Veronica Xu, founder, Aziza Home
-              </footer>
-            </blockquote>
+            {/* Founder Pull-Quote paired with real studio photography */}
+            <div className="mb-14 grid md:grid-cols-12 gap-6 items-stretch">
+              <figure className="md:col-span-5 bg-secondary overflow-hidden">
+                <img
+                  src={studioPlate}
+                  alt="Delivered Aziza Home boucle lounge with walnut joinery in Dubai"
+                  width={1280}
+                  height={1024}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full min-h-[220px] object-cover"
+                />
+              </figure>
+              <blockquote className="md:col-span-7 bg-secondary p-6 sm:p-8 flex flex-col justify-center space-y-3">
+                <p className="text-xl sm:text-2xl font-heading text-foreground leading-snug">
+                  "Most of our clients have never stood in the apartment. The package exists so they can approve one price and one design and get the keys back photo-ready."
+                </p>
+                <footer className="text-sm font-medium text-foreground/75">
+                  Veronica Xu, founder, Aziza Home
+                </footer>
+              </blockquote>
+            </div>
 
             {/* Decision Summary */}
             <section className="mb-14 max-w-[66ch] space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-foreground">
+              <h2 id="verdict-heading" className="text-2xl sm:text-3xl font-heading font-semibold text-foreground scroll-mt-24">
                 Which option fits your situation?
               </h2>
               <ul className="space-y-3 text-base md:text-lg text-foreground/90">
@@ -426,7 +451,7 @@ const TurnkeyVsInteriorDesigner = () => {
 
             {/* FAQ */}
             <section className="mb-14">
-              <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-foreground mb-5">
+              <h2 id="faq-heading" className="text-2xl sm:text-3xl font-heading font-semibold text-foreground mb-5 scroll-mt-24">
                 Common questions
               </h2>
               <Accordion type="single" collapsible className="w-full space-y-3">

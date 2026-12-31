@@ -15,10 +15,10 @@
   },
   "hero": {
     "title": "Intérieurs clés en main|à Dubaï.",
-    "subtitle": "Forfaits d'ameublement à prix fixe pour appartements et villas dès 26 000 AED : conception, livraison, installation et mise en scène en 7 à 20 jours.",
+    "subtitle": "Forfaits d'ameublement à prix fixe pour appartements dès 26 000 AED en 7 à 20 jours. Villas et townhouses sur devis.",
     "cta": "Consultation gratuite",
     "titleB": "Intérieurs clés en main|à Dubaï.",
-    "subtitleB": "Forfaits d'ameublement à prix fixe pour appartements et villas dès 26 000 AED : conception, livraison, installation et mise en scène en 7 à 20 jours.",
+    "subtitleB": "Forfaits d'ameublement à prix fixe pour appartements dès 26 000 AED en 7 à 20 jours. Villas et townhouses sur devis.",
     "ctaB": "Consultation gratuite",
     "caseStudyLink": "Étude de cas Emaar Beachfront",
     "plateLiving": "Palace Emaar Beachfront, Salon & Salle à manger",
@@ -45,9 +45,9 @@
     "fullGalleryCta": "Galerie complète",
     "rooms": {
       "living": {
-        "title": "Salon côtier décloisonné",
-        "room": "Salon, Palace Emaar Beachfront",
-        "description": "Assises en bouclette ivoire, menuiserie en noyer et perspective dégagée sur Dubai Harbour."
+        "title": "Salon lumineux au canapé modulaire",
+        "room": "Résidence livrée à Dubaï",
+        "description": "Assises crème généreuses, tables en pierre naturelle et murs cannelés."
       },
       "dining": {
         "title": "Salle à manger sculpturale en noyer",
@@ -60,9 +60,9 @@
         "description": "Menuiserie encastrée, console bois suspendue et éclairage chaud intégré aux niches."
       },
       "bedroom": {
-        "title": "Chambre sanctuaire à arche plâtrée",
-        "room": "Suite parentale, Palace Emaar Beachfront",
-        "description": "Arche murale toute hauteur encadrée de noyer, appliques douces et linge en lin naturel."
+        "title": "Chambre apaisante en chêne cannelé",
+        "room": "Résidence livrée à Dubaï",
+        "description": "Tête de lit en bois cannelé, luminaire papier chaleureux et rideaux occultants."
       }
     }
   },
@@ -239,7 +239,7 @@
     }
   },
   "footer": {
-    "tagline": "Forfaits d'ameublement clés en main pour appartements et villas à Dubaï : un cadre fixe couvrant design, sourcing, permis, pose et stylisme.",
+    "tagline": "Forfaits clés en main pour appartements (26 000 à 115 000 AED, 7-20 jours) et projets villas sur mesure à Dubaï.",
     "disambiguation": "Aziza Home est un studio indépendant fondé à Dubaï en 2022, sans affiliation avec Azizi Developments.",
     "rights": "Tous droits réservés.",
     "quickLinks": "Liens rapides",

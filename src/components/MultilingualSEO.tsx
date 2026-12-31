@@ -29,7 +29,9 @@ export const MultilingualSEO = ({
   image = "https://www.azizahomes.com/og-image.jpg"
 }: MultilingualSEOProps) => {
   const { i18n } = useTranslation();
-  const currentLang = i18n.language || 'en';
+  const isHome = path === "/";
+  const currentLang = isHome ? i18n.language || "en" : "en";
+  const dir = isHome && currentLang === "ar" ? "rtl" : "ltr";
   const ogLocale = OG_LOCALES[currentLang] || OG_LOCALES.en;
   const baseUrl = "https://www.azizahomes.com";
   const fullUrl = `${baseUrl}${path}`;
@@ -37,7 +39,7 @@ export const MultilingualSEO = ({
   return (
     <Helmet>
       {/* Basic Meta Tags */}
-      <html lang={currentLang} />
+      <html lang={currentLang} dir={dir} />
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}

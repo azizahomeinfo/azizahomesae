@@ -1,23 +1,25 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useABVariant } from "@/hooks/useABVariant";
-import { LAYOUTS, PACKAGE_TIERS, formatAed, type LayoutKey } from "@/data/brand";
+import { PACKAGE_TIERS, formatAed, type LayoutKey } from "@/data/brand";
 import { highPriorityImgProps, whatsappUrl } from "@/lib/whatsapp";
 import plateWide from "@/assets/case-palace-emaar-beachfront-1.webp";
 import plateTall from "@/assets/case-palace-emaar-beachfront-2.webp";
 
-type EstimatorKey = LayoutKey | "villa";
+export type EstimatorKey = LayoutKey | "villa";
 
-const Hero = () => {
-  const { t } = useTranslation();
-  const { variant, ready, trackClick } = useABVariant("hero_headline_v1");
-  // Default to Studio so the advertised "from AED 26,000" matches the active pricing bar 1:1
-  const [layout, setLayout] = useState<EstimatorKey>("studio");
+interface HeroProps {
+  layout: EstimatorKey;
+  onLayoutChange: (next: EstimatorKey) => void;
+}
+
+const formatLocalizedPrice = (amount: number, lang: string): string =>
+  lang === "ar" ? `${amount.toLocaleString("en-US")} د.إ` : formatAed(amount);
+
+const Hero = ({ layout, onLayoutChange }: HeroProps) => {
+  const { t, i18n } = useTranslation();
 
   const scrollToContact = () => {
-    trackClick();
     if (typeof window === "undefined") return;
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -37,20 +39,16 @@ const Hero = () => {
   };
 
   const activeLayoutLabel =
-    LAYOUTS.find((l) => l.key === layout)?.label ??
+    layoutTabs.find((l) => l.key === layout)?.label ??
     t("hero.layoutVilla", { defaultValue: "Villa" });
 
   return (
-    <section
-      id="hero"
-      data-ab-variant={ready ? variant : undefined}
-      className="pt-[72px] bg-background"
-    >
-      <div className="mx-auto max-w-[1376px] px-5 sm:px-8 pt-6 pb-10 lg:pt-9 lg:pb-12 space-y-6 lg:space-y-7">
+    <section id="hero" className="pt-[72px] bg-background">
+      <div className="mx-auto max-w-[1376px] px-5 sm:px-8 pt-6 pb-10 lg:pt-9 lg:pb-12 space-y-5 lg:space-y-7">
         {/* Top Editorial Masthead Row */}
-        <div className="grid lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-10 items-start lg:items-end">
           <div className="lg:col-span-7">
-            <h1 className="text-[2.65rem] sm:text-6xl lg:text-[4.65rem] font-heading font-semibold text-foreground leading-[0.96] tracking-[-0.025em]">
+            <h1 className="text-[2.65rem] sm:text-6xl lg:text-[4.65rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
               {t("hero.title")
                 .split("|")
                 .map((line, i) => (
@@ -62,10 +60,10 @@ const Hero = () => {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-base sm:text-lg text-foreground/90 leading-relaxed max-w-[44ch]">
+            <p className="text-base sm:text-lg text-foreground/90 leading-relaxed max-w-[46ch]">
               {t("hero.subtitle")}
             </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
               <button
                 type="button"
                 onClick={scrollToContact}
@@ -76,7 +74,7 @@ const Hero = () => {
               </button>
               <Link
                 to="/portfolio/palace-emaar-beachfront"
-                className="inline-flex items-center justify-center sm:justify-start min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary whitespace-nowrap"
+                className="inline-flex items-center justify-start min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary whitespace-nowrap"
               >
                 {t("hero.caseStudyLink", { defaultValue: "Emaar Beachfront case study" })}
               </Link>
@@ -90,7 +88,9 @@ const Hero = () => {
             <div className="relative overflow-hidden aspect-[16/10] md:aspect-auto md:h-[400px] lg:h-[430px]">
               <img
                 src={plateWide}
-                alt="Open-plan living and dining room at Palace Emaar Beachfront by Aziza Home"
+                alt={t("hero.plateLiving", {
+                  defaultValue: "Palace Emaar Beachfront, Living & Dining",
+                })}
                 width={1280}
                 height={1024}
                 decoding="async"
@@ -102,7 +102,7 @@ const Hero = () => {
               <span className="font-medium">
                 {t("hero.plateLiving", { defaultValue: "Palace Emaar Beachfront, Living & Dining" })}
               </span>
-              <span className="text-muted-foreground">
+              <span className="text-foreground/75">
                 {t("hero.plateLivingMeta", { defaultValue: "Luxury tier, 15-day handover" })}
               </span>
             </figcaption>
@@ -112,7 +112,9 @@ const Hero = () => {
             <div className="relative overflow-hidden aspect-[4/3] md:aspect-auto md:h-[400px] lg:h-[430px]">
               <img
                 src={plateTall}
-                alt="Arched plaster bedroom suite with walnut joinery by Aziza Home"
+                alt={t("hero.plateSuite", {
+                  defaultValue: "Primary Suite, arched feature wall",
+                })}
                 width={1280}
                 height={1024}
                 decoding="async"
@@ -127,12 +129,12 @@ const Hero = () => {
           </figure>
         </div>
 
-        {/* Live Instant Starting-Price Estimator Strip (100% localized & RTL bidi-safe) */}
+        {/* Live Instant Starting-Price Estimator Strip (synced with Packages section, bidi-safe) */}
         <div className="bg-secondary p-5 sm:px-6 sm:py-5 grid lg:grid-cols-12 gap-5 lg:gap-6 items-center">
           <div className="lg:col-span-5 space-y-2.5">
             <p className="text-sm font-medium text-foreground">
               {t("hero.estimatorLabel", {
-                defaultValue: "Starting package price by layout (excl. 5% VAT & appliances)",
+                defaultValue: "Starting apartment package price (excl. 5% VAT & appliances)",
               })}
             </p>
             <div
@@ -148,11 +150,11 @@ const Hero = () => {
                     type="button"
                     data-hero-interactive={item.key}
                     aria-pressed={selected}
-                    onClick={() => setLayout(item.key)}
-                    className={`min-h-[44px] min-w-[44px] px-3.5 sm:px-4 text-sm font-medium transition-colors ${
+                    onClick={() => onLayoutChange(item.key)}
+                    className={`min-h-[44px] min-w-[44px] px-3.5 sm:px-4 text-sm font-medium transition-colors border ${
                       selected
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-background text-foreground hover:bg-background/80"
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-background text-foreground border-foreground/15 hover:border-foreground/45"
                     }`}
                   >
                     <span dir="auto">{item.label}</span>
@@ -168,7 +170,7 @@ const Hero = () => {
                 <p className="text-xl sm:text-2xl font-heading font-semibold text-foreground">
                   {t("hero.villaHeading", { defaultValue: "Quoted per floor plan" })}
                 </p>
-                <p className="text-sm text-muted-foreground max-w-[46ch]">
+                <p className="text-sm text-foreground/75 max-w-[46ch]">
                   {t("hero.villaDesc", {
                     defaultValue:
                       "Whole-home villa and townhouse packages covering living, dining, bedrooms and outdoor spaces.",
@@ -187,21 +189,26 @@ const Hero = () => {
             </div>
           ) : (
             <div className="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-6">
-              {PACKAGE_TIERS.map((tier) => (
-                <Link
-                  key={tier.id}
-                  to="/packages"
-                  aria-label={`${tierLabels[tier.id]} package for ${activeLayoutLabel}: ${formatAed(tier.prices[layout])}`}
-                  className="group block space-y-0.5 transition-opacity hover:opacity-80"
-                >
-                  <span className="block text-sm text-muted-foreground group-hover:text-primary transition-colors">
-                    {tierLabels[tier.id]}
-                  </span>
-                  <span className="block text-xl sm:text-2xl font-heading font-semibold text-foreground tabular-nums">
-                    <span dir="ltr">{formatAed(tier.prices[layout])}</span>
-                  </span>
-                </Link>
-              ))}
+              {PACKAGE_TIERS.map((tier) => {
+                const formatted = formatLocalizedPrice(tier.prices[layout], i18n.language);
+                return (
+                  <Link
+                    key={tier.id}
+                    to="/packages"
+                    aria-label={`${tierLabels[tier.id]} ${activeLayoutLabel}: ${formatted}`}
+                    className="group block space-y-0.5 transition-opacity hover:opacity-80"
+                  >
+                    <span className="block text-sm text-foreground/75 group-hover:text-primary transition-colors">
+                      {tierLabels[tier.id]}
+                    </span>
+                    <span className="block text-xl sm:text-2xl font-heading font-semibold text-foreground tabular-nums">
+                      <span dir="ltr" className="inline-block">
+                        {formatted}
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>

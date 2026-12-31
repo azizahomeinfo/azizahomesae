@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +9,8 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import Reveal from "@/components/Reveal";
 
 interface PackagesProps {
-  onPackageClick?: () => void;
+  selectedLayout: LayoutKey;
+  onLayoutChange: (layout: LayoutKey) => void;
 }
 
 const TIER_IMAGES: Record<TierKey, { src: string; width: number; height: number }> = {
@@ -19,10 +19,12 @@ const TIER_IMAGES: Record<TierKey, { src: string; width: number; height: number 
   luxury: { src: package3, width: 1290, height: 895 },
 };
 
-const Packages = ({ onPackageClick }: PackagesProps) => {
-  const { t } = useTranslation();
-  const [selectedLayout, setSelectedLayout] = useState<LayoutKey>("1b");
-  const activeLayout = LAYOUTS.find((l) => l.key === selectedLayout) || LAYOUTS[1];
+const formatLocalizedPrice = (amount: number, lang: string): string =>
+  lang === "ar" ? `${amount.toLocaleString("en-US")} د.إ` : formatAed(amount);
+
+const Packages = ({ selectedLayout, onLayoutChange }: PackagesProps) => {
+  const { t, i18n } = useTranslation();
+  const activeLayout = LAYOUTS.find((l) => l.key === selectedLayout) || LAYOUTS[0];
   const activeLayoutLabel = t(`packages.layouts.${activeLayout.key}`, {
     defaultValue: activeLayout.label,
   });
@@ -50,7 +52,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                   "Select your apartment size to see transparent starting prices. Every tier covers design, furniture, curtains, rugs, lighting, delivery, tower permits and styling. Prices exclude 5% VAT and appliances.",
               })}
             </p>
-            {/* Interactive Layout Selector */}
+            {/* Interactive Layout Selector (synchronized with Hero estimator) */}
             <div
               role="group"
               aria-label={t("packages.chooseLayoutAria", {
@@ -69,11 +71,11 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                     type="button"
                     data-layout-tab={layout.key}
                     aria-pressed={active}
-                    onClick={() => setSelectedLayout(layout.key)}
-                    className={`min-h-[44px] px-5 text-sm font-medium transition-colors ${
+                    onClick={() => onLayoutChange(layout.key)}
+                    className={`min-h-[44px] px-5 text-sm font-medium transition-colors border ${
                       active
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-foreground hover:bg-secondary/75"
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-secondary text-foreground border-foreground/15 hover:border-foreground/45"
                     }`}
                   >
                     {label}
@@ -84,12 +86,12 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
           </Reveal>
         </div>
 
-        {/* Three-tier architectural comparison (flat tone steps, zero shadows, zero 1px outlines) */}
+        {/* Three-tier architectural comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {PACKAGE_TIERS.map((tier, idx) => {
             const media = TIER_IMAGES[tier.id];
             const isFeatured = Boolean(tier.featured);
-            const price = formatAed(tier.prices[selectedLayout]);
+            const price = formatLocalizedPrice(tier.prices[selectedLayout], i18n.language);
             const tierName = t(`packages.tiers.${tier.id}.name`, { defaultValue: tier.name });
             const tierShort = t(`packages.tiers.${tier.id}.shortName`, {
               defaultValue: tier.shortName,
@@ -201,7 +203,6 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                     </a>
                     <Link
                       to="/packages"
-                      onClick={onPackageClick}
                       className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] text-sm font-medium underline underline-offset-4 ${
                         isFeatured
                           ? "text-primary-foreground hover:opacity-80"

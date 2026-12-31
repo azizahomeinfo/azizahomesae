@@ -156,7 +156,7 @@ const PackagesOverview = () => {
           <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
             <BreadcrumbNav items={[{ label: "Packages" }]} />
 
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 pt-2">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 pt-2">
               <div className="lg:col-span-7">
                 <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
                   Apartment furniture packages in Dubai
@@ -209,7 +209,13 @@ const PackagesOverview = () => {
                 role="region"
                 aria-label="Package prices by apartment size in AED"
               >
-                <table className="w-full min-w-[520px] border-collapse text-base">
+                <table className="w-full min-w-[540px] table-fixed border-collapse text-base">
+                  <colgroup>
+                    <col className="w-[28%]" />
+                    <col className="w-[24%]" />
+                    <col className="w-[24%]" />
+                    <col className="w-[24%]" />
+                  </colgroup>
                   <thead>
                     <tr className="border-b-2 border-foreground/20">
                       <th scope="col" className="text-start py-3.5 pe-4 font-medium text-muted-foreground">
@@ -218,7 +224,7 @@ const PackagesOverview = () => {
                       <th scope="col" className="text-end py-3.5 px-4 font-medium text-foreground">
                         Essential
                       </th>
-                      <th scope="col" className="text-end py-3.5 px-4 font-semibold text-primary">
+                      <th scope="col" className="text-end py-3.5 px-4 font-semibold text-primary bg-primary/[0.04]">
                         Premium (Most chosen)
                       </th>
                       <th scope="col" className="text-end py-3.5 ps-4 font-medium text-foreground">
@@ -227,29 +233,44 @@ const PackagesOverview = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {LAYOUTS.map((room) => (
-                      <tr
-                        key={room.key}
-                        onClick={() => setSelectedRoom(room.key)}
-                        className={`border-b border-foreground/10 cursor-pointer transition-colors ${
-                          selectedRoom === room.key ? "bg-background/80" : "hover:bg-background/40"
-                        }`}
-                      >
-                        <th scope="row" className="text-start py-4 pe-4 font-medium text-foreground">
-                          {room.label}
-                        </th>
-                        {PACKAGE_TIERS.map((tier, i) => (
-                          <td
-                            key={tier.id}
-                            className={`text-end py-4 ${i === 2 ? "ps-4" : "px-4"} font-heading text-xl sm:text-2xl tabular-nums ${
-                              tier.featured ? "font-semibold text-primary" : "text-foreground"
-                            }`}
-                          >
-                            {tier.prices[room.key].toLocaleString("en-US")}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
+                    {LAYOUTS.map((room) => {
+                      const active = selectedRoom === room.key;
+                      return (
+                        <tr
+                          key={room.key}
+                          onClick={() => setSelectedRoom(room.key)}
+                          className={`border-b border-foreground/10 cursor-pointer transition-colors ${
+                            active ? "bg-background/85" : "hover:bg-background/40"
+                          }`}
+                        >
+                          <th scope="row" className="text-start py-2 pe-4 font-medium text-foreground">
+                            <button
+                              type="button"
+                              aria-pressed={active}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedRoom(room.key);
+                              }}
+                              className="inline-flex items-center min-h-[44px] w-full text-start font-medium text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                            >
+                              {room.label}
+                            </button>
+                          </th>
+                          {PACKAGE_TIERS.map((tier, i) => (
+                            <td
+                              key={tier.id}
+                              className={`text-end py-4 ${i === 2 ? "ps-4" : "px-4"} font-heading text-xl sm:text-2xl tabular-nums ${
+                                tier.featured
+                                  ? "font-semibold text-primary bg-primary/[0.04]"
+                                  : "text-foreground"
+                              }`}
+                            >
+                              {tier.prices[room.key].toLocaleString("en-US")}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -361,8 +382,9 @@ const PackagesOverview = () => {
                             <button
                               key={room.key}
                               type="button"
+                              aria-pressed={selectedRoom === room.key}
                               onClick={() => setSelectedRoom(room.key)}
-                              className={`p-3 text-start transition-colors ${
+                              className={`p-3 min-h-[44px] text-start transition-colors ${
                                 selectedRoom === room.key
                                   ? "bg-primary text-primary-foreground"
                                   : "bg-background text-foreground hover:bg-background/80"

@@ -15,10 +15,10 @@
   },
   "hero": {
     "title": "迪拜拎包入住|全案软装。",
-    "subtitle": "迪拜公寓与别墅固定范围软装套餐 26,000 迪拉姆起，涵盖设计、采购、配送、安装与陈设，7-20 天交付。",
+    "subtitle": "迪拜公寓固定范围软装套餐 26,000 迪拉姆起，7-20 天交付；别墅与联排按平面图单独报价。",
     "cta": "免费咨询",
     "titleB": "迪拜拎包入住|全案软装。",
-    "subtitleB": "迪拜公寓与别墅固定范围软装套餐 26,000 迪拉姆起，涵盖设计、采购、配送、安装与陈设，7-20 天交付。",
+    "subtitleB": "迪拜公寓固定范围软装套餐 26,000 迪拉姆起，7-20 天交付；别墅与联排按平面图单独报价。",
     "ctaB": "免费咨询",
     "caseStudyLink": "Emaar Beachfront 实景案例",
     "plateLiving": "Palace Emaar Beachfront 客餐厅",
@@ -45,9 +45,9 @@
     "fullGalleryCta": "查看完整作品集",
     "rooms": {
       "living": {
-        "title": "开放式海景客厅",
-        "room": "客厅，Palace Emaar Beachfront",
-        "description": "象牙白羊羔绒沙发、胡桃木定制木作与开阔的迪拜港海景视野。"
+        "title": "阳光模块沙发客厅",
+        "room": "迪拜实景交付住宅",
+        "description": "奶油色模块沙发、天然洞石茶几与建筑格栅护墙板。"
       },
       "dining": {
         "title": "雕塑感胡桃木餐厅",
@@ -60,9 +60,9 @@
         "description": "内嵌木饰面、悬浮电视柜与柔和暖光展示层板。"
       },
       "bedroom": {
-        "title": "拱形肌理墙主卧空间",
-        "room": "主卧，Palace Emaar Beachfront",
-        "description": "通高弧形肌理墙两侧配胡桃木立柱、暖光壁灯与天然亚麻床品。"
+        "title": "木格栅宁静卧室",
+        "room": "迪拜实景交付住宅",
+        "description": "通宽橡木格栅床头背板、暖光纸灯与全遮光窗帘。"
       }
     }
   },
@@ -239,7 +239,7 @@
     }
   },
   "footer": {
-    "tagline": "迪拜公寓与别墅拎包入住软装套餐：固定范围涵盖设计、采购、物业许可、安装与陈设。",
+    "tagline": "迪拜公寓固定范围拎包软装套餐（26,000-115,000 迪拉姆，7-20 天）及定制别墅项目。",
     "disambiguation": "Aziza Home 是 2022 年成立于迪拜的独立室内设计工作室，与 Azizi Developments 无任何关联。",
     "rights": "版权所有。",
     "quickLinks": "快速链接",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -53,35 +53,35 @@ interface GalleryPlate {
 }
 
 const PLATES: GalleryPlate[] = [
-  { src: palace1, width: 1280, height: 1024, category: "living", title: "Open-plan coastal living & dining", location: "Palace Emaar Beachfront" },
-  { src: palace2, width: 1280, height: 1024, category: "bedroom", title: "Arched plaster primary bedroom", location: "Palace Emaar Beachfront" },
-  { src: palace3, width: 1280, height: 1024, category: "living", title: "Ivory boucle lounge & fluted wall", location: "Palace Emaar Beachfront" },
-  { src: palace5, width: 1280, height: 1024, category: "walls", title: "Floating walnut media console", location: "Palace Emaar Beachfront" },
-  { src: diningNew, width: 960, height: 1280, category: "living", title: "Round marble & walnut dining corner", location: "Dubai Harbour" },
-  { src: bedroomNew, width: 960, height: 1280, category: "bedroom", title: "Textured wall art & serene suite", location: "Dubai Marina" },
-  { src: portfolio18, width: 1280, height: 1920, category: "walls", title: "Backlit slatted media wall", location: "Dubai Hills" },
-  { src: palace6, width: 1280, height: 1024, category: "details", title: "Sculptural entrance console & mirror", location: "Palace Emaar Beachfront" },
-  { src: palace4, width: 854, height: 1280, category: "details", title: "Backlit ceramic display shelving", location: "Palace Emaar Beachfront" },
-  { src: portfolio19, width: 1600, height: 1279, category: "living", title: "Modular seating & warm timber tables", location: "Emaar Beachfront" },
-  { src: portfolio15, width: 1600, height: 1142, category: "bedroom", title: "Illuminated headboard arch with sea view", location: "Dubai Harbour" },
-  { src: portfolio16, width: 1600, height: 1280, category: "living", title: "Bright apartment lounge styling", location: "City Walk" },
-  { src: portfolio10, width: 998, height: 1280, category: "living", title: "Compact neutral investor living setup", location: "Business Bay" },
-  { src: portfolio12, width: 960, height: 1280, category: "living", title: "Warm limestone & linen sitting room", location: "Dubai Marina" },
-  { src: portfolio17, width: 1290, height: 904, category: "living", title: "Open-plan waterfront apartment", location: "Dubai Creek Harbour" },
-  { src: portfolio20, width: 1290, height: 895, category: "bedroom", title: "Soft neutral guest bedroom", location: "Arabian Ranches" },
-  { src: portfolio21, width: 1182, height: 886, category: "living", title: "Contemporary dining & living flow", location: "Meydan" },
-  { src: portfolio22, width: 1600, height: 1074, category: "living", title: "Japandi living room arrangement", location: "JLT" },
-  { src: package2, width: 1067, height: 1600, category: "walls", title: "Designed architectural feature wall", location: "Downtown Dubai" },
-  { src: package3, width: 1290, height: 895, category: "bedroom", title: "Full-suite luxury bedroom finish", location: "JVC" },
-  { src: portfolioMr076, width: 1067, height: 1600, category: "details", title: "Sculptural vessel & walnut styling", location: "Dubai Marina" },
-  { src: portfolio11, width: 960, height: 1280, category: "details", title: "Linen drapery & warm stone accents", location: "Dubai Harbour" },
-  { src: portfolio13, width: 960, height: 1280, category: "details", title: "Coastal soft furnishings detail", location: "JBR" },
-  { src: portfolio23, width: 1200, height: 1600, category: "walls", title: "Vertical fluted timber accent", location: "Downtown Dubai" },
-  { src: portfolio4, width: 960, height: 1280, category: "details", title: "Minimalist coffee table vignette", location: "Dubai Marina" },
-  { src: portfolio5, width: 960, height: 1280, category: "bedroom", title: "Layered textiles & warm lighting", location: "Business Bay" },
-  { src: portfolio7, width: 990, height: 1280, category: "details", title: "Ceramic decor & natural wood", location: "Dubai Harbour" },
-  { src: portfolio8, width: 1280, height: 960, category: "living", title: "Open dining sightline", location: "Downtown Dubai" },
-  { src: portfolio9, width: 1280, height: 960, category: "bedroom", title: "Minimalist upholstered bed frame", location: "Dubai Marina" },
+  { src: palace1, width: 1280, height: 1024, category: "living", title: "Open-plan coastal living & dining", location: "Palace, Emaar Beachfront" },
+  { src: palace2, width: 1280, height: 1024, category: "bedroom", title: "Arched plaster primary bedroom", location: "Palace, Emaar Beachfront" },
+  { src: palace3, width: 1280, height: 1024, category: "living", title: "Ivory boucle lounge & fluted wall", location: "Palace, Emaar Beachfront" },
+  { src: palace5, width: 1280, height: 1024, category: "walls", title: "Floating walnut media console", location: "Palace, Emaar Beachfront" },
+  { src: diningNew, width: 960, height: 1280, category: "living", title: "Round marble & walnut dining corner", location: "Luxury tier" },
+  { src: bedroomNew, width: 960, height: 1280, category: "bedroom", title: "Textured wall art & serene suite", location: "Delivered Dubai residence" },
+  { src: portfolio18, width: 1280, height: 1920, category: "walls", title: "Backlit slatted media wall", location: "Premium & Luxury tier" },
+  { src: palace6, width: 1280, height: 1024, category: "details", title: "Sculptural entrance console & mirror", location: "Palace, Emaar Beachfront" },
+  { src: palace4, width: 854, height: 1280, category: "details", title: "Backlit ceramic display shelving", location: "Palace, Emaar Beachfront" },
+  { src: portfolio19, width: 1600, height: 1279, category: "living", title: "Modular seating & warm timber tables", location: "Delivered Dubai residence" },
+  { src: portfolio15, width: 1600, height: 1142, category: "bedroom", title: "Illuminated headboard arch with sea view", location: "Palace, Emaar Beachfront" },
+  { src: portfolio16, width: 1600, height: 1280, category: "living", title: "Fluted dressing console & round mirror", location: "Delivered Dubai residence" },
+  { src: portfolio10, width: 998, height: 1280, category: "living", title: "Compact neutral investor living setup", location: "Delivered Dubai residence" },
+  { src: portfolio12, width: 960, height: 1280, category: "details", title: "Travertine styling & stone accents", location: "Delivered Dubai residence" },
+  { src: portfolio17, width: 1290, height: 904, category: "bedroom", title: "Fluted timber bedroom reflection", location: "Delivered Dubai residence" },
+  { src: portfolio20, width: 1290, height: 895, category: "bedroom", title: "Fluted oak headboard & lantern lighting", location: "Delivered Dubai residence" },
+  { src: portfolio21, width: 1182, height: 886, category: "living", title: "Contemporary dining & living flow", location: "Delivered Dubai residence" },
+  { src: portfolio22, width: 1600, height: 1074, category: "living", title: "Japandi living room arrangement", location: "Delivered Dubai residence" },
+  { src: package2, width: 1067, height: 1600, category: "walls", title: "Designed architectural feature wall", location: "Premium tier" },
+  { src: package3, width: 1290, height: 895, category: "bedroom", title: "Full-suite luxury bedroom finish", location: "Luxury tier" },
+  { src: portfolioMr076, width: 1067, height: 1600, category: "details", title: "Sculptural vessel & walnut styling", location: "Delivered Dubai residence" },
+  { src: portfolio11, width: 960, height: 1280, category: "details", title: "Linen drapery & warm stone accents", location: "Delivered Dubai residence" },
+  { src: portfolio13, width: 960, height: 1280, category: "living", title: "Boucle armchair & floating media unit", location: "Delivered Dubai residence" },
+  { src: portfolio23, width: 1200, height: 1600, category: "walls", title: "Vertical fluted timber accent", location: "Delivered Dubai residence" },
+  { src: portfolio4, width: 960, height: 1280, category: "details", title: "Minimalist coffee table vignette", location: "Delivered Dubai residence" },
+  { src: portfolio5, width: 960, height: 1280, category: "bedroom", title: "Layered textiles & warm lighting", location: "Delivered Dubai residence" },
+  { src: portfolio7, width: 990, height: 1280, category: "details", title: "Ceramic decor & natural wood", location: "Delivered Dubai residence" },
+  { src: portfolio8, width: 1280, height: 960, category: "living", title: "Open dining sightline", location: "Delivered Dubai residence" },
+  { src: portfolio9, width: 1280, height: 960, category: "bedroom", title: "Minimalist upholstered bed frame", location: "Delivered Dubai residence" },
 ];
 
 const FILTERS: { key: Category; label: string }[] = [
@@ -96,25 +96,65 @@ const ProjectGallery = () => {
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState<Category>("all");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
 
   const visiblePlates =
     activeCategory === "all"
       ? PLATES
       : PLATES.filter((plate) => plate.category === activeCategory);
 
+  const closeLightbox = () => {
+    setLightboxIdx(null);
+    const opener = openerRef.current;
+    if (opener) {
+      requestAnimationFrame(() => opener.focus());
+    }
+  };
+
   useEffect(() => {
     if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      else if (e.key === "ArrowRight")
+      const isRtl = document.documentElement.dir === "rtl";
+      const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+      const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === nextKey) {
         setLightboxIdx((i) => (i === null ? null : (i + 1) % visiblePlates.length));
-      else if (e.key === "ArrowLeft")
+      } else if (e.key === prevKey) {
         setLightboxIdx((i) =>
           i === null ? null : (i - 1 + visiblePlates.length) % visiblePlates.length
         );
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [lightboxIdx, visiblePlates.length]);
 
   const activeLightbox = lightboxIdx !== null ? visiblePlates[lightboxIdx] : null;
@@ -137,7 +177,7 @@ const ProjectGallery = () => {
           <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
             <BreadcrumbNav items={[{ label: "Portfolio" }]} />
 
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end pt-2">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-2">
               <div className="lg:col-span-7">
                 <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
                   Completed Dubai interiors
@@ -145,7 +185,7 @@ const ProjectGallery = () => {
               </div>
               <div className="lg:col-span-5 space-y-4">
                 <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[48ch]">
-                  Photographed in delivered Dubai residences. Every apartment shown was designed, sourced, installed and styled end to end by Aziza Home.
+                  Photographed in delivered Dubai residences. Aziza Home designs, sources, installs and styles every apartment end to end.
                 </p>
               </div>
             </div>
@@ -153,20 +193,23 @@ const ProjectGallery = () => {
         </section>
 
         {/* Flagship Case Study Feature */}
-        <section className="py-14 md:py-20 bg-secondary" aria-labelledby="featured-case-heading">
-          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-5">
+        <section className="py-10 md:py-14 bg-secondary" aria-labelledby="featured-case-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5 lg:pt-2">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                01 / Featured residence
+              </p>
               <h2
                 id="featured-case-heading"
                 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04]"
               >
                 Palace, Emaar Beachfront
               </h2>
-              <p className="text-sm font-medium text-primary">
-                Dubai Harbour, Luxury tier, completed in 15 days
+              <p className="text-sm font-medium text-primary border-y border-foreground/15 py-2.5">
+                Dubai Harbour · Luxury tier · 15-day handover
               </p>
               <p className="text-base text-foreground/90 leading-relaxed max-w-[48ch]">
-                A bare handover two-bedroom transformed into a calm coastal residence with ivory boucle seating, walnut joinery, backlit display shelving and an arched plaster bedroom wall overlooking Dubai Harbour.
+                A bare two-bedroom handover furnished with ivory boucle seating, walnut joinery, backlit display shelving and an arched plaster bedroom wall overlooking Dubai Harbour.
               </p>
               <div className="flex flex-wrap items-center gap-5 pt-2">
                 <Link
@@ -243,7 +286,10 @@ const ProjectGallery = () => {
                 <Reveal key={`${plate.title}-${idx}`} as="figure" delay={(idx % 3) * 50} className="group bg-secondary overflow-hidden flex flex-col">
                   <button
                     type="button"
-                    onClick={() => setLightboxIdx(idx)}
+                    onClick={(e) => {
+                      openerRef.current = e.currentTarget;
+                      setLightboxIdx(idx);
+                    }}
                     aria-label={`Open full view of ${plate.title}, ${plate.location}`}
                     className="relative aspect-[4/3] overflow-hidden bg-muted block w-full text-start cursor-zoom-in"
                   >
@@ -299,14 +345,15 @@ const ProjectGallery = () => {
         </section>
       </main>
 
-      {/* Accessible Lightbox Modal */}
+      {/* Accessible Lightbox Modal (focus trap, scroll lock, opener focus restoration, RTL arrow nav) */}
       {activeLightbox && lightboxIdx !== null && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={activeLightbox.title}
           className="fixed inset-0 z-[70] bg-[#141311]/92 flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setLightboxIdx(null)}
+          onClick={closeLightbox}
         >
           <div
             className="relative max-w-5xl w-full space-y-4"
@@ -317,10 +364,11 @@ const ProjectGallery = () => {
                 {activeLightbox.title} ({activeLightbox.location})
               </p>
               <button
+                ref={closeBtnRef}
                 type="button"
-                onClick={() => setLightboxIdx(null)}
+                onClick={closeLightbox}
                 aria-label="Close image viewer"
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] bg-white/10 hover:bg-white/20 text-white transition-colors"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] bg-white/10 hover:bg-white/20 text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>

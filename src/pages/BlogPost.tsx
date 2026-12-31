@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import StructuredData from "@/components/StructuredData";
@@ -110,7 +110,7 @@ const BlogPost = () => {
   return (
     <div className="min-h-[100svh] bg-background">
       <Helmet>
-        <title>{`${article.title} | Aziza Home`}</title>
+        <title>{`${article.seoTitle ?? article.title} | Aziza Home`}</title>
         <meta name="description" content={article.description} />
         <meta
           name="keywords"
@@ -123,6 +123,7 @@ const BlogPost = () => {
         />
         <meta name="googlebot" content="index, follow" />
 
+        <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description} />
@@ -148,7 +149,7 @@ const BlogPost = () => {
       <main id="main-content" className="pt-[72px]">
         <article>
           {/* Editorial Monograph Header */}
-          <header className="py-10 md:py-16 border-b border-foreground/10">
+          <header className="py-8 md:py-12 border-b border-foreground/10">
             <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
               <BreadcrumbNav
                 items={[
@@ -157,26 +158,15 @@ const BlogPost = () => {
                 ]}
               />
 
-              <div className="max-w-4xl space-y-5 pt-2">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                  <span className="font-medium text-primary">{article.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {article.date}
-                  </span>
-                  {article.updated && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>Updated {article.updated}</span>
-                    </>
-                  )}
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {article.readTime}
-                  </span>
-                </div>
+              <div className="max-w-4xl space-y-4 pt-1">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="text-primary">{article.category}</span>
+                  {" · "}
+                  <span>{article.date}</span>
+                  {article.updated ? ` · Updated ${article.updated}` : ""}
+                  {" · "}
+                  <span>{article.readTime}</span>
+                </p>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-heading font-semibold text-foreground leading-[1.02] tracking-[-0.025em]">
                   {article.title}
@@ -360,11 +350,18 @@ const BlogPost = () => {
                             key={bench.title}
                             className="bg-secondary p-6 space-y-4 border-t-2 border-primary"
                           >
-                            <div>
-                              <h3 className="text-xl font-heading font-semibold text-foreground">
-                                {bench.title}
-                              </h3>
-                              <p className="text-sm text-muted-foreground">{bench.subtitle}</p>
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <h3 className="text-xl font-heading font-semibold text-foreground">
+                                  {bench.title}
+                                </h3>
+                                <p className="text-sm text-muted-foreground">{bench.subtitle}</p>
+                              </div>
+                              {bench.delta && (
+                                <span className="shrink-0 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 tabular-nums">
+                                  {bench.delta}
+                                </span>
+                              )}
                             </div>
                             <dl className="space-y-3 text-sm border-t border-foreground/10 pt-3">
                               <div className="space-y-0.5">

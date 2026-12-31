@@ -6,7 +6,7 @@
 // prerender.js so it is prerendered and included in the sitemap.
 // -----------------------------------------------------------------------------
 
-import heroMarina from "@/assets/case-palace-emaar-beachfront-1.webp";
+import heroMarina from "@/assets/portfolio-15.webp";
 import heroDowntown from "@/assets/portfolio-1.webp";
 import heroBusinessBay from "@/assets/portfolio-10.webp";
 import heroJvc from "@/assets/package-3.webp";
@@ -589,7 +589,7 @@ export const locationPages: LocationPageData[] = [
   {
     slug: "dubai-creek-harbour",
     areaName: "Dubai Creek Harbour",
-    title: "Apartment Furnishing in Dubai Creek Harbour | Furniture Packages | Aziza Home",
+    title: "Dubai Creek Harbour Furnishing Packages | Aziza Home",
     metaDescription:
       "Furnish a new Dubai Creek Harbour apartment from AED 34,500 for a 1-bedroom. From bare handover to rental-ready, with design, delivery and styling.",
     keywords:

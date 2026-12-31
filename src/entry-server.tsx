@@ -11,12 +11,12 @@ import './i18n/config';
 // the prerender imports them all up front.
 providePages(import.meta.glob<{ default: React.ComponentType }>('./pages/*.tsx', { eager: true }));
 
-// A page's chunk would otherwise only be discovered after the main bundle has run — a whole extra
+// A page's chunk would otherwise only be discovered after the main bundle has run - a whole extra
 // round trip before the page can hydrate. A modulepreload for the chunk and its own imports starts
 // them alongside the main bundle. Read from the client build's manifest (vite.config.ts `manifest`);
 // prerender.js copies Helmet's <link> tags into each page's <head>, so they ride along with those.
 // They are NOT rendered as a <Helmet> next to the router: an extra sibling shifts every useId on
-// the server, so Radix aria-controls/aria-describedby ids stopped matching the client's (silently —
+// the server, so Radix aria-controls/aria-describedby ids stopped matching the client's (silently;
 // React 18 does not check attributes when hydrating).
 type Chunk = { file: string; isEntry?: boolean; imports?: string[] };
 const manifest: Record<string, Chunk> = JSON.parse(

@@ -69,29 +69,29 @@ const MarketFacts = ({ place, holidayHome = false }: MarketFactsProps) => (
 
       <div className="lg:col-span-8 space-y-5">
         <dl className="grid sm:grid-cols-3 gap-6 bg-secondary p-6 sm:p-8">
-          <div className="space-y-1.5">
-            <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">15-30%</dt>
-            <dd className="text-sm text-foreground/90 leading-relaxed">
+          <div className="flex flex-col-reverse gap-1.5">
+            <dt className="text-sm text-foreground/90 leading-relaxed">
               <p>
                 Typical furnished rental premium in Dubai, averaging ~20% citywide (<Cite s={SRC.premium} />, July 2026).
               </p>
-            </dd>
+            </dt>
+            <dd className="text-3xl font-heading font-semibold text-primary tabular-nums">15-30%</dd>
           </div>
-          <div className="space-y-1.5">
-            <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 7.5k-54k+</dt>
-            <dd className="text-sm text-foreground/90 leading-relaxed">
+          <div className="flex flex-col-reverse gap-1.5">
+            <dt className="text-sm text-foreground/90 leading-relaxed">
               <p>
                 Market 1BR package range from budget to premium (<Cite s={SRC.packages} />, June 2026). Aziza 1BR packages start at AED 34,500.
               </p>
-            </dd>
+            </dt>
+            <dd className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 7.5k-54k+</dd>
           </div>
-          <div className="space-y-1.5">
-            <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 15k-35k</dt>
-            <dd className="text-sm text-foreground/90 leading-relaxed">
+          <div className="flex flex-col-reverse gap-1.5">
+            <dt className="text-sm text-foreground/90 leading-relaxed">
               <p>
                 Estimated DIY upfront furniture spend for a 1-2BR unit when managed yourself (<Cite s={SRC.diy} />, November 2026).
               </p>
-            </dd>
+            </dt>
+            <dd className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 15k-35k</dd>
           </div>
         </dl>
 

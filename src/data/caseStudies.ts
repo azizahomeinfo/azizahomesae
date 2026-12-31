@@ -44,7 +44,7 @@ export const caseStudies: CaseStudyData[] = [
     timeline: "15 days",
     title: "Palace, Emaar Beachfront - Luxury Furnishing Project | Aziza Home",
     metaDescription:
-      "Real project: complete Luxury-tier furnishing of an apartment in Palace, Emaar Beachfront with custom feature walls, designer furniture and sea-view styling by Aziza Home.",
+      "Delivered Luxury-tier furnishing of Palace, Emaar Beachfront with custom feature walls, walnut joinery and coastal styling by Aziza Home.",
     keywords:
       "palace emaar beachfront furnishing, emaar beachfront apartment furnishing, palace beach residence interior, dubai harbour apartment furnishing, luxury furniture package dubai, emaar beachfront interior design",
     h1: "Palace, Emaar Beachfront",

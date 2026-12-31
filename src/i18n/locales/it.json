@@ -15,10 +15,10 @@
   },
   "hero": {
     "title": "Interni chiavi in mano|a Dubai.",
-    "subtitle": "Pacchetti di arredamento a prezzo fisso per appartamenti e ville da AED 26.000: progetto, consegna, installazione e styling in 7-20 giorni.",
+    "subtitle": "Pacchetti d'arredo a prezzo fisso per appartamenti da AED 26.000 in 7-20 giorni. Ville e villette su preventivo.",
     "cta": "Consulenza gratuita",
     "titleB": "Interni chiavi in mano|a Dubai.",
-    "subtitleB": "Pacchetti di arredamento a prezzo fisso per appartamenti e ville da AED 26.000: progetto, consegna, installazione e styling in 7-20 giorni.",
+    "subtitleB": "Pacchetti d'arredo a prezzo fisso per appartamenti da AED 26.000 in 7-20 giorni. Ville e villette su preventivo.",
     "ctaB": "Consulenza gratuita",
     "caseStudyLink": "Caso studio Emaar Beachfront",
     "plateLiving": "Palace Emaar Beachfront, Living & Pranzo",
@@ -45,9 +45,9 @@
     "fullGalleryCta": "Galleria completa",
     "rooms": {
       "living": {
-        "title": "Zona giorno costiera open-space",
-        "room": "Living, Palace Emaar Beachfront",
-        "description": "Sedute in bouclé avorio, falegnameria in noce e vista aperta sul mare di Dubai Harbour."
+        "title": "Living luminoso con divano modulare",
+        "room": "Residenza consegnata a Dubai",
+        "description": "Sedute crema avvolgenti, tavolini in pietra e boiserie cannettata."
       },
       "dining": {
         "title": "Zona pranzo scultorea in noce",
@@ -60,9 +60,9 @@
         "description": "Boiserie incassata, consolle sospesa in legno e luci calde integrate nelle mensole."
       },
       "bedroom": {
-        "title": "Camera con arco scultoreo in gesso",
-        "room": "Suite padronale, Palace Emaar Beachfront",
-        "description": "Rilievo ad arco a tutta altezza incorniciato da noce, applique calde e biancheria in lino."
+        "title": "Camera da letto in rovere cannettato",
+        "room": "Residenza consegnata a Dubai",
+        "description": "Testiera in legno cannettato, luce calda e tende oscuranti a tutta altezza."
       }
     }
   },
@@ -239,7 +239,7 @@
     }
   },
   "footer": {
-    "tagline": "Pacchetti chiavi in mano per appartamenti e ville a Dubai: un unico prezzo fisso per design, fornitura, permessi, installazione e styling.",
+    "tagline": "Pacchetti chiavi in mano per appartamenti (AED 26.000-115.000, 7-20 giorni) e progetti ville su misura a Dubai.",
     "disambiguation": "Aziza Home è uno studio indipendente fondato a Dubai nel 2022 e non è affiliato ad Azizi Developments.",
     "rights": "Tutti i diritti riservati.",
     "quickLinks": "Link rapidi",

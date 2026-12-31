@@ -113,7 +113,7 @@ export const intentPages: IntentPageData[] = [
     path: "/villa-furnishing-dubai",
     title: "Villa Furnishing in Dubai | Complete Home Furniture Packages | Aziza Home",
     metaDescription:
-      "Complete villa furnishing in Dubai - design, furniture, styling and phased installation for villas and townhouses in Arabian Ranches, Dubai Hills, Palm Jumeirah, Damac Hills and more.",
+      "Complete villa furnishing in Dubai: design, furniture, styling and phased installation in Arabian Ranches, Dubai Hills, Palm Jumeirah and Damac Hills.",
     keywords:
       "villa furnishing dubai, furnish villa dubai, villa furniture package dubai, townhouse furnishing dubai, full home furnishing dubai, villa interior design dubai, furnish villa before moving dubai",
     heroImage: heroVilla,
