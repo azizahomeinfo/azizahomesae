@@ -15,10 +15,10 @@
 @font-face {
   font-family: "Montserrat Fallback";
   src: local("Helvetica Neue"), local("Arial");
-  ascent-override: 86%;
-  descent-override: 22%;
+  ascent-override: 92%;
+  descent-override: 24%;
   line-gap-override: 0%;
-  size-adjust: 112%;
+  size-adjust: 106%;
 }
 
 /* Editorial blog typography: readable measure, natural case, crisp hierarchy */
@@ -234,6 +234,9 @@
 @layer utilities {
   .transition-smooth {
     @apply transition-all duration-300 ease-out;
+  }
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
   }
 }
 
