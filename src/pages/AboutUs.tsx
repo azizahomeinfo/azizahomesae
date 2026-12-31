@@ -1,159 +1,188 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
+import { BRAND_CONTACT } from "@/data/brand";
+import { highPriorityImgProps } from "@/lib/whatsapp";
+import Reveal from "@/components/Reveal";
 import founderImage from "@/assets/founder-veronica.webp";
 import teamImage from "@/assets/team-photo.webp";
 
+const PRINCIPLES = [
+  {
+    title: "Fixed scope before ordering",
+    description:
+      "Every client receives a clear style direction, a room-by-room item list and one transparent price before procurement starts.",
+  },
+  {
+    title: "Built for Dubai light and living",
+    description:
+      "Natural oak, linen, travertine and quiet Japandi proportion create calm spaces that photograph cleanly and age well across long-term and short-stay tenancies.",
+  },
+  {
+    title: "Site-first execution without a showroom",
+    description:
+      "Instead of asking owners to visit showrooms across the city, our team comes directly to your apartment or villa, handles building permits and delivers the unit photo-ready.",
+  },
+];
+
 const AboutUs = () => {
   const { t } = useTranslation();
-  
+
   return (
-    <div className="min-h-screen bg-background">
-      <MultilingualSEO 
-        title={t('pages:about.title')}
-        description={t('pages:about.description')}
-        keywords={t('pages:about.keywords')}
+    <div className="min-h-[100svh] bg-background">
+      <MultilingualSEO
+        title={t("pages:about.title")}
+        description={t("pages:about.description")}
+        keywords={t("pages:about.keywords")}
         path="/about"
         image="https://www.azizahomes.com/founder-veronica.jpg"
       />
       <StructuredData />
       <Navigation />
-      
-      <main id="main-content" className="pt-28 pb-20">
-        <div className="container mx-auto px-4">
-          <BreadcrumbNav items={[{ label: "About Us" }]} />
-          {/* Header */}
-          <div className="text-center mb-20 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-light mb-6 text-foreground">
-              About Aziza Home
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              Creating harmonious spaces that blend Japanese minimalism with Scandinavian warmth
-            </p>
-            {/* Said in plain words because AI answer engines confuse "Aziza Home" with the developer
-                Azizi and send people there (AEO audit, 2026-12-21). Keep it in step with llms.txt. */}
-            <p className="text-base text-muted-foreground max-w-3xl mx-auto mt-4">
-              Aziza Home is an independent Dubai interior design company, founded in 2022, that sells
-              turnkey apartment furnishing packages. It is not affiliated with the property developer
-              Azizi Developments.
-            </p>
-          </div>
 
-          {/* Founder Section */}
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-32 animate-fade-in">
-            <div className="order-2 md:order-1">
-              <h2 className="text-3xl md:text-4xl font-light mb-6 text-foreground">
-                Our Founder
-              </h2>
-              <h3 className="text-2xl font-medium mb-4 text-primary">
-                Veronica Xu
-              </h3>
-              <div className="space-y-4 text-muted-foreground">
-                <p>
-                  Founded in 2022, Aziza Home was born from a passion for creating spaces that embody tranquility, 
-                  functionality, and timeless beauty. Veronica Xu, our founder and lead designer, brings a unique 
-                  vision that seamlessly merges the Japanese concept of wabi-sabi—finding beauty in imperfection—with 
-                  the clean, functional elegance of Scandinavian design, known as Japandi.
+      <main id="main-content" className="pt-[72px]">
+        {/* Masthead */}
+        <section className="py-10 md:py-16 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
+            <BreadcrumbNav items={[{ label: "About Us" }]} />
+
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end pt-2">
+              <div className="lg:col-span-7">
+                <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
+                  About Aziza Home
+                </h1>
+              </div>
+              <div className="lg:col-span-5 space-y-3">
+                <p className="text-base md:text-lg text-foreground leading-relaxed max-w-[50ch]">
+                  A Dubai interior design studio turning bare apartment and villa handovers into calm, move-in ready Japandi homes.
                 </p>
-                <p>
-                  With a commitment to excellence and an eye for detail, Veronica has built Aziza Home on the 
-                  principles of providing the best service to clients while delivering premium quality at affordable 
-                  prices. Every project is approached with the understanding that your home is more than just a 
-                  space—it's a reflection of who you are.
-                </p>
-                <p>
-                  Under Veronica's leadership, Aziza Home has become synonymous with sophisticated simplicity, 
-                  helping clients in Dubai create havens that are both aesthetically stunning and deeply personal.
+                {/* Plain brand disambiguation for visitors and AI answer engines */}
+                <p className="text-sm text-muted-foreground max-w-[52ch]">
+                  {BRAND_CONTACT.disambiguation}
                 </p>
               </div>
             </div>
-            <div className="order-1 md:order-2">
-              <div className="relative overflow-hidden rounded-lg shadow-2xl">
-                <img 
-                  src={founderImage} 
-                  alt="Veronica Xu Founder Aziza Home Dubai Interior Design Japandi Style Furniture Packages Downtown Marina Business Bay" 
-                  loading="lazy"
-                  className="w-full h-[500px] object-cover sepia-[0.15] contrast-[1.05] brightness-[1.02]"
+          </div>
+        </section>
+
+        {/* Founder Story */}
+        <section className="py-16 md:py-24 bg-secondary" aria-labelledby="founder-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <Reveal className="lg:col-span-6 space-y-5 order-2 lg:order-1">
+              <h2
+                id="founder-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04]"
+              >
+                Veronica Xu, Founder
+              </h2>
+              <div className="space-y-4 text-base text-foreground/90 leading-relaxed max-w-[56ch]">
+                <p>
+                  Veronica Xu founded Aziza Home in Dubai in 2022 to solve a recurring frustration for property owners: furnishing a newly handed-over Dubai apartment typically meant weeks of showroom trips, missed deliveries, tower permit rejections and mismatched furniture.
+                </p>
+                <p>
+                  Her design language merges Japanese wabi-sabi calm with functional Scandinavian craft. Rather than treating every apartment as an open-ended consulting project, Veronica built fixed-scope packages with clear layout pricing so investors, landlords and relocating families know what they are getting before work begins.
+                </p>
+                <p>
+                  Today the studio delivers apartments and villas across Dubai Marina, Downtown, Emaar Beachfront, Business Bay, Palm Jumeirah, JVC and Dubai Hills in 7-20 days from confirmation and building access.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={90} className="lg:col-span-6 order-1 lg:order-2">
+              <div className="relative aspect-[4/5] max-h-[600px] overflow-hidden bg-background">
+                <img
+                  src={founderImage}
+                  alt="Veronica Xu, founder of Aziza Home, seated inside a completed Dubai residence"
+                  width={1196}
+                  height={1600}
+                  decoding="async"
+                  {...highPriorityImgProps}
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
-            </div>
+            </Reveal>
           </div>
+        </section>
 
-          {/* Team Section */}
-          <div className="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
-            <div>
-              <div className="relative overflow-hidden rounded-lg shadow-2xl">
-                <img 
-                  src={teamImage} 
-                  alt="Aziza Home Interior Design Team Dubai Furniture Package Specialists Downtown Marina Creek Harbour Furnishing Experts" 
+        {/* Studio Team */}
+        <section className="py-16 md:py-24 bg-background" aria-labelledby="team-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <Reveal className="lg:col-span-6">
+              <div className="relative aspect-[5/4] overflow-hidden bg-secondary">
+                <img
+                  src={teamImage}
+                  alt="Aziza Home interior design and project coordination team in Dubai"
+                  width={896}
+                  height={990}
                   loading="lazy"
-                  className="w-full h-[500px] object-cover sepia-[0.15] contrast-[1.05] brightness-[1.02]"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
-            </div>
-            <div>
-              <h2 className="text-3xl md:text-4xl font-light mb-6 text-foreground">
-                Our Team
+            </Reveal>
+
+            <Reveal delay={90} className="lg:col-span-6 space-y-5">
+              <h2
+                id="team-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04]"
+              >
+                Designers, buyers and site coordinators under one roof
               </h2>
-              <div className="space-y-4 text-muted-foreground">
+              <div className="space-y-4 text-base text-foreground/90 leading-relaxed max-w-[56ch]">
                 <p>
-                  At Aziza Home, we believe that exceptional design is a collaborative effort. Our talented team 
-                  of designers, project managers, and craftspeople work together to bring your vision to life with 
-                  precision and care.
+                  Turning around a complete apartment in under three weeks is an operational craft as much as a design one. Our designers specify every piece against the actual floor plan while our procurement and site coordinators manage suppliers, joinery teams, building security NOCs and service-elevator slots.
                 </p>
                 <p>
-                  Each team member brings unique expertise and a shared passion for creating spaces that inspire. 
-                  From initial consultation to final installation, we maintain open communication and meticulous 
-                  attention to detail, ensuring every project exceeds expectations.
-                </p>
-                <p>
-                  Our diverse backgrounds and specialized skills allow us to tackle projects of any scale—from 
-                  intimate apartment renovations to large-scale residential and commercial spaces. What unites us 
-                  is our commitment to the Japandi aesthetic and our dedication to delivering premium quality 
-                  without compromising accessibility.
-                </p>
-                <p>
-                  We approach each project as a partnership, working closely with our clients to understand their 
-                  lifestyle, preferences, and aspirations. This collaborative spirit, combined with our technical 
-                  expertise, enables us to create homes that are not just beautifully designed, but truly livable.
+                  Because we operate without a retail showroom, our team meets you at your property (or over video call if you live overseas) and channels your budget into materials, millwork and styling rather than retail floor overhead.
                 </p>
               </div>
-            </div>
+              <div className="flex flex-wrap gap-5 pt-2">
+                <Link
+                  to="/portfolio/palace-emaar-beachfront"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                >
+                  <span>Read the Palace Emaar Beachfront case study</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/packages"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  <span>See package pricing</span>
+                </Link>
+              </div>
+            </Reveal>
           </div>
+        </section>
 
-          {/* Values Section */}
-          <div className="mt-32 animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-light mb-12 text-center text-foreground">
-              Our Values
+        {/* Working Principles */}
+        <section className="py-20 bg-secondary" aria-labelledby="principles-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-12">
+            <h2
+              id="principles-heading"
+              className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+            >
+              How we work
             </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center p-8 bg-card rounded-lg border border-border">
-                <h3 className="text-xl font-medium mb-4 text-foreground">Premium Quality</h3>
-                <p className="text-muted-foreground">
-                  We source the finest materials and work with skilled craftspeople to ensure every detail 
-                  meets our exacting standards.
-                </p>
-              </div>
-              <div className="text-center p-8 bg-card rounded-lg border border-border">
-                <h3 className="text-xl font-medium mb-4 text-foreground">Affordability</h3>
-                <p className="text-muted-foreground">
-                  Beautiful design should be accessible. We offer transparent pricing and packages that 
-                  deliver exceptional value.
-                </p>
-              </div>
-              <div className="text-center p-8 bg-card rounded-lg border border-border">
-                <h3 className="text-xl font-medium mb-4 text-foreground">Client-Centric Service</h3>
-                <p className="text-muted-foreground">
-                  Your satisfaction is our priority. We listen, adapt, and go above and beyond to make 
-                  your design journey seamless.
-                </p>
-              </div>
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+              {PRINCIPLES.map((item, idx) => (
+                <Reveal key={item.title} delay={idx * 70} className="space-y-3">
+                  <h3 className="text-2xl font-heading font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="text-base text-foreground/90 leading-relaxed max-w-[40ch]">
+                    {item.description}
+                  </p>
+                </Reveal>
+              ))}
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />
