@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import logo from "@/assets/aziza-wordmark.png";
 import { Facebook, Instagram, Linkedin, MapPin, Phone, Mail, Clock, PinIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { locationPages } from "@/data/locationPages";
-import { BRAND_CONTACT } from "@/data/brand";
+import { BRAND_CONTACT, DUBAI_AREAS } from "@/data/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const Footer = () => {
@@ -226,14 +225,14 @@ const Footer = () => {
               {t("footer.areasHeading", { defaultValue: "Dubai communities we furnish" })}
             </h3>
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2.5 text-sm text-primary-foreground/90">
-              {locationPages.map((p) => (
-                <li key={p.slug}>
+              {DUBAI_AREAS.map((area) => (
+                <li key={area.slug}>
                   <Link
-                    to={`/furnishing/${p.slug}`}
+                    to={`/furnishing/${area.slug}`}
                     className="hover:underline underline-offset-4"
-                    aria-label={`Apartment furnishing in ${p.areaName}`}
+                    aria-label={`Apartment furnishing in ${area.name}`}
                   >
-                    {p.areaName.replace(" (JVC)", "")}
+                    {area.name}
                   </Link>
                 </li>
               ))}

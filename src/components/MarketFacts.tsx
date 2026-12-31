@@ -60,7 +60,7 @@ const MarketFacts = ({ place, holidayHome = false }: MarketFactsProps) => (
         </p>
         <Link
           to="/turnkey-vs-interior-designer-dubai"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 pt-2 hover:opacity-80"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 pt-2 hover:opacity-80"
         >
           <span>Read the full 4-option comparison</span>
           <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
@@ -72,19 +72,25 @@ const MarketFacts = ({ place, holidayHome = false }: MarketFactsProps) => (
           <div className="space-y-1.5">
             <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">15-30%</dt>
             <dd className="text-sm text-foreground/90 leading-relaxed">
-              Typical furnished rental premium in Dubai, averaging ~20% citywide (<Cite s={SRC.premium} />, July 2026).
+              <p>
+                Typical furnished rental premium in Dubai, averaging ~20% citywide (<Cite s={SRC.premium} />, July 2026).
+              </p>
             </dd>
           </div>
           <div className="space-y-1.5">
             <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 7.5k-54k+</dt>
             <dd className="text-sm text-foreground/90 leading-relaxed">
-              Market 1BR package range from budget to premium (<Cite s={SRC.packages} />, June 2026). Aziza 1BR packages start at AED 34,500.
+              <p>
+                Market 1BR package range from budget to premium (<Cite s={SRC.packages} />, June 2026). Aziza 1BR packages start at AED 34,500.
+              </p>
             </dd>
           </div>
           <div className="space-y-1.5">
             <dt className="text-3xl font-heading font-semibold text-primary tabular-nums">AED 15k-35k</dt>
             <dd className="text-sm text-foreground/90 leading-relaxed">
-              Estimated DIY upfront furniture spend for a 1-2BR unit when managed yourself (<Cite s={SRC.diy} />, November 2026).
+              <p>
+                Estimated DIY upfront furniture spend for a 1-2BR unit when managed yourself (<Cite s={SRC.diy} />, November 2026).
+              </p>
             </dd>
           </div>
         </dl>

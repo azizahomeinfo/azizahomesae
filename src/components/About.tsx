@@ -50,7 +50,7 @@ const About = () => {
             <div className="flex flex-wrap gap-6 pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
               >
                 <span>
                   {t("about.meetFounder", {
@@ -61,7 +61,7 @@ const About = () => {
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
               >
                 <span>
                   {t("about.exploreServices", { defaultValue: "Explore our services" })}

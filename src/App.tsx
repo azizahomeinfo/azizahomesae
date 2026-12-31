@@ -1,6 +1,4 @@
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, matchRoutes } from "react-router-dom";
 import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
@@ -86,24 +84,21 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <PageLoadError>
-      <Suspense fallback={null}>
-        <Routes>
-          {pageRoutes.map(({ path, Page }) => (
-            <Route key={path} path={path} element={<Page />} />
-          ))}
-          <Route path="/workspace/*" element={
-            <Suspense fallback={null}><Workspace /></Suspense>
-          } />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-      </PageLoadError>
-    </TooltipProvider>
+    <Sonner />
+    <PageLoadError>
+    <Suspense fallback={null}>
+      <Routes>
+        {pageRoutes.map(({ path, Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
+        <Route path="/workspace/*" element={
+          <Suspense fallback={null}><Workspace /></Suspense>
+        } />
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+    </PageLoadError>
   </QueryClientProvider>
 );
 

@@ -202,7 +202,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
                     <Link
                       to="/packages"
                       onClick={onPackageClick}
-                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] text-sm font-medium underline underline-offset-4 ${
+                      className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] text-sm font-medium underline underline-offset-4 ${
                         isFeatured
                           ? "text-primary-foreground hover:opacity-80"
                           : "text-foreground hover:text-primary"
@@ -235,7 +235,7 @@ const Packages = ({ onPackageClick }: PackagesProps) => {
           </p>
           <Link
             to="/turnkey-vs-interior-designer-dubai"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 shrink-0 hover:opacity-80"
+            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 shrink-0 hover:opacity-80"
           >
             <span>
               {t("packages.compareCta", { defaultValue: "Read the 2026 cost comparison" })}

@@ -149,7 +149,7 @@ const Hero = () => {
                     data-hero-interactive={item.key}
                     aria-pressed={selected}
                     onClick={() => setLayout(item.key)}
-                    className={`min-h-[42px] px-3.5 sm:px-4 text-sm font-medium transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] px-3.5 sm:px-4 text-sm font-medium transition-colors ${
                       selected
                         ? "bg-primary text-primary-foreground"
                         : "bg-background text-foreground hover:bg-background/80"

@@ -202,19 +202,19 @@ const CaseStudy = () => {
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-6 text-sm pt-2">
-              <Link to="/packages" className="text-primary font-medium underline underline-offset-4">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm pt-2">
+              <Link to="/packages" className="inline-flex items-center min-h-[44px] text-primary font-medium underline underline-offset-4">
                 View all package prices
               </Link>
               {areaPage && (
                 <Link
                   to={`/furnishing/${areaPage.slug}`}
-                  className="text-primary font-medium underline underline-offset-4"
+                  className="inline-flex items-center min-h-[44px] text-primary font-medium underline underline-offset-4"
                 >
                   Apartment furnishing in {areaPage.areaName}
                 </Link>
               )}
-              <Link to="/portfolio" className="text-foreground font-medium underline underline-offset-4">
+              <Link to="/portfolio" className="inline-flex items-center min-h-[44px] text-foreground font-medium underline underline-offset-4">
                 Back to full portfolio
               </Link>
             </div>

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ReactDOMServer from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import App, { pageFileFor } from './App';
 import { providePages } from './lazyPage';
 import './i18n/config';
@@ -39,7 +39,7 @@ function pagePreloads(url: string): string[] {
 }
 
 export function render(url: string) {
-  const helmetContext: { helmet?: any } = {};
+  const helmetContext: { helmet?: HelmetServerState } = {};
   
   const html = ReactDOMServer.renderToString(
     <HelmetProvider context={helmetContext}>
@@ -53,6 +53,12 @@ export function render(url: string) {
   const preloads = pagePreloads(url)
     .map((href) => `<link rel="modulepreload" crossorigin href="${href}">`)
     .join('');
-  const link = { toString: () => `${helmet.link.toString()}${preloads}` };
-  return { html, helmet: { ...helmet, link } };
+  // Preload the homepage LCP photograph so browsers fetch it in parallel with CSS/JS
+  const heroAsset = url === '/' ? manifest['src/assets/case-palace-emaar-beachfront-1.webp']?.file : undefined;
+  const imagePreload = heroAsset
+    ? `<link rel="preload" as="image" href="/${heroAsset}" fetchpriority="high">`
+    : '';
+  const existingLinks = helmet?.link?.toString() ?? '';
+  const link = { toString: () => `${existingLinks}${imagePreload}${preloads}` };
+  return { html, helmet: helmet ? { ...helmet, link } : { link } };
 }

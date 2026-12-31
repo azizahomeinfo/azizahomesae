@@ -136,7 +136,7 @@ const Contact = () => {
                   <a
                     href={BRAND_CONTACT.emailHref}
                     dir="ltr"
-                    className="inline-block text-base text-foreground/90 hover:text-primary underline underline-offset-4"
+                    className="inline-flex items-center min-h-[44px] text-base text-foreground/90 hover:text-primary underline underline-offset-4"
                   >
                     {BRAND_CONTACT.email}
                   </a>
@@ -151,7 +151,7 @@ const Contact = () => {
                   <a
                     href={BRAND_CONTACT.phoneHref}
                     dir="ltr"
-                    className="inline-block text-base text-foreground/90 hover:text-primary underline underline-offset-4"
+                    className="inline-flex items-center min-h-[44px] text-base text-foreground/90 hover:text-primary underline underline-offset-4"
                   >
                     {BRAND_CONTACT.phoneDisplay}
                   </a>

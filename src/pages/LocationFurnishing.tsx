@@ -441,15 +441,15 @@ const LocationFurnishing = () => {
 
             <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-foreground/90 pt-2">
               {page.relatedBlog && (
-                <span>
+                <p>
                   Related guide:{" "}
                   <Link to={page.relatedBlog.href} className="text-primary font-medium underline underline-offset-4">
                     {page.relatedBlog.title}
                   </Link>
-                </span>
+                </p>
               )}
               {page.relatedBlog?.href !== "/blog/cost-to-furnish-apartment-dubai" && (
-                <span>
+                <p>
                   Budgeting?{" "}
                   <Link
                     to="/blog/cost-to-furnish-apartment-dubai"
@@ -457,9 +457,9 @@ const LocationFurnishing = () => {
                   >
                     How much it costs to furnish an apartment in Dubai (2026)
                   </Link>
-                </span>
+                </p>
               )}
-              <span>
+              <p>
                 Real project:{" "}
                 <Link
                   to="/portfolio/palace-emaar-beachfront"
@@ -467,7 +467,7 @@ const LocationFurnishing = () => {
                 >
                   Palace, Emaar Beachfront case study
                 </Link>
-              </span>
+              </p>
             </div>
           </div>
         </section>

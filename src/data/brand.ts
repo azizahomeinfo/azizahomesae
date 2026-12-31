@@ -205,3 +205,19 @@ export const BRAND_CONTACT = {
   disambiguation:
     "Aziza Home is an independent Dubai interior design studio founded in 2022 and is not affiliated with Azizi Developments.",
 } as const;
+
+export const DUBAI_AREAS: ReadonlyArray<{ slug: string; name: string }> = [
+  { slug: "dubai-marina", name: "Dubai Marina" },
+  { slug: "downtown-dubai", name: "Downtown Dubai" },
+  { slug: "business-bay", name: "Business Bay" },
+  { slug: "jumeirah-village-circle", name: "Jumeirah Village Circle" },
+  { slug: "palm-jumeirah", name: "Palm Jumeirah" },
+  { slug: "dubai-hills-estate", name: "Dubai Hills Estate" },
+  { slug: "city-walk", name: "City Walk" },
+  { slug: "jbr", name: "JBR (Jumeirah Beach Residence)" },
+  { slug: "dubai-creek-harbour", name: "Dubai Creek Harbour" },
+  { slug: "damac-hills", name: "Damac Hills" },
+  { slug: "arabian-ranches", name: "Arabian Ranches" },
+  { slug: "meydan", name: "Meydan & MBR City" },
+  { slug: "jumeirah-lakes-towers", name: "JLT (Jumeirah Lakes Towers)" },
+];

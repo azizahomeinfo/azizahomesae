@@ -62,7 +62,7 @@ const Navigation = ({ overHero = false }: NavigationProps) => {
         <div className="flex h-[72px] items-center justify-between gap-6">
           <Link
             to="/"
-            className="flex items-center shrink-0 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="flex items-center min-h-[44px] shrink-0 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             aria-label="Aziza Home homepage"
           >
             <img

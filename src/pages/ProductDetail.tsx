@@ -60,13 +60,13 @@ const ProductDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen">
+      <div className="min-h-[100svh] flex flex-col bg-background">
         <Navigation />
-        <div className="container mx-auto px-4 py-20 flex items-center justify-center">
+        <main id="main-content" className="flex-1 container mx-auto px-5 pt-[120px] pb-20 flex items-center justify-center">
           <div className="text-center">
             <p className="text-muted-foreground">Loading product...</p>
           </div>
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -74,19 +74,35 @@ const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen">
+      <div className="min-h-[100svh] flex flex-col bg-background">
+        <Helmet>
+          <title>Product Not Found | Aziza Home</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
         <Navigation />
-        <div className="container mx-auto px-4 py-20">
-          <div className="text-center">
-            <h1 className="text-2xl font-heading mb-4">Product not found</h1>
-            <Link to="/">
-              <Button variant="outline">
-                <ArrowLeft className="w-4 h-4 mr-2" />
+        <main id="main-content" className="flex-1 container mx-auto px-5 pt-[120px] pb-20 flex items-center justify-center">
+          <div className="text-center space-y-5 max-w-md">
+            <h1 className="text-3xl font-heading font-semibold text-foreground">Product not found</h1>
+            <p className="text-base text-muted-foreground">
+              This individual item is unavailable. Explore our fixed-scope apartment furnishing packages from AED 26,000.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <Link
+                to="/packages"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+              >
+                View furnishing packages
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 Back to home
-              </Button>
-            </Link>
+              </Link>
+            </div>
           </div>
-        </div>
+        </main>
         <Footer />
       </div>
     );

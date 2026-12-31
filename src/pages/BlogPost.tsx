@@ -492,7 +492,7 @@ const BlogPost = () => {
                     </h2>
                     <Link
                       to="/blog"
-                      className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
+                      className="inline-flex items-center min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors"
                     >
                       All articles
                     </Link>

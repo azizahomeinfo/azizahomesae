@@ -103,7 +103,7 @@ const StyleThemesBand = () => {
               </p>
               <Link
                 to="/packages"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 pt-1 hover:opacity-80"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 pt-1 hover:opacity-80"
               >
                 <span>
                   {t("styles.compareInTheme", {
@@ -172,7 +172,7 @@ const StyleThemesBand = () => {
                     type="button"
                     onClick={() => setActiveTier(tier.key)}
                     aria-pressed={activeTier === tier.key}
-                    className={`min-h-[40px] px-4 text-sm font-medium transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] px-4 text-sm font-medium transition-colors ${
                       activeTier === tier.key
                         ? "bg-primary text-primary-foreground"
                         : "bg-background text-foreground hover:bg-background/80"

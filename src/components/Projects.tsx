@@ -83,7 +83,7 @@ const Projects = () => {
             <div className="flex flex-wrap gap-6">
               <Link
                 to="/portfolio/palace-emaar-beachfront"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
               >
                 <span>
                   {t("projects.caseStudyCta", {
@@ -94,7 +94,7 @@ const Projects = () => {
               </Link>
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
               >
                 <span>{t("projects.fullGalleryCta", { defaultValue: "Full gallery" })}</span>
               </Link>
