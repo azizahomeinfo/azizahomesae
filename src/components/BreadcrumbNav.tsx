@@ -53,7 +53,7 @@ const BreadcrumbNav = ({ items }: BreadcrumbNavProps) => {
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link to="/" className="flex items-center gap-1.5">
-                <Home className="h-4 w-4" />
+                <Home className="h-4 w-4" aria-hidden="true" />
                 <span>Home</span>
               </Link>
             </BreadcrumbLink>

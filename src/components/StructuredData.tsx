@@ -42,7 +42,7 @@ const StructuredData = () => {
         "contactType": "Customer Service",
         "email": "info@azizahomes.com",
         "areaServed": ["AE"],
-        "availableLanguage": ["English", "Arabic"]
+        "availableLanguage": ["English", "Arabic", "Chinese", "German", "French", "Italian", "Russian"]
       }
     ],
     "sameAs": [
@@ -66,7 +66,7 @@ const StructuredData = () => {
     "url": baseUrl,
     "telephone": "+971-55-977-9635",
     "email": "info@azizahomes.com",
-    "priceRange": "AED 26,000–115,000",
+    "priceRange": "AED 26,000-115,000",
     "currenciesAccepted": "AED, USD, EUR",
     "paymentAccepted": "Cash, Credit Card, Bank Transfer",
     // Service-area business: no public street address (matches the Google
@@ -155,9 +155,10 @@ const StructuredData = () => {
         }
       ],
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000",
+        "lowPrice": 26000,
+        "highPrice": 115000,
         "priceCurrency": "AED"
       },
       "category": "Turnkey Furnishing Package",
@@ -230,9 +231,11 @@ const StructuredData = () => {
         "address": { "@type": "PostalAddress", "addressCountry": "AE" }
       },
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "lowPrice": 26000,
+        "highPrice": 115000,
+        "priceCurrency": "AED"
       }
     },
     {
@@ -253,9 +256,11 @@ const StructuredData = () => {
         "address": { "@type": "PostalAddress", "addressCountry": "AE" }
       },
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "lowPrice": 26000,
+        "highPrice": 115000,
+        "priceCurrency": "AED"
       }
     },
     {
@@ -276,9 +281,11 @@ const StructuredData = () => {
         "address": { "@type": "PostalAddress", "addressCountry": "AE" }
       },
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "lowPrice": 26000,
+        "highPrice": 115000,
+        "priceCurrency": "AED"
       },
       "additionalType": "Investment Property Service"
     },
@@ -300,9 +307,11 @@ const StructuredData = () => {
         "address": { "@type": "PostalAddress", "addressCountry": "AE" }
       },
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "availability": "https://schema.org/InStock",
-        "priceRange": "AED 26,000–115,000"
+        "lowPrice": 26000,
+        "highPrice": 115000,
+        "priceCurrency": "AED"
       }
     }
   ];

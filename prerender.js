@@ -59,13 +59,13 @@ const defaultConfig = { priority: '0.7', changefreq: 'monthly' }
 // is deliberately not counted: a menu edit is not new content. Pages built with useTranslation keep
 // much of their copy in src/i18n/locales, so those routes count that folder too.
 const PAGE_SOURCES = {
-  '/': ['src/i18n/locales', 'src/pages/Index.tsx', 'src/components/Hero.tsx', 'src/components/Projects.tsx', 'src/components/Packages.tsx', 'src/components/About.tsx', 'src/components/HomeFaq.tsx', 'src/data/homeFaqs.ts'],
+  '/': ['src/i18n/locales', 'src/pages/Index.tsx', 'src/components/Hero.tsx', 'src/components/Projects.tsx', 'src/components/Packages.tsx', 'src/components/StyleThemesBand.tsx', 'src/components/About.tsx', 'src/components/HomeFaq.tsx', 'src/data/homeFaqs.ts', 'src/data/brand.ts'],
   '/about': ['src/i18n/locales', 'src/pages/AboutUs.tsx'],
   '/services': ['src/i18n/locales', 'src/pages/Services.tsx'],
   '/packages': ['src/i18n/locales', 'src/pages/PackagesOverview.tsx'],
   '/portfolio': ['src/i18n/locales', 'src/pages/ProjectGallery.tsx', 'src/data/caseStudies.ts'],
   '/contact': ['src/i18n/locales', 'src/pages/ContactPage.tsx'],
-  '/blog': ['src/i18n/locales', 'src/pages/Blog.tsx'],
+  '/blog': ['src/i18n/locales', 'src/pages/Blog.tsx', 'src/data/blogPosts.ts'],
   '/minimalist-apartment-furnishing-dubai': ['src/pages/MinimalistApartmentDubai.tsx'],
   '/investors-furnishing-dubai': ['src/pages/InvestorsFurnishingDubai.tsx'],
   '/turnkey-vs-interior-designer-dubai': ['src/pages/TurnkeyVsInteriorDesigner.tsx'],
@@ -74,7 +74,7 @@ const PAGE_SOURCES = {
 }
 const pageSources = (route) => {
   if (PAGE_SOURCES[route]) return PAGE_SOURCES[route]
-  if (route.startsWith('/blog/')) return ['src/pages/BlogPost.tsx']
+  if (route.startsWith('/blog/')) return ['src/pages/BlogPost.tsx', 'src/data/blogPosts.ts']
   if (route.startsWith('/furnishing/')) return ['src/pages/LocationFurnishing.tsx', 'src/data/locationPages.ts']
   if (route.startsWith('/portfolio/')) return ['src/pages/CaseStudy.tsx', 'src/data/caseStudies.ts']
   return null
@@ -186,7 +186,7 @@ const routesToPrerender = [
   '/blog/cost-to-furnish-apartment-dubai',
   '/minimalist-apartment-furnishing-dubai',
   '/investors-furnishing-dubai',
-  // Location × intent landing pages (src/data/locationPages.ts) — keep in sync
+  // Location x intent landing pages (src/data/locationPages.ts) - keep in sync
   '/furnishing/dubai-marina',
   '/furnishing/downtown-dubai',
   '/furnishing/business-bay',
@@ -203,7 +203,7 @@ const routesToPrerender = [
   '/holiday-home-furnishing-dubai',
   '/villa-furnishing-dubai',
   '/turnkey-vs-interior-designer-dubai',
-  // Case studies (src/data/caseStudies.ts) — keep in sync
+  // Case studies (src/data/caseStudies.ts) - keep in sync
   '/portfolio/palace-emaar-beachfront'
   // Add specific product URLs here when you have them
   // Example: '/product/living-room-package',
@@ -231,7 +231,7 @@ const routesToPrerender = [
 
     // Which route this file was rendered for. dist/index.html doubles as the SPA fallback, so
     // /workspace is served the HOMEPAGE markup; main.tsx hydrated it anyway and React threw it away
-    // with "hydration failed" (#418/#423) — a flash of the marketing site and a page that looked
+    // with "hydration failed" (#418/#423) - a flash of the marketing site and a page that looked
     // broken on a hard refresh (Veronica, 2026-11-06). With the route stamped here, the client
     // hydrates only its own page and mounts fresh for everything else.
     html = upsertHeadTag(
@@ -302,7 +302,7 @@ const routesToPrerender = [
 
     // dist/index.html is also what the host serves, with status 200, for every URL that has no
     // file of its own: /workspace, /auth, and any mistyped or retired address. Raw, that is the
-    // homepage saying "index, follow" with canonical "/" — a soft 404 Google may index under the
+    // homepage saying "index, follow" with canonical "/" - a soft 404 Google may index under the
     // wrong URL (audit 2026-12-21: /this-does-not-exist, /projects, /blog/not-a-real-post all did).
     // The host cannot be told to answer 404 (it ignores _redirects status codes and _headers), so
     // before anything else runs, a non-root address turns that copy into noindex with no canonical.

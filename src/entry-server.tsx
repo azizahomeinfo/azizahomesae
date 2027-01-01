@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ReactDOMServer from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import App, { pageFileFor } from './App';
 import { providePages } from './lazyPage';
 import './i18n/config';
@@ -11,12 +11,12 @@ import './i18n/config';
 // the prerender imports them all up front.
 providePages(import.meta.glob<{ default: React.ComponentType }>('./pages/*.tsx', { eager: true }));
 
-// A page's chunk would otherwise only be discovered after the main bundle has run — a whole extra
+// A page's chunk would otherwise only be discovered after the main bundle has run - a whole extra
 // round trip before the page can hydrate. A modulepreload for the chunk and its own imports starts
 // them alongside the main bundle. Read from the client build's manifest (vite.config.ts `manifest`);
 // prerender.js copies Helmet's <link> tags into each page's <head>, so they ride along with those.
 // They are NOT rendered as a <Helmet> next to the router: an extra sibling shifts every useId on
-// the server, so Radix aria-controls/aria-describedby ids stopped matching the client's (silently —
+// the server, so Radix aria-controls/aria-describedby ids stopped matching the client's (silently;
 // React 18 does not check attributes when hydrating).
 type Chunk = { file: string; isEntry?: boolean; imports?: string[] };
 const manifest: Record<string, Chunk> = JSON.parse(
@@ -39,7 +39,7 @@ function pagePreloads(url: string): string[] {
 }
 
 export function render(url: string) {
-  const helmetContext: { helmet?: any } = {};
+  const helmetContext: { helmet?: HelmetServerState } = {};
   
   const html = ReactDOMServer.renderToString(
     <HelmetProvider context={helmetContext}>
@@ -53,6 +53,12 @@ export function render(url: string) {
   const preloads = pagePreloads(url)
     .map((href) => `<link rel="modulepreload" crossorigin href="${href}">`)
     .join('');
-  const link = { toString: () => `${helmet.link.toString()}${preloads}` };
-  return { html, helmet: { ...helmet, link } };
+  // Preload the homepage LCP photograph so browsers fetch it in parallel with CSS/JS
+  const heroAsset = url === '/' ? manifest['src/assets/case-palace-emaar-beachfront-1.webp']?.file : undefined;
+  const imagePreload = heroAsset
+    ? `<link rel="preload" as="image" href="/${heroAsset}" fetchpriority="high">`
+    : '';
+  const existingLinks = helmet?.link?.toString() ?? '';
+  const link = { toString: () => `${existingLinks}${imagePreload}${preloads}` };
+  return { html, helmet: helmet ? { ...helmet, link } : { link } };
 }

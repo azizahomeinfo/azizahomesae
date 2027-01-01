@@ -1,185 +1,128 @@
-import { ArrowRight, Check, MessageCircle, Camera, Users, Clock, MapPin, Send, Palette, Package, Sparkles } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import StructuredData from "@/components/StructuredData";
+import MarketFacts from "@/components/MarketFacts";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
-import { Helmet } from "react-helmet-async";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import hero from "@/assets/investors-furnishing-hero.webp";
+import { LAYOUTS, PACKAGE_TIERS } from "@/data/brand";
+import { highPriorityImgProps, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
+import Reveal from "@/components/Reveal";
+import hero from "@/assets/portfolio-19.webp";
 import g1 from "@/assets/portfolio-1.webp";
-import g2 from "@/assets/portfolio-2.webp";
+import g2 from "@/assets/package-3.webp";
 import g3 from "@/assets/portfolio-10.webp";
-import g4 from "@/assets/portfolio-12.webp";
+import g4 from "@/assets/portfolio-20.webp";
 import g5 from "@/assets/portfolio-15.webp";
 import g6 from "@/assets/portfolio-18.webp";
 
 const PATH = "/investors-furnishing-dubai";
 const TITLE = "Dubai Apartment Furnishing Packages for Investors | Aziza Home";
 const DESCRIPTION =
-  "Turnkey apartment furnishing packages in Dubai for investors, landlords and holiday-home owners. Improve rental appeal with design, sourcing, delivery, installation and styling by Aziza Home.";
+  "Turnkey apartment furnishing packages in Dubai for investors and landlords: design, sourcing, tower permits, installation and styling from AED 26,000.";
 const KEYWORDS =
-  "dubai apartment furnishing packages, apartment furnishing dubai, investor furnishing dubai, rental-ready apartment dubai, holiday home furnishing dubai, airbnb furnishing dubai, turnkey furnishing dubai, furniture packages dubai, long-term rental furnishing dubai";
+  "dubai apartment furnishing packages, apartment furnishing dubai, investor furnishing dubai, rental-ready apartment dubai, holiday home furnishing dubai, airbnb furnishing dubai, turnkey furnishing dubai, furniture packages dubai";
 
-const WA_BASE = "https://wa.me/971559779635";
-const WA_MSG = encodeURIComponent("Hi, I would like to know more about your furnishing packages!");
-const waLink = (tracking: string) => `${WA_BASE}?text=${WA_MSG}`;
+const WA_LINK = whatsappUrl("Hi Aziza Home, I would like the investor furnishing package guide for my Dubai apartment.");
 
-// Conversion tracking — fires to Google Ads / GA4 (gtag), GTM dataLayer,
-// Meta Pixel (fbq) if loaded, and a first-party log in ab_events.
-const trackWhatsAppClick = (tracking: string, label: string) => {
-  if (typeof window === "undefined") return;
-  const w = window as any;
-  const payload = {
-    cta_id: tracking,
-    cta_label: label,
-    page_path: PATH,
-    destination: "whatsapp",
-  };
-  try {
-    // Google Ads / GA4
-    if (typeof w.gtag === "function") {
-      w.gtag("event", "whatsapp_click", {
-        ...payload,
-        event_category: "engagement",
-        event_label: tracking,
-        transport_type: "beacon",
-      });
-      // Google Ads conversion — replace AW-XXXX/abcDEF with your conversion ID/label
-      if (w.GOOGLE_ADS_CONVERSION_ID) {
-        w.gtag("event", "conversion", {
-          send_to: w.GOOGLE_ADS_CONVERSION_ID,
-          event_callback: () => {},
-        });
-      }
-    }
-    // GTM dataLayer fallback
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: "whatsapp_click", ...payload });
-    // Meta Pixel (if present)
-    if (typeof w.fbq === "function") {
-      w.fbq("trackCustom", "WhatsAppClick", payload);
-    }
-  } catch (_) { /* never block navigation */ }
-
-  // First-party log (non-blocking, fire-and-forget)
-  try {
-    const sessionId =
-      w.sessionStorage?.getItem("aziza_session_id") ||
-      (() => {
-        const id = `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-        try { w.sessionStorage?.setItem("aziza_session_id", id); } catch (_) {}
-        return id;
-      })();
-    void import("@/integrations/supabase/client").then(({ supabase }) => {
-      supabase.from("ab_events").insert({
-        session_id: sessionId,
-        path: PATH,
-        experiment: "investors_lp",
-        variant: tracking,
-        event_type: "whatsapp_click",
-        language: typeof navigator !== "undefined" ? navigator.language : null,
-      });
-    });
-  } catch (_) { /* ignore */ }
-};
-
-const portfolio = [
-  { src: g1, label: "Downtown Dubai 2BR" },
-  { src: g2, label: "JVC 1BR" },
-  { src: g3, label: "Business Bay Apartment" },
-  { src: g4, label: "Dubai Marina Rental Setup" },
-  { src: g5, label: "Creek Harbour Furnishing" },
-  { src: g6, label: "Holiday Home Ready Setup" },
+const PORTFOLIO_PLATES = [
+  { src: g1, width: 1600, height: 1280, label: "Palace Emaar Beachfront, 2BR" },
+  { src: g2, width: 1290, height: 895, label: "JVC 1BR rental-ready setup" },
+  { src: g3, width: 998, height: 1280, label: "Business Bay investor apartment" },
+  { src: g4, width: 1290, height: 895, label: "Fluted oak rental bedroom" },
+  { src: g5, width: 1600, height: 1142, label: "Dubai Harbour holiday suite" },
+  { src: g6, width: 1280, height: 1920, label: "Feature media wall installation" },
 ];
 
-const packages = [
+const ROI_PILLARS = [
+  {
+    title: "Listing photos that convert",
+    desc: "Styled interiors stand out immediately on Property Finder, Bayut, Airbnb and Booking.com where first impressions drive enquiries.",
+  },
+  {
+    title: "Move-in convenience for executive tenants",
+    desc: "Relocating professionals and corporate tenants routinely pay a premium to avoid buying furniture and booking tower passes themselves.",
+  },
+  {
+    title: "Faster handover to rental income",
+    desc: "One Dubai studio manages procurement, building NOCs, service elevators, installation and styling in 7-20 days.",
+  },
+];
+
+const INVESTOR_TIERS = [
   {
     name: "Essential",
-    tag: "Clean and rental-ready",
-    desc: "For investors who want a complete setup without wall design.",
-    points: ["Furniture", "Curtains", "Rugs", "Basic décor", "Delivery & installation"],
+    subtitle: "Clean and durable for long-term leases",
+    desc: "Complete apartment furniture, curtains, rugs, lighting and decor with no wall works.",
+    points: ["Complete room furniture", "Curtains, rugs and lighting", "Curated decor", "Permits, delivery and installation"],
   },
   {
     name: "Premium",
-    tag: "Most popular for ROI-focused investors",
-    desc: "Stronger visual appeal and better listing photos.",
-    points: ["Complete furnishing", "Enhanced styling", "Feature wall / wall enhancement", "Stronger visual impact"],
+    subtitle: "Most chosen by ROI-focused investors",
+    desc: "Everything in Essential plus a focal living-area feature wall and 1 to 4 wall finishes for stronger listing photos.",
+    points: ["Complete apartment furnishing", "Designed living-room feature wall", "1 to 4 wallpaper or paint finishes", "Photo-ready styling"],
     featured: true,
   },
   {
     name: "Luxury",
-    tag: "For premium listings and holiday homes",
-    desc: "Higher-value apartments and stronger market positioning.",
-    points: ["Complete furnishing", "Upgraded wall design", "Richer styling", "More premium finish"],
+    subtitle: "Prime waterfront towers & high-rate holiday homes",
+    desc: "Full architectural wall treatments across living room and bedrooms with richer natural textures.",
+    points: ["Complete apartment furnishing", "Living & bedroom feature walls", "Upgraded millwork & textiles", "Gallery-grade handover styling"],
   },
 ];
 
-const pricing = [
-  { layout: "Studio", essential: "from AED 26,000", premium: "from AED 30,500", luxury: "from AED 52,500" },
-  { layout: "1 Bedroom", essential: "from AED 34,500", premium: "from AED 42,000", luxury: "from AED 76,000" },
-  { layout: "2 Bedroom", essential: "from AED 46,000", premium: "from AED 63,500", luxury: "from AED 98,500" },
-  { layout: "3 Bedroom", essential: "from AED 60,500", premium: "from AED 84,000", luxury: "from AED 115,000" },
+const STEPS = [
+  { title: "Send apartment details", desc: "Share building name, floor plan, target rental strategy and handover date." },
+  { title: "Select tier & style theme", desc: "Choose Essential, Premium or Luxury in one of seven curated palettes." },
+  { title: "We furnish on site", desc: "Our team handles tower permits, deliveries, wall works, assembly and styling." },
+  { title: "List or hand to your operator", desc: "Receive photo-ready keys in 7-20 days without flying to Dubai." },
 ];
 
-const steps = [
-  { icon: Send, title: "Send Apartment Details", desc: "Location, layout, timeline, and rental goal." },
-  { icon: Palette, title: "Choose Package & Design", desc: "Essential, Premium, or Luxury direction." },
-  { icon: Package, title: "We Furnish and Style", desc: "Sourcing, delivery, installation, styling, handover." },
-  { icon: Sparkles, title: "List, Lease, or Launch", desc: "Ready for long-term rental or holiday-home setup." },
-];
-
-const faqs = [
+const FAQS = [
   {
-    q: "How long does furnishing take?",
-    a: "Standard furnishing usually takes 7–20 days (depending on package and layout) after payment, site access, and final confirmation. Fast-track may be available subject to stock and building access.",
+    q: "How long does investor furnishing take?",
+    a: "Standard apartment packages complete in 7-20 days from confirmation and building access, depending on package tier and unit size.",
   },
   {
-    q: "Can furnishing increase my rental income?",
-    a: "Professional furnishing can improve rental appeal and help position the apartment at a stronger rental level. Based on selected previous projects, long-term rental positioning may increase around 15%–20%, depending on location, market demand, unit condition, and management quality.",
+    q: "Can furnishing increase my Dubai rental income?",
+    a: "Sourced Dubai market data (Real Estate Club Dubai, July 2026) shows furnished apartments typically command 15-30% higher rents than unfurnished equivalents, around 20% on average. Actual returns depend on tower, pricing, demand and management.",
   },
   {
-    q: "Can I choose individual items?",
-    a: "Our standard packages are curated by Aziza Home. Clients choose the package tier and design direction. Individual item selection is not included in the standard package.",
+    q: "Can I pick individual retail furniture items?",
+    a: "Standard turnkey packages are curated by Aziza Home around seven cohesive style themes so delivery remains fast and price stays fixed. Custom briefs are quoted separately.",
   },
   {
-    q: "Do you work with overseas owners?",
-    a: "Yes. We can coordinate remotely with overseas landlords and investors, including updates, installation, and handover.",
+    q: "Do you coordinate remotely with overseas landlords?",
+    a: "Yes. Most of our investor clients live outside the UAE. You approve the scope remotely and we manage building access, installation and handover directly with you or your property manager.",
   },
   {
-    q: "Are appliances included?",
-    a: "No. Package prices exclude appliances. We can quote an appliance package as an add-on.",
+    q: "Are appliances included in the package prices?",
+    a: "No. Listed prices exclude 5% VAT and kitchen/laundry appliances. We can quote an appliance package as a separate add-on.",
   },
 ];
 
-const CTA = ({ label, tracking, variant = "default", size = "lg", className = "" }: { label: string; tracking: string; variant?: "default" | "outline" | "secondary"; size?: "default" | "lg"; className?: string }) => (
-  <a
-    href={waLink(tracking)}
-    target="_blank"
-    rel="noopener noreferrer"
-    data-cta={tracking}
-    aria-label={label}
-    onClick={() => trackWhatsAppClick(tracking, label)}
-    onAuxClick={() => trackWhatsAppClick(tracking, label)}
-  >
-    <Button size={size} variant={variant} className={className}>
-      <MessageCircle className="mr-2 h-4 w-4" />
-      {label}
-    </Button>
-  </a>
-);
+const TOP_INVESTOR_AREAS = [
+  { slug: "dubai-marina", name: "Dubai Marina" },
+  { slug: "downtown-dubai", name: "Downtown Dubai" },
+  { slug: "business-bay", name: "Business Bay" },
+  { slug: "jumeirah-village-circle", name: "JVC" },
+  { slug: "dubai-creek-harbour", name: "Dubai Creek Harbour" },
+  { slug: "jumeirah-lakes-towers", name: "JLT" },
+];
 
 const InvestorsFurnishingDubai = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: FAQS.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -192,23 +135,23 @@ const InvestorsFurnishingDubai = () => {
     serviceType: "Apartment Furnishing for Investors",
     provider: {
       "@type": "LocalBusiness",
-      "@id": `https://www.azizahomes.com#localbusiness`,
+      "@id": "https://www.azizahomes.com#localbusiness",
       name: "Aziza Home",
       areaServed: "Dubai, United Arab Emirates",
       url: "https://www.azizahomes.com",
     },
     areaServed: "Dubai",
     description: DESCRIPTION,
-    offers: pricing.map((p) => ({
+    offers: LAYOUTS.map((l) => ({
       "@type": "Offer",
-      name: `${p.layout} Furnishing Package`,
+      name: `${l.label} Furnishing Package`,
       priceCurrency: "AED",
-      price: p.essential.replace(/[^0-9.]/g, ""),
+      price: String(PACKAGE_TIERS[0].prices[l.key]),
     })),
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-[100svh] bg-background">
       <MultilingualSEO title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} path={PATH} />
       <StructuredData />
       <Helmet>
@@ -217,248 +160,311 @@ const InvestorsFurnishingDubai = () => {
       </Helmet>
       <Navigation />
 
-      {/* Hero */}
-      <section className="relative pt-24 pb-12 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={hero} alt="Premium furnished Dubai apartment with skyline view" width={1920} height={1080} fetchPriority="high" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
-        </div>
-        <div className="container mx-auto px-4 pt-4">
-          <BreadcrumbNav items={[{ label: "Investor Furnishing Dubai" }]} />
-        </div>
-        <div className="container mx-auto px-4 pt-8 md:pt-16 pb-6 max-w-4xl text-center">
-          <span className="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-xs md:text-sm font-medium mb-5 tracking-wide uppercase">
-            For Dubai Investors & Landlords
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-5 leading-[1.05] tracking-tight">
-            Furnish Faster.<br className="hidden sm:block" /> Rent Better. Earn More.
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
-            Turnkey furnishing packages for Dubai investors, landlords, and holiday-home owners who want their apartment ready to list, lease, and perform.
-          </p>
-          <p className="text-sm md:text-base text-muted-foreground/80 mb-8 max-w-xl mx-auto">
-            Studio, 1BR, 2BR and 3BR packages — from design direction to sourcing, delivery, installation, styling and handover.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <CTA label="Get Investor Package Guide on WhatsApp" tracking="cta_hero_whatsapp_investor_guide" />
-            <a href="#portfolio">
-              <Button size="lg" variant="outline">View Before & After Results</Button>
-            </a>
-          </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-primary" /> Dubai-based team</span>
-            <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-primary" /> Investor-focused packages</span>
-          </div>
-        </div>
-      </section>
+      <main id="main-content" className="pt-[72px]">
+        {/* Architectural Split Investor Cover */}
+        <section className="py-10 md:py-16 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-8">
+            <BreadcrumbNav items={[{ label: "Investor Furnishing Dubai" }]} />
 
-      {/* Portfolio Proof */}
-      <section id="portfolio" className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10 max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">See How Furnishing Changes the Value Perception of a Property</h2>
-            <p className="text-muted-foreground">
-              In Dubai's rental market, presentation matters. A well-furnished apartment can look more premium online, attract stronger tenant interest, and help owners position the property more competitively.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-6xl mx-auto">
-            {portfolio.map((img) => (
-              <div key={img.label} className="group relative aspect-square overflow-hidden rounded-lg bg-muted">
-                <img src={img.src} alt={`${img.label} — furnished by Aziza Home`} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                  <span className="text-white text-xs md:text-sm font-medium">{img.label}</span>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-6">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.85rem] font-heading font-semibold text-foreground leading-[0.97] tracking-[-0.025em]">
+                  Furnish faster. Rent better in Dubai.
+                </h1>
+                <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[52ch]">
+                  Fixed-scope turnkey furnishing packages from AED 26,000 for Dubai investors, landlords and holiday-home owners. Design, sourcing, tower permits, installation and styling delivered in 7-20 days.
+                </p>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5 pt-1">
+                  <a
+                    href={WA_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="cta_hero_whatsapp_investor_guide"
+                    onClick={() =>
+                      trackWhatsAppClick("cta_hero_whatsapp_investor_guide", "Get Investor Package Guide", PATH, true)
+                    }
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Get investor package guide on WhatsApp</span>
+                  </a>
+                  <a
+                    href="#investor-portfolio"
+                    className="inline-flex items-center justify-center sm:justify-start min-h-[46px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    View delivered apartments
+                  </a>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Studio, 1BR, 2BR &amp; 3BR packages · Remote handover for overseas owners
+                </p>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+                  <img
+                    src={hero}
+                    alt="Turnkey furnished Dubai investment apartment with sunlit terrace"
+                    width={1600}
+                    height={1279}
+                    decoding="async"
+                    {...highPriorityImgProps}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <CTA label="Send My Apartment Details on WhatsApp" tracking="cta_portfolio_whatsapp" />
-          </div>
-        </div>
-      </section>
-
-      {/* ROI Education */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Furnished Apartments Can Rent Better</h2>
-            <div className="max-w-3xl mx-auto text-muted-foreground space-y-3">
-              <p>An unfurnished apartment often competes mainly on price. A professionally furnished apartment competes on lifestyle, convenience, and visual appeal.</p>
-              <p>Based on selected previous Aziza Home projects, professionally furnished apartments may achieve around <span className="text-foreground font-semibold">15%–20% higher rental positioning</span> for long-term rentals, depending on the building, location, unit condition, market demand, and furnishing quality.</p>
-              <p>For holiday homes, design-led furnishing helps your listing stand out on Airbnb and short-term rental platforms, where photos and first impressions strongly influence bookings.</p>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-5 mb-8">
-            {[
-              { icon: Camera, title: "Better Photos", desc: "A styled apartment performs better visually on property portals and holiday-home platforms." },
-              { icon: Users, title: "Stronger Tenant Appeal", desc: "Move-in-ready homes attract tenants who value convenience and presentation." },
-              { icon: Clock, title: "Faster Rental Readiness", desc: "We manage sourcing, delivery, installation, styling, and handover." },
-            ].map((c) => (
-              <div key={c.title} className="bg-card border border-border rounded-lg p-6">
-                <c.icon className="h-6 w-6 text-primary mb-3" />
-                <h3 className="font-semibold mb-2">{c.title}</h3>
-                <p className="text-sm text-muted-foreground">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground/80 text-center max-w-2xl mx-auto mb-8 italic">
-            Rental results are not guaranteed and depend on market conditions, pricing, location, and property management.
-          </p>
-          <div className="text-center">
-            <CTA label="Get Investor Package Guide" tracking="cta_roi_whatsapp" />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Packages */}
-      <section className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Choose the Package That Matches Your Investment Goal</h2>
+        {/* Delivered Portfolio Proof */}
+        <section id="investor-portfolio" className="py-16 md:py-24 bg-secondary">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <div className="grid lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-7">
+                <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground leading-[1.06]">
+                  How turnkey furnishing lifts perceived property value
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-base text-foreground/90 leading-relaxed">
+                  Unfurnished units compete mainly on price. Styled move-in ready apartments compete on light, proportion and convenience.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PORTFOLIO_PLATES.map((plate, idx) => (
+                <Reveal key={plate.label} as="figure" delay={(idx % 3) * 60} className="bg-background overflow-hidden">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={plate.src}
+                      alt={`${plate.label} furnished by Aziza Home`}
+                      width={plate.width}
+                      height={plate.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-sm font-medium text-foreground">
+                    {plate.label}
+                  </figcaption>
+                </Reveal>
+              ))}
+            </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {packages.map((p) => (
-              <div key={p.name} className={`relative bg-card rounded-lg border p-6 flex flex-col ${p.featured ? "border-primary shadow-lg md:-translate-y-2" : "border-border"}`}>
-                {p.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-medium bg-primary text-primary-foreground px-3 py-1 rounded-full">
-                    MOST POPULAR
-                  </span>
-                )}
-                <h3 className="text-2xl font-semibold mb-1">{p.name}</h3>
-                <p className="text-xs uppercase tracking-wide text-primary mb-3">{p.tag}</p>
-                <p className="text-sm text-muted-foreground mb-4">{p.desc}</p>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2 text-sm">
-                      <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{pt}</span>
+        </section>
+
+        {/* ROI Pillars + Sourced Market Facts */}
+        <section className="py-16 md:py-20 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+              Why furnished apartments lease faster
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+              {ROI_PILLARS.map((pillar) => (
+                <div key={pillar.title} className="space-y-2.5">
+                  <h3 className="text-2xl font-heading font-semibold text-foreground">{pillar.title}</h3>
+                  <p className="text-base text-foreground/90 leading-relaxed">{pillar.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Rental performance is not guaranteed and depends on building demand, pricing, location and property management.
+            </p>
+          </div>
+        </section>
+
+        <MarketFacts />
+
+        {/* 3 Investor Tiers */}
+        <section className="py-16 md:py-24 bg-secondary">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+              Choose the tier that matches your rental strategy
+            </h2>
+            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+              {INVESTOR_TIERS.map((tier) => (
+                <article
+                  key={tier.name}
+                  className={`p-7 flex flex-col gap-5 ${
+                    tier.featured ? "bg-primary text-primary-foreground" : "bg-background text-foreground"
+                  }`}
+                >
+                  <div className="space-y-1">
+                    <h3 className="text-2xl font-heading font-semibold">{tier.name}</h3>
+                    <p
+                      className={`text-sm font-medium ${
+                        tier.featured ? "text-primary-foreground/85" : "text-primary"
+                      }`}
+                    >
+                      {tier.subtitle}
+                    </p>
+                  </div>
+                  <p className={`text-base leading-relaxed ${tier.featured ? "text-primary-foreground/90" : "text-foreground/90"}`}>
+                    {tier.desc}
+                  </p>
+                  <ul className="space-y-2.5 text-sm flex-1">
+                    {tier.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${tier.featured ? "text-primary-foreground" : "text-primary"}`}
+                          aria-hidden="true"
+                        />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Tufte Pricing Matrix */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-8">
+            <div className="space-y-2">
+              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                Starting investor package prices
+              </h2>
+              <p className="text-base text-muted-foreground">
+                Figures in AED, excluding 5% VAT and appliances. Appliance add-ons available for rental-ready setups.
+              </p>
+            </div>
+            <div
+              className="overflow-x-auto bg-secondary p-6 sm:p-8"
+              tabIndex={0}
+              role="region"
+              aria-label="Starting package prices for Dubai investors in AED"
+            >
+              <table className="w-full min-w-[520px] border-collapse text-base">
+                <thead>
+                  <tr className="border-b-2 border-foreground/20">
+                    <th scope="col" className="text-start py-3.5 pe-4 font-medium text-muted-foreground">Layout (from, AED)</th>
+                    <th scope="col" className="text-end py-3.5 px-4 font-medium text-foreground">Essential</th>
+                    <th scope="col" className="text-end py-3.5 px-4 font-semibold text-primary">Premium</th>
+                    <th scope="col" className="text-end py-3.5 ps-4 font-medium text-foreground">Luxury</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LAYOUTS.map((room) => (
+                    <tr key={room.key} className="border-b border-foreground/10">
+                      <th scope="row" className="text-start py-4 pe-4 font-medium text-foreground">{room.label}</th>
+                      {PACKAGE_TIERS.map((tier, i) => (
+                        <td
+                          key={tier.id}
+                          className={`text-end py-4 ${i === 2 ? "ps-4" : "px-4"} font-heading text-xl sm:text-2xl tabular-nums ${
+                            tier.featured ? "font-semibold text-primary" : "text-foreground"
+                          }`}
+                        >
+                          {tier.prices[room.key].toLocaleString("en-US")}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Process */}
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6">
+              {STEPS.map((s) => (
+                <li key={s.title} className="space-y-2">
+                  <h3 className="text-xl font-heading font-semibold text-foreground">{s.title}</h3>
+                  <p className="text-base text-foreground/85 leading-relaxed">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Investor FAQ + Area Links */}
+        <section className="py-16 md:py-24 bg-secondary">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-14">
+            <div className="grid lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-4 space-y-3">
+                <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                  Investor FAQ
+                </h2>
+                <p className="text-base text-foreground/85">
+                  Explore guides for top Dubai rental communities:
+                </p>
+                <ul className="space-y-2 text-sm pt-2">
+                  {TOP_INVESTOR_AREAS.map((area) => (
+                    <li key={area.slug}>
+                      <Link
+                        to={`/furnishing/${area.slug}`}
+                        className="text-primary font-medium underline underline-offset-4 hover:opacity-80"
+                      >
+                        Apartment furnishing in {area.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <CTA label="Compare Packages on WhatsApp" tracking="cta_packages_whatsapp" />
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">Starting Package Prices</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Final quotation depends on layout, appliance selection, access, scope, and selected package tier.
-            </p>
-          </div>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm md:text-base">
-              <thead className="bg-secondary/50">
-                <tr>
-                  <th className="text-left p-4 font-semibold">Layout</th>
-                  <th className="text-left p-4 font-semibold">Essential</th>
-                  <th className="text-left p-4 font-semibold text-primary">Premium</th>
-                  <th className="text-left p-4 font-semibold">Luxury</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pricing.map((row, i) => (
-                  <tr key={row.layout} className={i % 2 ? "bg-card" : "bg-background"}>
-                    <td className="p-4 font-medium">{row.layout}</td>
-                    <td className="p-4 text-muted-foreground">{row.essential}</td>
-                    <td className="p-4">{row.premium}</td>
-                    <td className="p-4 text-muted-foreground">{row.luxury}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-muted-foreground mt-4 text-center italic">
-            Prices are exclusive of appliances and 5% VAT. Appliance packages are available as an add-on for ready-to-rent and holiday-home setups.
-          </p>
-          <div className="text-center mt-8">
-            <CTA label="Get Full Package Guide on WhatsApp" tracking="cta_pricing_whatsapp" />
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">From Empty Unit to Rental-Ready Home</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-            {steps.map((s, i) => (
-              <div key={s.title} className="relative bg-card border border-border rounded-lg p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-semibold">{i + 1}</span>
-                  <s.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-semibold mb-1">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              <div className="lg:col-span-8">
+                <Accordion type="single" collapsible className="w-full space-y-3">
+                  {FAQS.map((f, i) => (
+                    <AccordionItem key={f.q} value={`item-${i}`} className="border-0 bg-background px-6">
+                      <AccordionTrigger className="text-start text-base md:text-lg font-medium text-foreground py-5 hover:no-underline">
+                        {f.q}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-base text-foreground/90 leading-relaxed pb-5 max-w-[60ch]">
+                        {f.a}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </div>
-            ))}
+            </div>
           </div>
-          <div className="text-center mt-10">
-            <CTA label="Start on WhatsApp" tracking="cta_process_whatsapp" />
+        </section>
+
+        {/* Final CTA */}
+        <section className="py-20 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                Ready to make your Dubai apartment rental-ready?
+              </h2>
+              <p className="text-base text-foreground/90">
+                Send your building, layout and target date. We reply with our investor package guide and recommended tier.
+              </p>
+            </div>
+            <a
+              href={WA_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="cta_final_whatsapp"
+              onClick={() => trackWhatsAppClick("cta_final_whatsapp", "Get Investor Package Guide", PATH, true)}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-primary text-primary-foreground text-sm font-medium shrink-0 hover:bg-accent transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Get investor package guide</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+            </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* FAQ */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold">Investor FAQ</h2>
-          </div>
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={i} value={`item-${i}`}>
-                <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-secondary/30 to-background">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight">Ready to Make Your Dubai Apartment Rental-Ready?</h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Send us your apartment location, layout, rental goal, and timeline. Our team will share the investor package guide and recommend the most suitable option.
-          </p>
-          <CTA label="Get Investor Package Guide on WhatsApp" tracking="cta_final_whatsapp" />
-          <p className="text-xs text-muted-foreground mt-6">
-            Studio · 1BR · 2BR · 3BR · Long-term rental · Holiday home · Overseas owners
-          </p>
-        </div>
-      </section>
-
-      {/* Sticky mobile WhatsApp */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background/95 backdrop-blur-md border-t border-border">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background border-t border-foreground/10">
         <a
-          href={waLink("cta_sticky_mobile_whatsapp")}
+          href={WA_LINK}
           target="_blank"
           rel="noopener noreferrer"
           data-cta="cta_sticky_mobile_whatsapp"
-          onClick={() => trackWhatsAppClick("cta_sticky_mobile_whatsapp", "Get Package Guide")}
-          onAuxClick={() => trackWhatsAppClick("cta_sticky_mobile_whatsapp", "Get Package Guide")}
+          onClick={() => trackWhatsAppClick("cta_sticky_mobile_whatsapp", "Get Package Guide", PATH, true)}
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 bg-primary text-primary-foreground text-sm font-medium"
         >
-          <Button size="lg" className="w-full">
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Get Package Guide
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          <span>Get Investor Package Guide</span>
+          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
-      <div className="md:hidden h-20" aria-hidden="true" />
 
-      <Footer />
+      <Footer hideMobileFab />
     </div>
   );
 };

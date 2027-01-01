@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Cormorant Garamond', 'serif'],
-        body: ['Montserrat', 'sans-serif'],
+        heading: ['Cormorant Garamond', 'Cormorant Fallback', 'Georgia', 'serif'],
+        body: ['Montserrat', 'Montserrat Fallback', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

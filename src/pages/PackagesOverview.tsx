@@ -2,151 +2,127 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import { ArrowRight, MessageCircle, Check, Minus } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import Footer from "@/components/Footer";
-import ClientInfoDialog from "@/components/ClientInfoDialog";
 import StructuredData from "@/components/StructuredData";
+import StyleThemesBand from "@/components/StyleThemesBand";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ArrowRight } from "lucide-react";
+import {
+  LAYOUTS,
+  PACKAGE_TIERS,
+  formatAed,
+  type LayoutKey,
+  type TierKey,
+} from "@/data/brand";
+import { highPriorityImgProps, whatsappUrl } from "@/lib/whatsapp";
+import Reveal from "@/components/Reveal";
 import package1 from "@/assets/package-1.webp";
 import package2 from "@/assets/package-2.webp";
 import package3 from "@/assets/package-3.webp";
 
-type RoomType = "studio" | "1b" | "2b" | "3b";
+const TIER_PHOTOS: Record<TierKey, { src: string; width: number; height: number; alt: string }> = {
+  essential: {
+    src: package1,
+    width: 896,
+    height: 1152,
+    alt: "Aziza Essential apartment furnishing package living area in Dubai",
+  },
+  premium: {
+    src: package2,
+    width: 1067,
+    height: 1600,
+    alt: "Aziza Premium apartment furnishing package with designed feature wall in Dubai",
+  },
+  luxury: {
+    src: package3,
+    width: 1290,
+    height: 895,
+    alt: "Aziza Luxury apartment furnishing package with full wall treatments and bespoke styling in Dubai",
+  },
+};
 
-interface Package {
-  id: string;
-  name: string;
-  description: string;
-  image: string;
-  badge?: string;
-  prices: {
-    studio: string;
-    "1b": string;
-    "2b": string;
-    "3b": string;
-  };
-}
-
-const packages: Package[] = [
-  {
-    id: "essential",
-    name: "Aziza Essential Furnishing",
-    description: "All furniture, decorative wall frames, rugs, lighting and table décor for the whole apartment. Everything for a complete, stylish home, without wall design.",
-    image: package1,
-    prices: {
-      studio: "26,000 AED",
-      "1b": "34,500 AED",
-      "2b": "46,000 AED",
-      "3b": "60,500 AED",
-    },
-  },
-  {
-    id: "premium",
-    name: "Aziza Premium Furnishing",
-    description: "Everything in Essential, plus one designed feature wall and 1–4 wallpaper or paint applications, depending on the size of your apartment.",
-    image: package2,
-    badge: "Most Popular",
-    prices: {
-      studio: "30,500 AED",
-      "1b": "42,000 AED",
-      "2b": "63,500 AED",
-      "3b": "84,000 AED",
-    },
-  },
-  {
-    id: "luxury",
-    name: "Aziza Luxury Furnishing",
-    description: "Everything in Essential, plus feature-wall design throughout the apartment, with upgraded materials and styling.",
-    image: package3,
-    prices: {
-      studio: "52,500 AED",
-      "1b": "76,000 AED",
-      "2b": "98,500 AED",
-      "3b": "115,000 AED",
-    },
-  },
+const TIER_COMPARISON: { label: string; cells: [string, string, string] }[] = [
+  { label: "Furniture, rugs, curtains, lighting and decor", cells: ["Included", "Included", "Included"] },
+  { label: "Decorative wall frames", cells: ["Included", "Included", "Included"] },
+  { label: "Feature wall design", cells: ["None", "One living-area wall", "Living room and bedroom"] },
+  { label: "Wallpaper or architectural paint", cells: ["None", "1 to 4 applications", "Integrated across rooms"] },
+  { label: "Tower permits, delivery and installation", cells: ["Included", "Included", "Included"] },
+  { label: "Best suited for", cells: ["Long-term rentals", "Holiday homes and higher yields", "Prime residences and own homes"] },
 ];
 
-const roomTypes = [
-  { value: "studio" as RoomType, label: "Studio" },
-  { value: "1b" as RoomType, label: "1 Bedroom" },
-  { value: "2b" as RoomType, label: "2 Bedrooms" },
-  { value: "3b" as RoomType, label: "3 Bedrooms" },
-];
-
-/** One line per question a buyer asks before choosing a tier. Wording follows TIER_TEXT in the workspace catalog. */
-const tierRows: { label: string; cells: [string, string, string] }[] = [
-  { label: "Furniture, rugs, lighting and décor", cells: ["Yes", "Yes", "Yes"] },
-  { label: "Decorative wall frames", cells: ["Yes", "Yes", "Yes"] },
-  { label: "Feature wall design", cells: ["No", "One feature wall", "Throughout the apartment"] },
-  { label: "Wallpaper or paint", cells: ["No", "1–4 applications", "Part of the wall design"] },
-  { label: "Good fit for", cells: ["Long-term rentals", "Holiday homes and higher rents", "Premium holiday homes and own homes"] },
-];
-
-const included = [
-  "Interior design and a furniture plan for your layout",
-  "Sourcing and buying every item",
+const INCLUDED = [
+  "Interior design direction and room-by-room furniture plan",
+  "Sourcing and purchasing every furniture and decor piece",
   "Delivery, building permits and service-elevator bookings",
-  "Assembly and installation",
-  "Soft furnishings and styling",
-  "A photo-ready handover",
+  "Full assembly, placement and electrical lighting installation",
+  "Wall treatments and feature walls (Premium and Luxury tiers)",
+  "Soft furnishings, styling and photo-ready key handover",
 ];
 
-const notIncluded = [
-  "5% VAT",
-  "Appliances, which are quoted as a separate package",
-  "Villas and townhouses, which are quoted per project",
+const EXCLUDED = [
+  "5% UAE VAT",
+  "Kitchen and laundry appliances (quoted separately as an add-on)",
+  "Villas and townhouses (quoted per floor plan after consultation)",
 ];
 
-const steps = [
-  { title: "Tell us about the apartment", text: "Send the floor plan, the building and how you will use it: rental, holiday home or your own home." },
-  { title: "Approve one design and one price", text: "You get the design, a room-by-room item list and the price before anything is ordered." },
-  { title: "We furnish it", text: "We buy, deliver, install and style everything, and arrange building access. You don't need to be in Dubai." },
-  { title: "Get the keys back ready", text: "The apartment is handed over photo-ready, to you, your agent or your holiday home operator." },
+const PROCESS_STEPS = [
+  {
+    title: "Send your floor plan",
+    text: "Share the building name, unit layout, target handover date and whether the unit is for rental, holiday home or personal use.",
+  },
+  {
+    title: "Approve one design and price",
+    text: "Review the style theme, room-by-room item list and fixed package price before anything is ordered.",
+  },
+  {
+    title: "We coordinate building access and install",
+    text: "Our Dubai team arranges permits, service elevators, deliveries, wall works and styling. You do not need to be in the UAE.",
+  },
+  {
+    title: "Receive keys photo-ready",
+    text: "We hand the finished unit directly to you, your leasing agent or your holiday-home operator.",
+  },
 ];
 
-// Shown on the page and emitted as FAQPage from this one list. Prices follow `packages` above.
-const faqs = [
+const FAQS = [
   {
     q: "How much does a furniture package cost in Dubai?",
-    a: "Aziza Home's packages start from AED 26,000 for a studio, AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom and AED 60,500 for a 3-bedroom in the Essential tier. The Luxury tier starts from AED 52,500 for a studio and AED 115,000 for a 3-bedroom. Prices exclude 5% VAT and appliances.",
+    a: "Aziza Home packages start from AED 26,000 for a studio, AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom and AED 60,500 for a 3-bedroom in the Essential tier. The Luxury tier runs from AED 52,500 for a studio to AED 115,000 for a 3-bedroom. All prices exclude 5% VAT and appliances.",
   },
   {
     q: "What is the difference between Essential, Premium and Luxury?",
-    a: "All three furnish the whole apartment. Essential has no wall design. Premium adds one designed feature wall and 1–4 wallpaper or paint applications. Luxury extends feature-wall design throughout the apartment, with upgraded materials and styling.",
+    a: "All three tiers furnish the complete apartment. Essential includes all furniture, lighting, rugs, curtains and decor with no wall works. Premium adds one living-area feature wall plus 1 to 4 wallpaper or paint applications. Luxury adds feature walls in both living and bedrooms with upgraded materials and styling.",
   },
   {
-    q: "Are appliances included?",
-    a: "No. Appliances are quoted as a separate package.",
+    q: "Are appliances included in the package price?",
+    a: "No. Appliances are excluded from the listed furniture package prices and can be quoted as a separate add-on package.",
   },
   {
-    q: "Which package is best for an Airbnb or holiday home?",
-    a: "Most holiday-home owners choose Premium or Luxury, because the feature walls show in the listing photos. The apartment also has to meet the official holiday home requirements before you can list it.",
+    q: "Which package works best for an Airbnb or holiday home?",
+    a: "Most short-term rental owners select Premium or Luxury because architectural feature walls and richer textures stand out immediately in listing photography. The unit must also meet Dubai Department of Economy and Tourism holiday-home requirements before listing.",
   },
   {
-    q: "How long does it take?",
-    a: "7–20 days from confirmation and building access, depending on package and layout.",
+    q: "How long does turnkey furnishing take?",
+    a: "7-20 days from confirmation and building access, depending on the package tier and apartment layout.",
   },
   {
-    q: "Can you furnish my apartment while I am abroad?",
-    a: "Yes. Many of our clients live outside the UAE. You approve the design, the item list and the price remotely, and we handle building access, delivery and installation.",
+    q: "Can Aziza Home furnish my apartment while I live abroad?",
+    a: "Yes. Most of our clients are overseas owners. You approve the design direction, item list and price remotely while our Dubai studio handles permits, deliveries, installation and final styling.",
   },
 ];
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
+  mainEntity: FAQS.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -154,15 +130,17 @@ const faqSchema = {
 };
 
 const PackagesOverview = () => {
-  const [selectedRoom, setSelectedRoom] = useState<RoomType>("studio");
+  const [selectedRoom, setSelectedRoom] = useState<LayoutKey>("1b");
   const { t } = useTranslation();
 
+  const activeLayout = LAYOUTS.find((l) => l.key === selectedRoom) || LAYOUTS[1];
+
   return (
-    <div className="min-h-screen">
-      <MultilingualSEO 
-        title={t('pages:packages.title')}
-        description={t('pages:packages.description')}
-        keywords={t('pages:packages.keywords')}
+    <div className="min-h-[100svh] bg-background">
+      <MultilingualSEO
+        title={t("pages:packages.title")}
+        description={t("pages:packages.description")}
+        keywords={t("pages:packages.keywords")}
         path="/packages"
         image="https://www.azizahomes.com/package-complete-new.jpg"
       />
@@ -171,259 +149,482 @@ const PackagesOverview = () => {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
       <Navigation />
-      
-      <main className="pt-32 pb-16">
-        <div className="container mx-auto px-4">
-          <BreadcrumbNav items={[{ label: "Packages" }]} />
-          {/* Header: the answer first (price, scope, what is excluded), then the full price table */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Apartment Furniture Packages in Dubai
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Aziza Home furnishes your whole apartment for one price, from AED 26,000 for a studio to AED 115,000 for
-              a 3-bedroom Luxury package. Design, furniture, delivery, building permits, installation and styling are
-              included. VAT and appliances are not.
-            </p>
-          </div>
 
-          <section className="max-w-4xl mx-auto mb-16" aria-labelledby="prices-heading">
-            <h2 id="prices-heading" className="text-2xl md:text-3xl font-bold mb-6 text-center">
-              Package prices by apartment size
-            </h2>
-            <div className="overflow-x-auto border rounded-lg">
-              <table className="w-full text-sm md:text-base">
-                <thead className="bg-secondary/40">
-                  <tr>
-                    <th className="text-left px-2 py-3 md:px-3">From, in AED</th>
-                    {packages.map((p) => (
-                      <th key={p.id} className="text-left px-2 py-3 md:px-3 capitalize">{p.id}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {roomTypes.map((room) => (
-                    <tr key={room.value} className="border-t">
-                      <th scope="row" className="text-left px-2 py-3 md:px-3 font-medium">{room.label}</th>
-                      {packages.map((p) => (
-                        <td key={p.id} className="px-2 py-3 md:px-3 tabular-nums">{p.prices[room.value].replace(" AED", "")}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm text-muted-foreground mt-3 text-center">
-              Prices exclude VAT and appliances. Not sure a package is right for you?{" "}
-              <Link to="/turnkey-vs-interior-designer-dubai" className="underline text-primary">
-                Compare turnkey, interior designer, DIY and rental
-              </Link>
-              .
-            </p>
-          </section>
+      <main id="main-content" className="pt-[72px]">
+        {/* Architectural Masthead + Tufte Pricing Matrix */}
+        <section className="py-10 md:py-16 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
+            <BreadcrumbNav items={[{ label: "Packages" }]} />
 
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">See each package</h2>
-
-          {/* Room Type Selector */}
-          <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-12">
-            {roomTypes.map((room) => (
-              <Button
-                key={room.value}
-                variant={selectedRoom === room.value ? "default" : "outline"}
-                onClick={() => setSelectedRoom(room.value)}
-                className="min-w-[120px]"
-              >
-                {room.label}
-              </Button>
-            ))}
-          </div>
-
-          {/* Packages Grid */}
-          <div className="space-y-16">
-            {packages.map((pkg, index) => (
-              <div
-                key={pkg.id}
-                className={`flex flex-col ${
-                  index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                } gap-8 items-center`}
-              >
-                {/* Image */}
-                <div className="w-full lg:w-1/2 relative">
-                  {pkg.badge && (
-                    <Badge className="absolute top-4 right-4 z-10 bg-accent text-accent-foreground">
-                      {pkg.badge}
-                    </Badge>
-                  )}
-                  <div className="aspect-[4/3] rounded-lg overflow-hidden bg-muted">
-                    <img
-                      src={pkg.image}
-                      alt={`${pkg.name} - Complete Furnishing Package for Studio 1BR 2BR 3BR Apartments Dubai Marina Downtown Creek Harbour Business Bay from ${Object.values(pkg.prices)[0]}`}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 pt-2">
+              <div className="lg:col-span-7">
+                <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
+                  Apartment furniture packages in Dubai
+                </h1>
+              </div>
+              <div className="lg:col-span-5 space-y-4">
+                <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[50ch]">
+                  One fixed price from AED 26,000 for a studio to AED 115,000 for a 3-bedroom Luxury residence. Design, furniture, delivery, tower permits, installation and styling are included. 5% VAT and appliances are excluded.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <a
+                    href={whatsappUrl("Hi Aziza Home, I would like the full package guide and item list for my Dubai apartment.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Request package guide on WhatsApp</span>
+                  </a>
+                  <Link
+                    to="/turnkey-vs-interior-designer-dubai"
+                    className="inline-flex items-center min-h-[46px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Compare turnkey vs designer vs DIY
+                  </Link>
                 </div>
+              </div>
+            </div>
 
-                {/* Content */}
-                <div className="w-full lg:w-1/2 space-y-6">
-                  <div>
-                    <h2 className="text-3xl font-bold mb-4">{pkg.name}</h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {pkg.description}
-                    </p>
-                  </div>
+            {/* Tufte-Clean Pricing Matrix: no vertical borders, no zebra stripes, right-aligned lining tabular numbers */}
+            <section
+              aria-labelledby="prices-heading"
+              className="bg-secondary p-6 sm:p-8 lg:p-10"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
+                <h2
+                  id="prices-heading"
+                  className="text-2xl sm:text-3xl font-heading font-semibold text-foreground"
+                >
+                  Starting prices by apartment layout
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  All figures in AED, excluding 5% VAT and appliances
+                </p>
+              </div>
 
-                  {/* Price Display */}
-                  <div className="bg-card border border-border rounded-lg p-6">
-                    <div className="flex items-baseline justify-between mb-6">
-                      <span className="text-sm text-muted-foreground">
-                        {roomTypes.find((r) => r.value === selectedRoom)?.label}
-                      </span>
-                      <div className="text-right">
-                        <p className="text-3xl font-bold">
-                          from {pkg.prices[selectedRoom]}
-                        </p>
-                        <p className="text-xs text-muted-foreground/80 mt-1">
-                          Prices exclude VAT and appliances.
-                        </p>
+              <div
+                className="overflow-x-auto"
+                tabIndex={0}
+                role="region"
+                aria-label="Package prices by apartment size in AED"
+              >
+                <table className="w-full min-w-[540px] table-fixed border-collapse text-base">
+                  <colgroup>
+                    <col className="w-[28%]" />
+                    <col className="w-[24%]" />
+                    <col className="w-[24%]" />
+                    <col className="w-[24%]" />
+                  </colgroup>
+                  <thead>
+                    <tr className="border-b-2 border-foreground/20">
+                      <th scope="col" className="text-start py-3.5 pe-4 font-medium text-muted-foreground">
+                        Layout
+                      </th>
+                      <th scope="col" className="text-end py-3.5 px-4 font-medium text-foreground">
+                        Essential
+                      </th>
+                      <th scope="col" className="text-end py-3.5 px-4 font-semibold text-primary bg-primary/[0.04]">
+                        Premium (Most chosen)
+                      </th>
+                      <th scope="col" className="text-end py-3.5 ps-4 font-medium text-foreground">
+                        Luxury
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {LAYOUTS.map((room) => {
+                      const active = selectedRoom === room.key;
+                      return (
+                        <tr
+                          key={room.key}
+                          onClick={() => setSelectedRoom(room.key)}
+                          className={`border-b border-foreground/10 cursor-pointer transition-colors ${
+                            active ? "bg-background/85" : "hover:bg-background/40"
+                          }`}
+                        >
+                          <th scope="row" className="text-start py-2 pe-4 font-medium text-foreground">
+                            <button
+                              type="button"
+                              aria-pressed={active}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedRoom(room.key);
+                              }}
+                              className="inline-flex items-center min-h-[44px] w-full text-start font-medium text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                            >
+                              {room.label}
+                            </button>
+                          </th>
+                          {PACKAGE_TIERS.map((tier, i) => (
+                            <td
+                              key={tier.id}
+                              className={`text-end py-4 ${i === 2 ? "ps-4" : "px-4"} font-heading text-xl sm:text-2xl tabular-nums ${
+                                tier.featured
+                                  ? "font-semibold text-primary bg-primary/[0.04]"
+                                  : "text-foreground"
+                              }`}
+                            >
+                              {tier.prices[room.key].toLocaleString("en-US")}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+                <span>Click any layout row above or below to preview exact tier pricing.</span>
+                <span>Villas and townhouses are quoted per floor plan.</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        {/* Detailed Tier Breakdown with Live Layout Selector */}
+        <section className="py-16 md:py-24 bg-background" aria-labelledby="tiers-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="space-y-2">
+                <h2
+                  id="tiers-heading"
+                  className="text-3xl sm:text-4xl lg:text-5xl font-heading font-semibold text-foreground leading-[1.04]"
+                >
+                  Explore each package tier
+                </h2>
+                <p className="text-base text-muted-foreground">
+                  Showing starting prices for a {activeLayout.label} apartment (7-20 days delivery).
+                </p>
+              </div>
+              <div role="group" aria-label="Filter package prices by apartment size" className="flex flex-wrap gap-2">
+                {LAYOUTS.map((room) => (
+                  <button
+                    key={room.key}
+                    type="button"
+                    aria-pressed={selectedRoom === room.key}
+                    onClick={() => setSelectedRoom(room.key)}
+                    className={`min-h-[44px] px-5 text-sm font-medium transition-colors ${
+                      selectedRoom === room.key
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-foreground hover:bg-secondary/75"
+                    }`}
+                  >
+                    {room.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-20">
+              {PACKAGE_TIERS.map((tier, index) => {
+                const photo = TIER_PHOTOS[tier.id];
+                const waHref = whatsappUrl(
+                  `Hi Aziza Home, I would like to consult about ${tier.name} for a ${activeLayout.label} apartment in Dubai.`
+                );
+                return (
+                  <Reveal
+                    key={tier.id}
+                    as="article"
+                    className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                  >
+                    <div
+                      className={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-2" : ""}`}
+                    >
+                      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          {...(index === 0 ? highPriorityImgProps : {})}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
                     </div>
 
-                    <a href={`https://wa.me/971559779635?text=${encodeURIComponent(`Hi Aziza Home, I'd like to consult about the ${pkg.name} package (${roomTypes.find((r) => r.value === selectedRoom)?.label}).`)}`} target="_blank" rel="noopener noreferrer" className="block">
-                      <Button className="w-full" size="lg">
-                        Consult on WhatsApp
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </a>
-                  </div>
+                    <div
+                      className={`lg:col-span-6 space-y-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}
+                    >
+                      <div className="space-y-2">
+                        <h3 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                          {tier.name}
+                        </h3>
+                        <p className="text-sm font-medium text-primary">
+                          {tier.tagline}{tier.featured ? " (most chosen)" : ""}
+                        </p>
+                        <p className="text-base text-foreground/90 leading-relaxed max-w-[54ch] pt-1">
+                          {tier.description}
+                        </p>
+                      </div>
 
-                  {/* All Room Prices */}
-                  <div className="grid grid-cols-2 gap-3">
-                    {roomTypes.map((room) => (
-                      <button
-                        key={room.value}
-                        onClick={() => setSelectedRoom(room.value)}
-                        className={`p-3 rounded-md border transition-smooth text-left ${
-                          selectedRoom === room.value
-                            ? "border-primary bg-primary/5"
-                            : "border-border hover:border-primary/50"
-                        }`}
-                      >
-                        <div className="text-xs text-muted-foreground mb-1">
-                          {room.label}
+                      {/* Highlighted Price Block */}
+                      <div className="bg-secondary p-6 space-y-5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-4">
+                          <span className="text-sm font-medium text-foreground">
+                            {activeLayout.label} starting price
+                          </span>
+                          <div className="text-end">
+                            <p className="text-3xl sm:text-4xl font-heading font-semibold text-foreground tabular-nums">
+                              {formatAed(tier.prices[selectedRoom])}
+                            </p>
+                            <p className="text-sm text-muted-foreground mt-0.5">
+                              Excludes 5% VAT and appliances
+                            </p>
+                          </div>
                         </div>
-                        <div className="font-semibold">
-                          from {pkg.prices[room.value]}
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          {LAYOUTS.map((room) => (
+                            <button
+                              key={room.key}
+                              type="button"
+                              aria-pressed={selectedRoom === room.key}
+                              onClick={() => setSelectedRoom(room.key)}
+                              className={`p-3 min-h-[44px] text-start transition-colors ${
+                                selectedRoom === room.key
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-background text-foreground hover:bg-background/80"
+                              }`}
+                            >
+                              <span
+                                className={`block text-sm ${
+                                  selectedRoom === room.key
+                                    ? "text-primary-foreground/85"
+                                    : "text-muted-foreground"
+                                }`}
+                              >
+                                {room.shortLabel}
+                              </span>
+                              <span className="block font-heading text-lg font-semibold tabular-nums">
+                                {tier.prices[room.key].toLocaleString("en-US")}
+                              </span>
+                            </button>
+                          ))}
                         </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+
+                        <a
+                          href={waHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+                        >
+                          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                          <span>Consult on {tier.name} via WhatsApp</span>
+                          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
+        </section>
 
-          <section className="max-w-4xl mx-auto mt-20" aria-labelledby="compare-heading">
-            <h2 id="compare-heading" className="text-2xl md:text-3xl font-bold mb-6">
-              Essential vs Premium vs Luxury
-            </h2>
-            <div className="overflow-x-auto border rounded-lg">
-              <table className="w-full min-w-[600px] text-sm">
-                <thead className="bg-secondary/40">
-                  <tr>
-                    <th className="p-3"><span className="sr-only">Feature</span></th>
-                    {packages.map((p) => (
-                      <th key={p.id} className="text-left p-3 capitalize">{p.id}</th>
-                    ))}
+        {/* Tufte Feature Comparison Matrix */}
+        <section className="py-20 bg-secondary" aria-labelledby="compare-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <h2
+                id="compare-heading"
+                className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+              >
+                Essential vs Premium vs Luxury
+              </h2>
+              <p className="text-base text-foreground/90">
+                Every tier delivers a complete furnished apartment. The step up is architectural wall treatment and material richness.
+              </p>
+            </div>
+
+            <div
+              className="overflow-x-auto bg-background p-6 sm:p-8"
+              tabIndex={0}
+              role="region"
+              aria-label="Essential vs Premium vs Luxury feature comparison"
+            >
+              <table className="w-full min-w-[640px] border-collapse text-sm sm:text-base">
+                <thead>
+                  <tr className="border-b-2 border-foreground/20">
+                    <th scope="col" className="text-start py-3.5 pe-4 font-medium text-muted-foreground">
+                      Scope item
+                    </th>
+                    <th scope="col" className="text-start py-3.5 px-4 font-semibold text-foreground">
+                      Essential
+                    </th>
+                    <th scope="col" className="text-start py-3.5 px-4 font-semibold text-primary">
+                      Premium
+                    </th>
+                    <th scope="col" className="text-start py-3.5 ps-4 font-semibold text-foreground">
+                      Luxury
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {tierRows.map((r) => (
-                    <tr key={r.label} className="border-t align-top">
-                      <th scope="row" className="text-left p-3 font-medium">{r.label}</th>
-                      {r.cells.map((c, i) => (
-                        <td key={i} className="p-3">{c}</td>
+                  {TIER_COMPARISON.map((row) => (
+                    <tr key={row.label} className="border-b border-foreground/10 align-top">
+                      <th scope="row" className="text-start py-4 pe-4 font-medium text-foreground">
+                        {row.label}
+                      </th>
+                      {row.cells.map((cell, i) => (
+                        <td
+                          key={i}
+                          className={`py-4 ${i === 2 ? "ps-4" : "px-4"} ${
+                            i === 1 ? "font-medium text-foreground" : "text-foreground/85"
+                          }`}
+                        >
+                          {cell}
+                        </td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </section>
 
-          <section className="max-w-4xl mx-auto mt-16 grid gap-10 md:grid-cols-2">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">What the price includes</h2>
-              <ul className="list-disc pl-6 space-y-2">
-                {included.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+            {/* Included vs Excluded */}
+            <div className="grid md:grid-cols-2 gap-8 pt-6">
+              <div className="bg-background p-8 space-y-4">
+                <h3 className="text-2xl font-heading font-semibold text-foreground">
+                  What the price includes
+                </h3>
+                <ul className="space-y-3 text-base text-foreground/90">
+                  {INCLUDED.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-background p-8 space-y-4">
+                <h3 className="text-2xl font-heading font-semibold text-foreground">
+                  What is quoted separately
+                </h3>
+                <ul className="space-y-3 text-base text-foreground/90">
+                  {EXCLUDED.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Minus className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-muted-foreground pt-3 leading-relaxed">
+                  Want a line-by-line room budget? Read our{" "}
+                  <Link
+                    to="/blog/cost-to-furnish-apartment-dubai"
+                    className="text-primary underline underline-offset-4 font-medium"
+                  >
+                    2026 Dubai apartment furnishing cost guide
+                  </Link>{" "}
+                  or view a finished{" "}
+                  <Link
+                    to="/portfolio/palace-emaar-beachfront"
+                    className="text-primary underline underline-offset-4 font-medium"
+                  >
+                    Luxury apartment at Palace Emaar Beachfront
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">What it doesn't include</h2>
-              <ul className="list-disc pl-6 space-y-2">
-                {notIncluded.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="max-w-4xl mx-auto mt-16">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">How it works</h2>
-            <ol className="grid gap-6 sm:grid-cols-2">
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <h3 className="font-semibold mb-1">{i + 1}. {s.title}</h3>
-                  <p className="text-muted-foreground">{s.text}</p>
+        {/* All 7 Style Worlds Interactive Showcase */}
+        <StyleThemesBand />
+
+        {/* Process */}
+        <section className="py-20 bg-secondary" aria-labelledby="process-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-12">
+            <h2
+              id="process-heading"
+              className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+            >
+              From floor plan to photo-ready keys
+            </h2>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {PROCESS_STEPS.map((step) => (
+                <li key={step.title} className="space-y-2.5">
+                  <h3 className="text-xl font-heading font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="text-base text-foreground/85 leading-relaxed">
+                    {step.text}
+                  </p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-muted-foreground">
-              See a finished Luxury apartment:{" "}
-              <Link to="/portfolio/palace-emaar-beachfront" className="underline text-primary">
-                two-bedroom at Palace, Emaar Beachfront
-              </Link>
-              . Furnishing a short-let? See{" "}
-              <Link to="/holiday-home-furnishing-dubai" className="underline text-primary">
-                holiday home furnishing in Dubai
-              </Link>
-              .
-            </p>
-          </section>
-
-          <section className="max-w-4xl mx-auto mt-16">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Questions about our packages</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {faqs.map((f, i) => (
-                <AccordionItem key={i} value={`item-${i}`}>
-                  <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </section>
-
-          {/* CTA Section */}
-          <div className="mt-16 text-center bg-accent/10 rounded-lg p-8 md:p-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Need a Custom Solution?
-            </h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Can't find exactly what you're looking for? We offer <a href="/services" className="text-primary hover:underline font-medium">custom furnishing packages</a> tailored to your specific needs and preferences. For a line-by-line budget, see <a href="/blog/cost-to-furnish-apartment-dubai" className="text-primary hover:underline font-medium">how much it costs to furnish an apartment in Dubai</a>, or check out our <a href="/blog" className="text-primary hover:underline font-medium">blog for expert tips</a> on choosing the right package for your property.
-            </p>
-            <Link to="/contact" onClick={() => window.scrollTo(0, 0)}>
-              <Button size="lg" variant="default">
-                Contact Us for Custom Package
-              </Button>
-            </Link>
           </div>
-        </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-20 bg-background" aria-labelledby="pkg-faq-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <h2
+                id="pkg-faq-heading"
+                className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+              >
+                Package questions
+              </h2>
+              <p className="text-base text-foreground/85">
+                Clear scope before any order is placed.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <Accordion type="single" collapsible className="w-full space-y-3">
+                {FAQS.map((f, i) => (
+                  <AccordionItem key={f.q} value={`item-${i}`} className="border-0 bg-secondary px-6">
+                    <AccordionTrigger className="text-start text-base md:text-lg font-medium text-foreground py-5 hover:no-underline">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-base text-foreground/90 leading-relaxed pb-5 max-w-[58ch]">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Custom / Consultation CTA */}
+        <section className="py-20 bg-secondary">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                Furnishing a villa, penthouse or custom floor plan?
+              </h2>
+              <p className="text-base text-foreground/90 leading-relaxed">
+                Explore our{" "}
+                <Link to="/villa-furnishing-dubai" className="text-primary underline underline-offset-4 font-medium">
+                  villa furnishing service
+                </Link>
+                ,{" "}
+                <Link to="/holiday-home-furnishing-dubai" className="text-primary underline underline-offset-4 font-medium">
+                  holiday-home packages
+                </Link>
+                , or send your floor plan directly to our Dubai design team.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4 shrink-0">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+              >
+                <span>Request custom proposal</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
-      <ClientInfoDialog delay={15000} />
     </div>
   );
 };

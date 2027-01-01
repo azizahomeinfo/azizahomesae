@@ -1,9 +1,8 @@
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route, matchRoutes } from "react-router-dom";
-import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { Routes, Route, matchRoutes, useLocation } from "react-router-dom";
+import { Component, lazy, Suspense, useEffect, type ComponentType, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { freshChunk, lazyPage, type LazyPage } from "./lazyPage";
@@ -59,7 +58,10 @@ export const prefetchPage = (pathname: string) => {
 
 /** Once the visible page is done, fetch the other pages quietly so the next click is instant. */
 export const prefetchPages = () => {
-  for (const { Page } of pageRoutes) if (isLazy(Page)) Page.prefetch();
+  for (const { path, Page } of pageRoutes) {
+    if (path === "/product/:handle" || path === "/seo-status" || path === "/auth") continue;
+    if (isLazy(Page)) Page.prefetch();
+  }
 };
 
 /**
@@ -84,26 +86,52 @@ const Workspace = lazy(() => freshChunk(() => import("./workspace/WorkspaceApp")
 
 const queryClient = new QueryClient();
 
+/** Keeps RTL scoped strictly to translated homepage (/); never leaks dir="rtl" into English inner pages, /auth or /workspace. */
+const RouteDirectionGuard = () => {
+  const { pathname } = useLocation();
+  const { i18n } = useTranslation();
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const isWorkspaceOrAuth = pathname.startsWith("/workspace") || pathname.startsWith("/auth");
+    const isHome = pathname === "/" || pathname === "";
+    if (isWorkspaceOrAuth) {
+      document.documentElement.dir = "ltr";
+      document.documentElement.lang = "en";
+    } else if (isHome) {
+      const lang = i18n.language || "en";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = lang;
+    } else {
+      // Non-home editorial pages are authored in English; keep LTR so punctuation, tables and prose never flip backwards
+      document.documentElement.dir = "ltr";
+      document.documentElement.lang = "en";
+    }
+  }, [pathname, i18n.language]);
+
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <PageLoadError>
-      <Suspense fallback={null}>
-        <Routes>
-          {pageRoutes.map(({ path, Page }) => (
-            <Route key={path} path={path} element={<Page />} />
-          ))}
-          <Route path="/workspace/*" element={
+    <RouteDirectionGuard />
+    <Sonner />
+    <PageLoadError>
+    <Suspense fallback={null}>
+      <Routes>
+        {pageRoutes.map(({ path, Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
+        <Route path="/workspace/*" element={
+          <div className="az-workspace-tokens">
             <Suspense fallback={null}><Workspace /></Suspense>
-          } />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-      </PageLoadError>
-    </TooltipProvider>
+          </div>
+        } />
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+    </PageLoadError>
   </QueryClientProvider>
 );
 

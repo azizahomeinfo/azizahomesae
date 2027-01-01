@@ -1,37 +1,270 @@
 {
   "nav": {
     "home": "Startseite",
-    "services": "Dienstleistungen",
+    "services": "Leistungen",
     "packages": "Pakete",
     "portfolio": "Portfolio",
+    "investors": "Investoren",
     "about": "Über uns",
-    "blog": "Blog",
-    "contact": "Kontakt"
+    "blog": "Journal",
+    "contact": "Kontakt",
+    "skipToContent": "Zum Inhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "whatsapp": "WhatsApp"
   },
   "hero": {
-    "title": "Schneller möblieren.|Besser vermieten. Mehr verdienen.",
-    "subtitle": "Schlüsselfertige Möblierungspakete für Investoren, Vermieter und Ferienhausbesitzer in Dubai, die ihre Wohnung listen, vermieten und rentabel machen wollen.",
+    "title": "Schlüsselfertige|Interiors in Dubai.",
+    "subtitle": "Festpreis-Möblierungspakete für Wohnungen ab AED 26.000 in 7-20 Tagen. Villen und Reihenhäuser nach Grundriss.",
     "cta": "Kostenlose Beratung",
-    "titleB": "Ihr Traumhaus,|mühelos gestaltet und möbliert",
-    "subtitleB": "Von Designkonzept über Möbel, Dekor, Lieferung, Installation bis zum finalen Styling — Aziza Home schafft ein bezugsfertiges Zuhause, ohne dass Sie den Prozess managen müssen.",
-    "ctaB": "Mein Traumhaus erschaffen"
+    "titleB": "Schlüsselfertige|Interiors in Dubai.",
+    "subtitleB": "Festpreis-Möblierungspakete für Wohnungen ab AED 26.000 in 7-20 Tagen. Villen und Reihenhäuser nach Grundriss.",
+    "ctaB": "Kostenlose Beratung",
+    "caseStudyLink": "Fallstudie Emaar Beachfront",
+    "plateLiving": "Palace Emaar Beachfront, Wohnen & Essen",
+    "plateLivingMeta": "Luxury-Paket, Übergabe in 15 Tagen",
+    "plateSuite": "Hauptschlafzimmer mit Bogenwand",
+    "estimatorLabel": "Startpreise nach Grundriss (zzgl. 5% MwSt. & Elektrogeräte)",
+    "estimatorAria": "Wohnungsgröße wählen",
+    "layoutStudio": "Studio",
+    "layout1br": "1 SZ",
+    "layout2br": "2 SZ",
+    "layout3br": "3 SZ",
+    "layoutVilla": "Villa",
+    "tierEssential": "Essential",
+    "tierPremium": "Premium",
+    "tierLuxury": "Luxury",
+    "villaHeading": "Individuell nach Grundriss",
+    "villaDesc": "Komplettpakete für Villen und Reihenhäuser inkl. Wohn-, Ess-, Schlaf- und Außenbereichen.",
+    "villaCta": "Villa-Angebot anfragen"
+  },
+  "projects": {
+    "heading": "Realisierte Interiors in Dubai",
+    "subhead": "Fotografiert in echten Übergaben in Dubai. Jeder Raum wird komplett mit Möbeln, Vorhängen, Leuchten, Teppichen und Dekor geliefert.",
+    "caseStudyCta": "Fallstudie Emaar Beachfront lesen",
+    "fullGalleryCta": "Gesamte Galerie",
+    "rooms": {
+      "living": {
+        "title": "Helles Wohnzimmer mit Modulsofa",
+        "room": "Realisierte Residenz in Dubai",
+        "description": "Cremefarbene Sitzlandschaft, Natursteintische und geriffelte Wandverkleidung."
+      },
+      "dining": {
+        "title": "Skulpturaler Walnuss-Essbereich",
+        "room": "Essplatz, Luxury-Paket",
+        "description": "Runder gemaserter Marmor auf konischem Walnussfuß mit gepolsterten Stühlen."
+      },
+      "media": {
+        "title": "Geriffelte Architektur-Medienwand",
+        "room": "Akzentwand, Premium & Luxury",
+        "description": "Eingelassene Holzverkleidung, schwebendes Sideboard und warm integrierte Regalbeleuchtung."
+      },
+      "bedroom": {
+        "title": "Schlafzimmer mit geriffelter Eiche",
+        "room": "Realisierte Residenz in Dubai",
+        "description": "Wandbreites Eichenkopfteil, warmes Licht und raumhohe Verdunklungsvorhänge."
+      }
+    }
+  },
+  "packages": {
+    "heading": "Möblierungspakete zum Festpreis",
+    "subhead": "Wählen Sie Ihre Wohnungsgröße für transparente Startpreise. Jedes Paket umfasst Design, Möbel, Vorhänge, Teppiche, Licht, Lieferung, Gebäudegenehmigungen und Styling (zzgl. 5% MwSt. & Geräte).",
+    "chooseLayoutAria": "Wohnungsgröße auswählen",
+    "startingPrice": "Startpreis für {{layout}}",
+    "mostChosen": "(am häufigsten gewählt)",
+    "featureWallLabel": "Akzentwand",
+    "bestFitLabel": "Ideal für",
+    "askWhatsapp": "{{tier}} per WhatsApp anfragen",
+    "seeMatrix": "Vollständige Matrix & Leistungen",
+    "villaCallout": "Villen und Reihenhäuser werden nach Grundriss kalkuliert. Vergleichen Sie Komplettpakete mit Innenarchitekten oder Selbstmöblierung?",
+    "compareCta": "Kostenvergleich 2026 lesen",
+    "layouts": {
+      "studio": "Studio",
+      "1b": "1 Schlafzimmer",
+      "2b": "2 Schlafzimmer",
+      "3b": "3 Schlafzimmer"
+    },
+    "tiers": {
+      "essential": {
+        "name": "Essential-Paket",
+        "shortName": "Essential",
+        "description": "Komplette Wohnungsmöblierung mit Vorhängen, Teppichen, Leuchten, Dekor, Genehmigungen, Lieferung und Montage ohne Wandarbeiten.",
+        "wallDesign": "Ohne Akzentwand",
+        "bestFor": "Langzeitvermietung & praktischer Einzug"
+      },
+      "premium": {
+        "name": "Premium-Paket",
+        "shortName": "Premium",
+        "description": "Alle Leistungen aus Essential plus gestaltete Wohnzimmer-Akzentwand und verfeinertes Styling für stärkere Inseratsfotos.",
+        "wallDesign": "Wohnzimmer-Akzentwand (1-4 Flächen)",
+        "bestFor": "ROI-orientierte Investoren & Ferienwohnungen"
+      },
+      "luxury": {
+        "name": "Luxury-Paket",
+        "shortName": "Luxury",
+        "description": "Architektonische Akzentwände in Wohn- und Schlafzimmern, edlere Naturstein- und Holzoberflächen sowie Galerie-Styling.",
+        "wallDesign": "Akzentwände in Wohn- & Schlafbereich",
+        "bestFor": "Top-Lagen am Wasser & Eigennutzung"
+      }
+    }
+  },
+  "styles": {
+    "heading": "Sieben kuratierte Stilwelten",
+    "subhead": "Jedes Paket basiert auf einer von sieben abgestimmten Materialwelten, von unserem Japandi-Signaturstil bis zu dunkler Walnuss und Küsten-Elfenbein.",
+    "tablistAria": "Aziza Home Stilwelten",
+    "materialsLabel": "Materialien",
+    "compareInTheme": "Pakete im Stil {{theme}} vergleichen",
+    "livingOverview": "{{theme}} Wohnbereich",
+    "finishLabel": "{{theme}} ({{tier}}-Ausführung)",
+    "previewTier": "Ausführungsstufe wählen",
+    "themes": {
+      "japandi": {
+        "summary": "Unser Hausstil: japanische Ruhe verbunden mit warmer skandinavischer Handwerkskunst.",
+        "materials": "Helle Eiche, Leinengewebe, geriffeltes Holz, Travertin"
+      },
+      "aura": {
+        "summary": "Helle Küstenleichtigkeit, abgestimmt auf das Licht von Dubai Marina und Harbour.",
+        "materials": "Elfenbein-Bouclé, gebürstetes Champagner-Messing, heller Naturstein"
+      },
+      "terra": {
+        "summary": "Geerdete Holzwände und warme Erdtöne mit spürbarer Haptik.",
+        "materials": "Geräucherte Walnuss, Ton-Textilien, geschliffener Marmor"
+      },
+      "modern-elite": {
+        "summary": "Klare Executive-Ästhetik für Türme in Downtown und Business Bay.",
+        "materials": "Anthrazit-Furnier, gemaserter Stein, präzise Linienführung"
+      },
+      "prestige": {
+        "summary": "Raffinierte Hotel-Suite-Proportionen mit klassischer Wandvertäfelung.",
+        "materials": "Wandleisten, warme Bronze, Samtpolsterung"
+      },
+      "regal": {
+        "summary": "Repräsentative Präsenz für größere Residenzen und Wasserlagen.",
+        "materials": "Skulpturaler Marmor, dunkle Walnuss, Statement-Beleuchtung"
+      },
+      "minimalistic": {
+        "summary": "Ruhige Zurückhaltung mit klaren Sichtachsen ohne visuelle Unruhe.",
+        "materials": "Matter Kalkstein, niedrige Sitzmöbel, monochromes Leinen"
+      }
+    }
   },
   "about": {
     "title": "Über Aziza Home",
-    "description": "Dubais vertrauenswürdiger Innenarchitekturpartner für Investoren und Expats"
+    "description": "Dubais Innenarchitektur-Studio für schlüsselfertige Möblierung",
+    "heading": "Ein Team von der leeren Übergabe bis zur Schlüsselrückgabe",
+    "p1": "Aziza Home verbindet japanische Ruhe mit skandinavischer Funktion für Wohnungen und Villen in Dubai. Kunden geben vor der Bestellung genau eine Stilrichtung, eine Stückliste und einen Festpreis frei.",
+    "p2": "Die meisten unserer Kunden leben im Ausland. Unser Studio in Dubai regelt Gebäudegenehmigungen und Lastenaufzüge, überwacht Montage sowie Wandarbeiten und übergibt die Wohnung fotobereit.",
+    "disambiguation": "Aziza Home ist ein unabhängiges Innenarchitektur-Studio in Dubai (gegründet 2022) und steht in keiner Verbindung zu Azizi Developments.",
+    "meetFounder": "Gründerin Veronica Xu und das Studio kennenlernen",
+    "exploreServices": "Unsere Leistungen ansehen",
+    "playVideoAria": "Rundgang-Video einer möblierten Aziza Home Wohnung abspielen",
+    "watchFilm": "Fertige Übergabe im Film ansehen",
+    "facts": {
+      "founded": {
+        "value": "2022",
+        "label": "In Dubai gegründet von Veronica Xu"
+      },
+      "turnaround": {
+        "value": "7-20 Tage",
+        "label": "Typische Laufzeit ab Freigabe und Gebäudezugang"
+      },
+      "themes": {
+        "value": "7 Stile",
+        "label": "Kuratierte Farb- und Materialwelten für alle drei Stufen"
+      },
+      "remote": {
+        "value": "100% Remote",
+        "label": "Genehmigungen, Aufzugsbuchung, Lieferung und Styling vor Ort"
+      }
+    }
+  },
+  "faq": {
+    "heading": "Häufige Fragen",
+    "subhead": "Klare Antworten zu Festpreisen, Gebäudegenehmigungen in Dubai, Lieferzeiten und Fernübergaben.",
+    "items": [
+      {
+        "q": "Bieten Sie schlüsselfertige Möblierungspakete in Dubai an?",
+        "a": "Ja, wir liefern komplette Möblierungspakete für Wohnungen in Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, JLT und allen weiteren Wohnlagen Dubais."
+      },
+      {
+        "q": "Was kostet ein Möblierungspaket in Dubai?",
+        "a": "Die Preise richten sich nach Größe und Stufe: Studios starten ab AED 26.000 (Essential), 3-Schlafzimmer-Luxury-Pakete bei AED 115.000 zzgl. 5% MwSt. und Elektrogeräten. Villen werden individuell kalkuliert."
+      },
+      {
+        "q": "Wie lange dauert die Umsetzung?",
+        "a": "Eine Standardwohnung wird in 7-20 Tagen ab Bestätigung und Gebäudezugang fertiggestellt, abhängig von Paketstufe und Grundriss."
+      },
+      {
+        "q": "In welchen Stadtteilen von Dubai sind Sie aktiv?",
+        "a": "Wir möblieren Immobilien in ganz Dubai, darunter Dubai Marina, Downtown Dubai, Business Bay, Palm Jumeirah, JVC, Dubai Creek Harbour und Dubai Hills Estate."
+      },
+      {
+        "q": "Kann meine Kapitalanlage komplett aus dem Ausland möbliert werden?",
+        "a": "Ja. Wir übernehmen Auswahl, Beschaffung, Genehmigungen, Lieferung, Montage und Fotodokumentation vollständig vor Ort in Dubai."
+      },
+      {
+        "q": "Welchen Einrichtungsstil bietet Aziza Home an?",
+        "a": "Unser Hausstil ist Japandi: warme Eiche, Kalkstein und ruhige Proportionen. Insgesamt stehen sieben kuratierte Stilwelten zur Wahl."
+      },
+      {
+        "q": "Gehört Aziza Home zu Azizi Developments?",
+        "a": "Nein. Aziza Home ist ein eigenständiges Innenarchitektur-Unternehmen (gegründet 2022 in Dubai) und nicht mit dem Bauträger Azizi Developments verbunden."
+      }
+    ]
   },
   "contact": {
-    "title": "Kontakt aufnehmen",
-    "cta": "Kostenlose Beratung anfordern"
+    "title": "Kontakt",
+    "cta": "Kostenlose Beratung anfragen",
+    "heading": "Beratung anfragen",
+    "subhead": "Teilen Sie Gebäude, Wohnungsgröße und gewünschtes Übergabedatum mit. Wir antworten mit Paketempfehlung und transparentem Preis.",
+    "emailLabel": "E-Mail",
+    "phoneLabel": "WhatsApp und Telefon",
+    "serviceAreaLabel": "Einsatzgebiet",
+    "serviceAreaValue": "Dubai, VAE. Unser Team kommt direkt in Ihre Immobilie in allen Stadtteilen (kein Showroom).",
+    "hoursLabel": "Studiozeiten",
+    "hoursValue": "Mo - Fr, 09:00 - 18:00 Uhr GST",
+    "form": {
+      "name": "Ihr Name",
+      "namePlaceholder": "Vor- und Nachname",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "name@example.com",
+      "phone": "WhatsApp oder Telefonnummer (optional)",
+      "phonePlaceholder": "+971 50 000 0000",
+      "message": "Angaben zur Immobilie",
+      "messagePlaceholder": "Gebäude, Grundriss (Studio, 1-3 SZ oder Villa), Vermietung oder Eigennutzung, Übergabetermin",
+      "submit": "Beratungsanfrage senden",
+      "submitting": "Wird gesendet...",
+      "success": "Vielen Dank für Ihre Nachricht. Wir melden uns in Kürze bei Ihnen.",
+      "error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp."
+    }
   },
   "footer": {
+    "tagline": "Schlüsselfertige Wohnungspakete (AED 26.000-115.000, 7-20 Tage) und maßgeschneiderte Villenprojekte in Dubai.",
+    "disambiguation": "Aziza Home ist ein unabhängiges Innenarchitektur-Studio in Dubai (gegründet 2022) und steht in keiner Verbindung zu Azizi Developments.",
     "rights": "Alle Rechte vorbehalten.",
     "quickLinks": "Schnelllinks",
-    "followUs": "Folgen Sie uns"
+    "guides": "Ratgeber",
+    "studio": "Studio",
+    "areasHeading": "Wohnlagen in Dubai",
+    "followUs": "Folgen Sie uns",
+    "caseStudyLink": "Palace Emaar Beachfront",
+    "dubaiAll": "Dubai, VAE (alle Stadtteile)",
+    "hoursShort": "Mo - Fr, 09:00 - 18:00 Uhr",
+    "priceGuide": "Preisguide 2026",
+    "staffPortal": "Team-Portal",
+    "whatsappAria": "Mit Aziza Home auf WhatsApp chatten",
+    "guideLinks": {
+      "investor": "Möblierung für Investoren",
+      "holiday": "Ferienwohnung einrichten",
+      "villa": "Villen-Möblierung",
+      "minimalist": "Minimalistische Apartments",
+      "comparison": "Komplettpaket vs. Innenarchitekt",
+      "journal": "Design-Journal"
+    }
   },
   "common": {
     "learnMore": "Mehr erfahren",
-    "getStarted": "Loslegen",
+    "getStarted": "Jetzt starten",
     "viewMore": "Mehr anzeigen",
     "whatsapp": "WhatsApp Beratung"
   }

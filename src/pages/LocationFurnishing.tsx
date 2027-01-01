@@ -1,13 +1,12 @@
-import { ArrowRight, Check, MessageCircle, MapPin, Users, Clock, Send, Palette, Package, Sparkles, Building2 } from "lucide-react";
-import MarketFacts from "@/components/MarketFacts";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { useParams, Link, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import StructuredData from "@/components/StructuredData";
+import MarketFacts from "@/components/MarketFacts";
 import { MultilingualSEO } from "@/components/MultilingualSEO";
-import { Helmet } from "react-helmet-async";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
@@ -15,31 +14,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getLocationPage, locationPages, locationPricing } from "@/data/locationPages";
+import { LAYOUTS, PACKAGE_TIERS } from "@/data/brand";
+import { highPriorityImgProps, trackWhatsAppClick, whatsappUrl } from "@/lib/whatsapp";
+import Reveal from "@/components/Reveal";
 
 const BASE_URL = "https://www.azizahomes.com";
-const WA_BASE = "https://wa.me/971559779635";
 
-const steps = [
-  { icon: Send, title: "Send Apartment Details", desc: "Location, layout, timeline, and rental goal." },
-  { icon: Palette, title: "Choose Package & Design", desc: "Essential, Premium, or Luxury direction." },
-  { icon: Package, title: "We Furnish and Style", desc: "Sourcing, delivery, installation, styling, handover." },
-  { icon: Sparkles, title: "List, Lease, or Move In", desc: "Ready for rental, holiday home, or your own home." },
+const STEPS = [
+  { title: "Send apartment details", desc: "Share building name, unit layout, timeline and rental or personal goal." },
+  { title: "Approve package & theme", desc: "Choose Essential, Premium or Luxury with one of seven style directions." },
+  { title: "Permits, delivery & install", desc: "We book tower permits and service elevators, install and style on site." },
+  { title: "List, lease or move in", desc: "Receive your keys photo-ready in 7-20 days, even if you live overseas." },
 ];
-
-// Lightweight conversion tracking (gtag + dataLayer), same event shape as
-// the investor landing page so reports aggregate cleanly.
-const trackWhatsAppClick = (tracking: string, label: string, pagePath: string) => {
-  if (typeof window === "undefined") return;
-  const w = window as any;
-  const payload = { cta_id: tracking, cta_label: label, page_path: pagePath, destination: "whatsapp" };
-  try {
-    if (typeof w.gtag === "function") {
-      w.gtag("event", "whatsapp_click", { ...payload, event_category: "engagement", event_label: tracking, transport_type: "beacon" });
-    }
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: "whatsapp_click", ...payload });
-  } catch (_) { /* never block navigation */ }
-};
 
 const LocationFurnishing = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -50,25 +36,8 @@ const LocationFurnishing = () => {
   }
 
   const PATH = `/furnishing/${page.slug}`;
-  const waMsg = encodeURIComponent(`Hi, I would like to furnish my property in ${page.areaName}!`);
-  const waLink = `${WA_BASE}?text=${waMsg}`;
-
-  const CTA = ({ label, tracking, variant = "default" as const }: { label: string; tracking: string; variant?: "default" | "outline" }) => (
-    <a
-      href={waLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cta={tracking}
-      aria-label={label}
-      onClick={() => trackWhatsAppClick(tracking, label, PATH)}
-      onAuxClick={() => trackWhatsAppClick(tracking, label, PATH)}
-    >
-      <Button size="lg" variant={variant}>
-        <MessageCircle className="mr-2 h-4 w-4" />
-        {label}
-      </Button>
-    </a>
-  );
+  const shortArea = page.areaName.split(" (")[0];
+  const waLink = whatsappUrl(`Hi Aziza Home, I would like to furnish my property in ${page.areaName}.`);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -97,7 +66,7 @@ const LocationFurnishing = () => {
     description: page.metaDescription,
     offers: locationPricing.map((p) => ({
       "@type": "Offer",
-      name: `${p.layout} Furnishing Package — ${page.areaName}`,
+      name: `${p.layout} Furnishing Package - ${page.areaName}`,
       priceCurrency: "AED",
       price: p.essential.replace(/[^0-9.]/g, ""),
     })),
@@ -108,8 +77,13 @@ const LocationFurnishing = () => {
     .filter(Boolean) as typeof locationPages;
 
   return (
-    <div className="min-h-screen bg-background">
-      <MultilingualSEO title={page.title} description={page.metaDescription} keywords={page.keywords} path={PATH} />
+    <div className="min-h-[100svh] bg-background">
+      <MultilingualSEO
+        title={page.title}
+        description={page.metaDescription}
+        keywords={page.keywords}
+        path={PATH}
+      />
       <StructuredData />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -117,260 +91,432 @@ const LocationFurnishing = () => {
       </Helmet>
       <Navigation />
 
-      {/* Hero */}
-      <section className="relative pt-24 pb-12 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={page.heroImage} alt={page.heroAlt} width={1920} height={1080} fetchPriority="high" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
-        </div>
-        <div className="container mx-auto px-4 pt-4">
-          <BreadcrumbNav items={[{ label: page.areaName }]} />
-        </div>
-        <div className="container mx-auto px-4 pt-8 md:pt-16 pb-6 max-w-4xl text-center">
-          <span className="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-xs md:text-sm font-medium mb-5 tracking-wide uppercase">
-            {page.badge}
-          </span>
-          <h1 className="text-4xl md:text-6xl font-bold mb-5 leading-[1.05] tracking-tight">{page.h1}</h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">{page.subtitle}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <CTA label={`Furnish My ${page.areaName.split(" (")[0]} Property`} tracking="cta_hero_whatsapp_location" />
-            <Link to="/packages">
-              <Button size="lg" variant="outline">View All Packages</Button>
-            </Link>
-          </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-primary" /> Dubai-based team</span>
-            <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-primary" /> Remote-friendly for overseas owners</span>
-          </div>
-        </div>
-      </section>
+      <main id="main-content" className="pt-[72px]">
+        {/* Architectural Split Area Cover (unobstructed real photography) */}
+        <section className="py-10 md:py-16 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-8">
+            <BreadcrumbNav
+              items={[
+                { label: "Packages", href: "/packages" },
+                { label: page.areaName },
+              ]}
+            />
 
-      {/* Area context */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center">Furnishing in {page.areaName}</h2>
-          <div className="text-muted-foreground space-y-4">
-            {page.intro.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why furnish here */}
-      <section className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">Why Furnish in {page.areaName}?</h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {page.whyFurnish.map((c) => (
-              <div key={c.title} className="bg-card border border-border rounded-lg p-6">
-                <Check className="h-6 w-6 text-primary mb-3" />
-                <h3 className="font-semibold mb-2">{c.title}</h3>
-                <p className="text-sm text-muted-foreground">{c.desc}</p>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-6">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-heading font-semibold text-foreground leading-[0.98] tracking-[-0.025em]">
+                  {page.h1}
+                </h1>
+                <p className="text-base md:text-lg text-foreground/90 leading-relaxed max-w-[52ch]">
+                  {page.subtitle}
+                </p>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5 pt-1">
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="cta_hero_whatsapp_location"
+                    onClick={() => trackWhatsAppClick("cta_hero_whatsapp_location", `Furnish My ${shortArea} Property`, PATH)}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Furnish my {shortArea} property</span>
+                  </a>
+                  <Link
+                    to="/packages"
+                    className="inline-flex items-center justify-center sm:justify-start min-h-[46px] text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Compare all package tiers
+                  </Link>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Dubai-based studio · 100% remote handover ·{" "}
+                  {page.slug === "arabian-ranches" ? "2-4 weeks phased installation" : "7-20 days turnaround"}
+                </p>
               </div>
-            ))}
-          </div>
-          <div className="mt-10 bg-card border border-border rounded-lg p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Building2 className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Communities & towers we furnish in {page.areaName}</h3>
+
+              <div className="lg:col-span-6">
+                <figure className="bg-secondary overflow-hidden">
+                  <div className="relative aspect-[5/4] overflow-hidden">
+                    <img
+                      src={page.heroImage}
+                      alt={page.heroAlt}
+                      width={1280}
+                      height={1024}
+                      decoding="async"
+                      {...highPriorityImgProps}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-sm text-foreground/75">
+                    {page.heroAlt}
+                  </figcaption>
+                </figure>
+              </div>
             </div>
-            <p className="text-sm text-muted-foreground">
-              {page.popularBuildings.join(" · ")} — and all other buildings in the area.
-            </p>
           </div>
-          <div className="text-center mt-10">
-            <CTA label="Send My Property Details on WhatsApp" tracking="cta_area_whatsapp" />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Pricing */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">Starting Package Prices</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              The same transparent package pricing applies across Dubai — final quotation depends on layout, appliance selection, access, and scope.
-            </p>
-          </div>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm md:text-base">
-              <thead className="bg-secondary/50">
-                <tr>
-                  <th className="text-left p-4 font-semibold">Layout</th>
-                  <th className="text-left p-4 font-semibold">Essential</th>
-                  <th className="text-left p-4 font-semibold text-primary">Premium</th>
-                  <th className="text-left p-4 font-semibold">Luxury</th>
-                </tr>
-              </thead>
-              <tbody>
-                {locationPricing.map((row, i) => (
-                  <tr key={row.layout} className={i % 2 ? "bg-card" : "bg-background"}>
-                    <td className="p-4 font-medium">{row.layout}</td>
-                    <td className="p-4 text-muted-foreground">{row.essential}</td>
-                    <td className="p-4">{row.premium}</td>
-                    <td className="p-4 text-muted-foreground">{row.luxury}</td>
-                  </tr>
+        {/* Local Context + Buildings Directory */}
+        <section className="py-16 md:py-24 bg-secondary" aria-labelledby="area-context-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <Reveal className="lg:col-span-7 space-y-5">
+              <h2
+                id="area-context-heading"
+                className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+              >
+                Furnishing in {page.areaName}
+              </h2>
+              <div className="space-y-4 text-base md:text-lg text-foreground/90 leading-relaxed max-w-[60ch]">
+                {page.intro.map((para, i) => (
+                  <p key={i}>{para}</p>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-muted-foreground mt-4 text-center italic">
-            Prices are exclusive of appliances and 5% VAT. Appliance packages are available as an add-on.
-          </p>
-          <div className="text-center mt-8">
-            <CTA label="Get Full Package Guide on WhatsApp" tracking="cta_pricing_whatsapp" />
-          </div>
-        </div>
-      </section>
+              </div>
+            </Reveal>
 
-      {page.recentProjects && page.recentProjects.length > 0 && (
-        <section className="py-16 md:py-20 bg-secondary/30">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center">Our {page.areaName} Projects in 2026</h2>
-            <p className="text-muted-foreground text-center mb-8">
-              Real Aziza Home projects in {page.areaName} this year. Client details are kept private.
-            </p>
-            <div className="overflow-x-auto rounded-lg border border-border bg-background">
-              <table className="w-full text-sm md:text-base">
-                <thead className="bg-secondary/50">
-                  <tr>
-                    <th className="text-left p-4 font-semibold">Unit</th>
-                    <th className="text-left p-4 font-semibold">Purpose</th>
-                    <th className="text-left p-4 font-semibold">Started</th>
+            <Reveal delay={80} className="lg:col-span-5 bg-background p-6 sm:p-8 space-y-5">
+              <h3 className="text-2xl font-heading font-semibold text-foreground">
+                Towers &amp; communities we serve in {shortArea}
+              </h3>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-foreground/90">
+                {page.popularBuildings.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <p className="text-sm text-muted-foreground">
+                Plus all other residential towers and villas in {page.areaName}, including full building management NOC and service-elevator scheduling.
+              </p>
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="cta_area_whatsapp"
+                onClick={() => trackWhatsAppClick("cta_area_whatsapp", "Send Property Details", PATH)}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Send my {shortArea} floor plan</span>
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Why Furnish in This Area */}
+        <section className="py-16 md:py-24 bg-background" aria-labelledby="why-area-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <h2
+              id="why-area-heading"
+              className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+            >
+              Why owners furnish in {page.areaName}
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+              {page.whyFurnish.map((item, idx) => (
+                <Reveal key={item.title} delay={idx * 70} className="space-y-2.5">
+                  <h3 className="text-2xl font-heading font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="text-base text-foreground/90 leading-relaxed max-w-[40ch]">
+                    {item.desc}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Tufte-Clean Starting Package Pricing Matrix */}
+        <section className="py-16 md:py-24 bg-secondary" aria-labelledby="area-pricing-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <h2
+                  id="area-pricing-heading"
+                  className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+                >
+                  Starting package prices for {shortArea}
+                </h2>
+                <p className="text-base text-foreground/85 max-w-[58ch]">
+                  The same transparent fixed-scope pricing applies across all of Dubai. Figures in AED, excluding 5% VAT and appliances.
+                </p>
+              </div>
+              <Link
+                to="/packages"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 shrink-0"
+              >
+                <span>See full inclusions &amp; 7 style themes</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div
+              className="overflow-x-auto bg-background p-6 sm:p-8"
+              tabIndex={0}
+              role="region"
+              aria-label={`Starting package prices for ${page.areaName}`}
+            >
+              <table className="w-full min-w-[520px] border-collapse text-base">
+                <thead>
+                  <tr className="border-b-2 border-foreground/20">
+                    <th scope="col" className="text-start py-3.5 pe-4 font-medium text-muted-foreground">
+                      Layout (from, AED)
+                    </th>
+                    <th scope="col" className="text-end py-3.5 px-4 font-medium text-foreground">
+                      Essential
+                    </th>
+                    <th scope="col" className="text-end py-3.5 px-4 font-semibold text-primary">
+                      Premium
+                    </th>
+                    <th scope="col" className="text-end py-3.5 ps-4 font-medium text-foreground">
+                      Luxury
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {page.recentProjects.map((p, i) => (
-                    <tr key={i} className="border-t border-border">
-                      <td className="p-4 font-medium">{p.unit}</td>
-                      <td className="p-4 text-muted-foreground">{p.purpose ?? "Not stated"}</td>
-                      <td className="p-4 text-muted-foreground">{p.started}</td>
+                  {LAYOUTS.map((room) => (
+                    <tr key={room.key} className="border-b border-foreground/10">
+                      <th scope="row" className="text-start py-4 pe-4 font-medium text-foreground">
+                        {room.label}
+                      </th>
+                      {PACKAGE_TIERS.map((tier, i) => (
+                        <td
+                          key={tier.id}
+                          className={`text-end py-4 ${i === 2 ? "ps-4" : "px-4"} font-heading text-xl sm:text-2xl tabular-nums ${
+                            tier.featured ? "font-semibold text-primary" : "text-foreground"
+                          }`}
+                        >
+                          {tier.prices[room.key].toLocaleString("en-US")}
+                        </td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                Appliance add-on packages are available for holiday-home and rental-ready handovers.
+              </p>
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="cta_pricing_whatsapp"
+                onClick={() => trackWhatsAppClick("cta_pricing_whatsapp", "Get Full Package Guide", PATH)}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Get full package guide on WhatsApp</span>
+              </a>
+            </div>
           </div>
         </section>
-      )}
 
-      <MarketFacts place={page.areaName} />
-
-      {/* Process */}
-      <section className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">From Empty Unit to Ready Home in {page.areaName}</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-            {steps.map((s, i) => (
-              <div key={s.title} className="relative bg-card border border-border rounded-lg p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-semibold">{i + 1}</span>
-                  <s.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-semibold mb-1">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+        {/* Real 2026 Anonymised Projects in This Area (when available) */}
+        {page.recentProjects && page.recentProjects.length > 0 && (
+          <section className="py-16 md:py-20 bg-background" aria-labelledby="recent-projects-heading">
+            <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-6">
+              <div className="space-y-2">
+                <h2
+                  id="recent-projects-heading"
+                  className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+                >
+                  Recent Aziza Home projects in {page.areaName}
+                </h2>
+                <p className="text-base text-muted-foreground">
+                  Completed and active 2026 installations in {page.areaName}. Owner identities and unit numbers remain private.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold">{page.areaName} Furnishing FAQ</h2>
-          </div>
-          <Accordion type="single" collapsible className="w-full">
-            {page.faqs.map((f, i) => (
-              <AccordionItem key={i} value={`item-${i}`}>
-                <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
-      {/* Internal links: related areas + blog */}
-      <section className="py-16 md:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">We Also Furnish Nearby</h2>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {nearbyPages.map((n) => (
-              <Link
-                key={n.slug}
-                to={`/furnishing/${n.slug}`}
-                className="group bg-card border border-border rounded-lg p-5 hover:border-primary transition-colors"
+              <div
+                className="overflow-x-auto bg-secondary p-6 sm:p-8"
+                tabIndex={0}
+                role="region"
+                aria-label={`Recent ${page.areaName} projects`}
               >
-                <h3 className="font-semibold mb-1 group-hover:text-primary transition-colors">{n.areaName}</h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">{n.subtitle}</p>
-                <span className="inline-flex items-center text-sm text-primary mt-3">
-                  Furnishing in {n.areaName.split(" (")[0]} <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                </span>
-              </Link>
-            ))}
+                <table className="w-full min-w-[460px] border-collapse text-base">
+                  <thead>
+                    <tr className="border-b-2 border-foreground/20">
+                      <th scope="col" className="text-start py-3 pe-4 font-medium text-muted-foreground">Unit type</th>
+                      <th scope="col" className="text-start py-3 px-4 font-medium text-muted-foreground">Use</th>
+                      <th scope="col" className="text-end py-3 ps-4 font-medium text-muted-foreground">Started</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {page.recentProjects.map((p, i) => (
+                      <tr key={i} className="border-b border-foreground/10">
+                        <td className="py-3.5 pe-4 font-medium text-foreground">{p.unit}</td>
+                        <td className="py-3.5 px-4 text-foreground/85">{p.purpose ?? "Residential"}</td>
+                        <td className="py-3.5 ps-4 text-end text-muted-foreground tabular-nums">{p.started}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        )}
+
+        <MarketFacts place={page.areaName} />
+
+        {/* Process */}
+        <section className="py-16 md:py-24 bg-secondary" aria-labelledby="area-process-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <h2
+              id="area-process-heading"
+              className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+            >
+              From bare handover to ready home in {shortArea}
+            </h2>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {STEPS.map((s) => (
+                <li key={s.title} className="space-y-2">
+                  <h3 className="text-xl font-heading font-semibold text-foreground">{s.title}</h3>
+                  <p className="text-base text-foreground/85 leading-relaxed">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          {page.relatedBlog && (
-            <p className="text-center mt-8 text-sm text-muted-foreground">
-              Related reading:{" "}
-              <Link to={page.relatedBlog.href} className="text-primary underline underline-offset-4">
-                {page.relatedBlog.title}
-              </Link>
-            </p>
-          )}
-          {/* The 2026 price guide is the most commercial post but had one inbound link (the blog index). */}
-          {page.relatedBlog?.href !== "/blog/cost-to-furnish-apartment-dubai" && (
-            <p className="text-center mt-3 text-sm text-muted-foreground">
-              Budgeting?{" "}
-              <Link to="/blog/cost-to-furnish-apartment-dubai" className="text-primary underline underline-offset-4">
-                How much it costs to furnish an apartment in Dubai (2026 price guide)
-              </Link>
-            </p>
-          )}
-        </div>
-      </section>
+        </section>
 
-      {/* Final CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-secondary/30 to-background">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight">
-            Ready to Furnish Your {page.areaName.split(" (")[0]} Property?
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Send us your building, layout, and timeline. Our team will recommend the right package and share the full guide.
-          </p>
-          <CTA label="Start on WhatsApp" tracking="cta_final_whatsapp" />
-          <p className="text-xs text-muted-foreground mt-6">
-            Studio · 1BR · 2BR · 3BR · Townhouses & villas · Long-term rental · Holiday home · Overseas owners
-          </p>
-        </div>
-      </section>
+        {/* Area FAQ */}
+        <section className="py-16 md:py-24 bg-background" aria-labelledby="area-faq-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <h2
+                id="area-faq-heading"
+                className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+              >
+                {shortArea} furnishing FAQ
+              </h2>
+              <p className="text-base text-muted-foreground">
+                Answers on permits, holiday homes, remote delivery and timelines.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <Accordion type="single" collapsible className="w-full space-y-3">
+                {page.faqs.map((f, i) => (
+                  <AccordionItem key={f.q} value={`item-${i}`} className="border-0 bg-secondary px-6">
+                    <AccordionTrigger className="text-start text-base md:text-lg font-medium text-foreground py-5 hover:no-underline">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-base text-foreground/90 leading-relaxed pb-5 max-w-[58ch]">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
 
-      {/* Sticky mobile WhatsApp */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background/95 backdrop-blur-md border-t border-border">
+        {/* Nearby Areas & Internal Guides */}
+        <section className="py-16 md:py-24 bg-secondary" aria-labelledby="nearby-areas-heading">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 space-y-10">
+            <h2
+              id="nearby-areas-heading"
+              className="text-3xl sm:text-4xl font-heading font-semibold text-foreground"
+            >
+              Nearby Dubai communities we furnish
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {nearbyPages.map((n) => (
+                <Link
+                  key={n.slug}
+                  to={`/furnishing/${n.slug}`}
+                  className="group bg-background p-6 space-y-3 transition-colors hover:bg-card"
+                >
+                  <h3 className="text-2xl font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {n.areaName}
+                  </h3>
+                  <p className="text-sm text-foreground/85 line-clamp-2 leading-relaxed">
+                    {n.subtitle}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary pt-1">
+                    <span>Read {n.areaName.split(" (")[0]} guide</span>
+                    <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-foreground/90 pt-2">
+              {page.relatedBlog && (
+                <p>
+                  Related guide:{" "}
+                  <Link to={page.relatedBlog.href} className="text-primary font-medium underline underline-offset-4">
+                    {page.relatedBlog.title}
+                  </Link>
+                </p>
+              )}
+              {page.relatedBlog?.href !== "/blog/cost-to-furnish-apartment-dubai" && (
+                <p>
+                  Budgeting?{" "}
+                  <Link
+                    to="/blog/cost-to-furnish-apartment-dubai"
+                    className="text-primary font-medium underline underline-offset-4"
+                  >
+                    How much it costs to furnish an apartment in Dubai (2026)
+                  </Link>
+                </p>
+              )}
+              <p>
+                Real project:{" "}
+                <Link
+                  to="/portfolio/palace-emaar-beachfront"
+                  className="text-primary font-medium underline underline-offset-4"
+                >
+                  Palace, Emaar Beachfront case study
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="py-20 bg-background">
+          <div className="mx-auto max-w-[1376px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-foreground">
+                Ready to furnish your {shortArea} property?
+              </h2>
+              <p className="text-base text-foreground/90 leading-relaxed">
+                Send us your building, apartment size and handover date. We reply with the matching package guide and availability.
+              </p>
+            </div>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="cta_final_whatsapp"
+              onClick={() => trackWhatsAppClick("cta_final_whatsapp", "Start on WhatsApp", PATH)}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-primary text-primary-foreground text-sm font-medium shrink-0 hover:bg-accent transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Start on WhatsApp</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      </main>
+
+      {/* Clean mobile WhatsApp bar */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3 bg-background border-t border-foreground/10">
         <a
           href={waLink}
           target="_blank"
           rel="noopener noreferrer"
           data-cta="cta_sticky_mobile_whatsapp"
           onClick={() => trackWhatsAppClick("cta_sticky_mobile_whatsapp", "Get Package Guide", PATH)}
-          onAuxClick={() => trackWhatsAppClick("cta_sticky_mobile_whatsapp", "Get Package Guide", PATH)}
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 bg-primary text-primary-foreground text-sm font-medium"
         >
-          <Button size="lg" className="w-full">
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Get Package Guide
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          <span>Get {shortArea} Package Guide</span>
+          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
-      <div className="md:hidden h-20" aria-hidden="true" />
 
-      <Footer />
+      <Footer hideMobileFab />
     </div>
   );
 };

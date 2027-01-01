@@ -1,15 +1,15 @@
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Location × intent landing pages ("/furnishing/<area-slug>").
-// Each entry MUST have genuinely unique copy — intro, rental context, FAQs —
+// Each entry MUST have genuinely unique copy - intro, rental context, FAQs , 
 // so pages read as real local guides, not doorway pages. When adding a new
 // area: add the entry here, then add the route to routesToPrerender in
 // prerender.js so it is prerendered and included in the sitemap.
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 
-import heroMarina from "@/assets/portfolio-12.webp";
+import heroMarina from "@/assets/portfolio-15.webp";
 import heroDowntown from "@/assets/portfolio-1.webp";
 import heroBusinessBay from "@/assets/portfolio-10.webp";
-import heroJvc from "@/assets/portfolio-2.webp";
+import heroJvc from "@/assets/package-3.webp";
 import heroPalm from "@/assets/portfolio-15.webp";
 import heroHills from "@/assets/portfolio-18.webp";
 import heroCityWalk from "@/assets/portfolio-16.webp";
@@ -36,11 +36,11 @@ export interface LocationPageData {
   badge: string;
   h1: string;
   subtitle: string;
-  /** 2–3 unique paragraphs about furnishing in this specific area */
+  /** 2-3 unique paragraphs about furnishing in this specific area */
   intro: string[];
   /** Area-specific reasons to furnish, shown as 3 cards */
   whyFurnish: { title: string; desc: string }[];
-  /** Well-known towers/communities — local relevance signals */
+  /** Well-known towers/communities - local relevance signals */
   popularBuildings: string[];
   faqs: LocationFaq[];
   /** Slugs of related location pages for internal linking */
@@ -70,9 +70,9 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a Dubai Marina studio from AED 26,000, a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. We book the tower access, install everything and style it, even if you live overseas.",
     intro: [
-      "Dubai Marina is one of the busiest short-term rental markets in the city. Guests booking a Marina stay expect a waterfront lifestyle — which means listings compete heavily on photos, styling, and first impressions. An empty or generically furnished unit gets scrolled past; a professionally styled one gets booked.",
-      "Most Marina units are studios, 1BR and 2BR apartments in high-rise towers, and many owners live overseas. We handle the entire setup remotely: design direction, sourcing, tower delivery bookings, installation, and styling — so your apartment goes from bare to listing-ready without you flying in.",
-      "Because Marina buildings have strict move-in and service-elevator rules, our team coordinates directly with building management for delivery permits and installation slots — one of the most common friction points for owners furnishing on their own.",
+      "Dubai Marina is one of the busiest short-term rental markets in the city. Guests booking a Marina stay expect a waterfront lifestyle - which means listings compete heavily on photos, styling, and first impressions. An empty or generically furnished unit gets scrolled past; a professionally styled one gets booked.",
+      "Most Marina units are studios, 1BR and 2BR apartments in high-rise towers, and many owners live overseas. We handle the entire setup remotely: design direction, sourcing, tower delivery bookings, installation, and styling - so your apartment goes from bare to listing-ready without you flying in.",
+      "Because Marina buildings have strict move-in and service-elevator rules, our team coordinates directly with building management for delivery permits and installation slots - one of the most common friction points for owners furnishing on their own.",
     ],
     whyFurnish: [
       {
@@ -81,7 +81,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         title: "Overseas-Owner Friendly",
-        desc: "Full remote coordination — many of our Marina clients never visit during the setup.",
+        desc: "Full remote coordination - many of our Marina clients never visit during the setup.",
       },
       {
         title: "Tower Logistics Handled",
@@ -99,15 +99,15 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "How long does it take to furnish a Dubai Marina apartment?",
-        a: "Standard setups take 7–20 days (depending on package and layout) after payment and building access. Marina towers require delivery permits and service-elevator bookings, which we arrange with building management as part of the service.",
+        a: "Standard setups take 7-20 days (depending on package and layout) after payment and building access. Marina towers require delivery permits and service-elevator bookings, which we arrange with building management as part of the service.",
       },
       {
         q: "Do you furnish Marina apartments for Airbnb / holiday homes?",
-        a: "Yes — holiday-home setups are one of our most requested services in Dubai Marina. Packages can include appliance options, linen-ready bedrooms, and styling aimed at listing photography.",
+        a: "Yes - holiday-home setups are one of our most requested services in Dubai Marina. Packages can include appliance options, linen-ready bedrooms, and styling aimed at listing photography.",
       },
       {
         q: "Can you furnish my Marina apartment while I'm overseas?",
-        a: "Yes. We coordinate everything remotely — design direction, updates, delivery, installation, and handover photos — so overseas owners can list without traveling to Dubai.",
+        a: "Yes. We coordinate everything remotely - design direction, updates, delivery, installation, and handover photos - so overseas owners can list without traveling to Dubai.",
       },
       {
         q: "Which package do Marina holiday-home owners usually choose?",
@@ -135,14 +135,14 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Downtown Dubai packages start from AED 34,500 for a 1-bedroom. Most owners here choose Premium (from AED 42,000) or Luxury (from AED 76,000), with feature walls that match the building. Prices exclude VAT and appliances.",
     intro: [
-      "Downtown Dubai sets the ceiling for rental pricing in the city. Tenants and holiday-home guests paying Downtown rates expect interiors that match the address — Burj Khalifa views deserve better than flat-pack basics. Presentation here isn't a nice-to-have; it's what justifies the premium.",
+      "Downtown Dubai sets the ceiling for rental pricing in the city. Tenants and holiday-home guests paying Downtown rates expect interiors that match the address - Burj Khalifa views deserve better than flat-pack basics. Presentation here isn't a nice-to-have; it's what justifies the premium.",
       "The Downtown tenant profile skews toward executives, professional couples, and high-spend tourists. Our packages for Downtown units lean on the Premium and Luxury tiers: feature walls, richer textiles, and styling calibrated for the level of finish these buildings already deliver in their lobbies and amenities.",
       "We regularly furnish units across the Opera District, Boulevard, and Old Town, and handle the strict delivery and installation protocols of Emaar-managed towers on your behalf.",
     ],
     whyFurnish: [
       {
         title: "Premium Rate Justification",
-        desc: "Downtown rents are the city's highest — interiors that match the address protect and support that pricing.",
+        desc: "Downtown rents are the city's highest - interiors that match the address protect and support that pricing.",
       },
       {
         title: "Executive Tenant Profile",
@@ -168,7 +168,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "What does it cost to furnish a Downtown Dubai apartment?",
-        a: "Packages start from AED 26,000 for a studio and from AED 34,500 for a 1BR (Essential tier). Most Downtown owners choose Premium or Luxury tiers to match the building standard — a full quotation depends on layout and scope.",
+        a: "Packages start from AED 26,000 for a studio and from AED 34,500 for a 1BR (Essential tier). Most Downtown owners choose Premium or Luxury tiers to match the building standard - a full quotation depends on layout and scope.",
       },
       {
         q: "Do you furnish apartments in Burj Khalifa and Address buildings?",
@@ -176,11 +176,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Is furnishing worth it for a Downtown long-term rental?",
-        a: "In Downtown, furnished units target the executive and corporate segment, which pays a premium for move-in-ready homes. Based on selected previous projects, professional furnishing may support around 15–20% stronger rental positioning depending on the unit and market conditions.",
+        a: "In Downtown, furnished units target the executive and corporate segment, which pays a premium for move-in-ready homes. Based on selected previous projects, professional furnishing may support around 15-20% stronger rental positioning depending on the unit and market conditions.",
       },
       {
         q: "How fast can a Downtown unit be rental-ready?",
-        a: "Typically 7–20 days (depending on package and layout) from confirmation and access. Fast-track options may be available depending on stock and tower access rules.",
+        a: "Typically 7-20 days (depending on package and layout) from confirmation and access. Fast-track options may be available depending on stock and tower access rules.",
       },
     ],
     nearby: ["business-bay", "city-walk", "dubai-marina"],
@@ -204,7 +204,7 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a Business Bay studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. In a district full of similar listings, a finished apartment is the one that stands out in the photos.",
     intro: [
-      "Business Bay has one of the largest inventories of studios and 1-bedroom apartments in Dubai — which means fierce competition among nearly identical listings. When a tenant compares ten canal-view 1BRs at similar prices, the professionally furnished one wins the viewing and the lease.",
+      "Business Bay has one of the largest inventories of studios and 1-bedroom apartments in Dubai - which means fierce competition among nearly identical listings. When a tenant compares ten canal-view 1BRs at similar prices, the professionally furnished one wins the viewing and the lease.",
       "The Bay's tenant base is dominated by young professionals working in DIFC, Downtown, and the Bay itself, plus a fast-growing short-stay market spilling over from Downtown at friendlier nightly rates. Both audiences decide from photos first.",
       "Our Business Bay setups focus on maximizing compact layouts: space-efficient furniture, smart storage, and styling that makes a 450 sq ft studio photograph like a boutique hotel room rather than a box.",
     ],
@@ -215,11 +215,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         title: "Compact-Layout Expertise",
-        desc: "Furniture scaled and styled for studios and 1BRs — small units that photograph large.",
+        desc: "Furniture scaled and styled for studios and 1BRs - small units that photograph large.",
       },
       {
         title: "Downtown Spillover Demand",
-        desc: "Short-stay guests priced out of Downtown book the Bay — styled units capture that premium demand.",
+        desc: "Short-stay guests priced out of Downtown book the Bay - styled units capture that premium demand.",
       },
     ],
     popularBuildings: [
@@ -237,7 +237,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Is it worth furnishing a studio in Business Bay?",
-        a: "Yes — studios are where furnishing changes perception the most. In the Bay's crowded studio market, a styled unit stands out in listings, attracts faster tenant interest, and can support stronger pricing than empty comparable units.",
+        a: "Yes - studios are where furnishing changes perception the most. In the Bay's crowded studio market, a styled unit stands out in listings, attracts faster tenant interest, and can support stronger pricing than empty comparable units.",
       },
       {
         q: "What does furnishing a Business Bay 1BR cost?",
@@ -245,11 +245,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Can you furnish for both long-term rental and Airbnb?",
-        a: "Yes. We'll recommend the tier and appliance options based on your strategy — long-term lets usually take Essential/Premium, while short-stay units benefit from Premium/Luxury styling for listing photos.",
+        a: "Yes. We'll recommend the tier and appliance options based on your strategy - long-term lets usually take Essential/Premium, while short-stay units benefit from Premium/Luxury styling for listing photos.",
       },
       {
         q: "How quickly can my Business Bay unit be ready?",
-        a: "Standard timelines are 7–20 days (depending on package and layout) after confirmation and building access. Bay towers generally have straightforward delivery procedures, which we handle end to end.",
+        a: "Standard timelines are 7-20 days (depending on package and layout) after confirmation and building access. Bay towers generally have straightforward delivery procedures, which we handle end to end.",
       },
     ],
     nearby: ["downtown-dubai", "dubai-marina", "jumeirah-village-circle"],
@@ -273,9 +273,9 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a JVC studio from AED 26,000, a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. Durable, family-friendly furniture, delivered, installed and styled. Townhouses are quoted per project.",
     intro: [
-      "Jumeirah Village Circle consistently ranks among Dubai's highest rental-yield areas, which is exactly why investors flock to it — and why the rental market there is getting more competitive every year. As new towers hand over, well-presented units lease faster and hold their rates better.",
-      "JVC's tenant profile is different from Marina or Downtown: young families and budget-conscious professionals looking for space and value. Our JVC packages prioritise durable materials, family-practical layouts, and warm styling over showpiece minimalism — interiors designed for people who will actually live in them long-term.",
-      "We furnish JVC apartments and townhouses alike, and the community's newer buildings make for smooth delivery logistics — most setups here run at the faster end of our 7–20 day window.",
+      "Jumeirah Village Circle consistently ranks among Dubai's highest rental-yield areas, which is exactly why investors flock to it - and why the rental market there is getting more competitive every year. As new towers hand over, well-presented units lease faster and hold their rates better.",
+      "JVC's tenant profile is different from Marina or Downtown: young families and budget-conscious professionals looking for space and value. Our JVC packages prioritise durable materials, family-practical layouts, and warm styling over showpiece minimalism - interiors designed for people who will actually live in them long-term.",
+      "We furnish JVC apartments and townhouses alike, and the community's newer buildings make for smooth delivery logistics - most setups here run at the faster end of our 7-20 day window.",
     ],
     whyFurnish: [
       {
@@ -288,7 +288,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         title: "Townhouses Too",
-        desc: "Full multi-floor townhouse furnishing — living, bedrooms, dining, and outdoor areas.",
+        desc: "Full multi-floor townhouse furnishing - living, bedrooms, dining, and outdoor areas.",
       },
     ],
     popularBuildings: [
@@ -297,7 +297,7 @@ export const locationPages: LocationPageData[] = [
       "FIVE Jumeirah Village",
       "Binghatti Crest",
       "Oxford Residence",
-      "JVC townhouse districts 10–16",
+      "JVC townhouse districts 10-16",
     ],
     recentProjects: [
       { unit: "1-bedroom", purpose: "Owner's home", started: "December 2026" },
@@ -305,7 +305,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Is furnishing worth it in a value-focused area like JVC?",
-        a: "Yes — precisely because JVC competes on value, a furnished unit stands out. Move-in-ready homes appeal strongly to families relocating within Dubai and reduce vacancy between tenancies, which matters more for yield than headline rent.",
+        a: "Yes - precisely because JVC competes on value, a furnished unit stands out. Move-in-ready homes appeal strongly to families relocating within Dubai and reduce vacancy between tenancies, which matters more for yield than headline rent.",
       },
       {
         q: "Do you furnish JVC townhouses as well as apartments?",
@@ -317,7 +317,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "How long does a JVC setup take?",
-        a: "Most JVC apartments complete at the faster end of our standard 7–20 day window — the community's newer buildings and easier access help.",
+        a: "Most JVC apartments complete at the faster end of our standard 7-20 day window - the community's newer buildings and easier access help.",
       },
     ],
     nearby: ["dubai-marina", "business-bay", "dubai-hills-estate"],
@@ -342,13 +342,13 @@ export const locationPages: LocationPageData[] = [
       "Furnish a 1-bedroom on Palm Jumeirah from AED 34,500, or from AED 76,000 in our Luxury tier with upgraded walls and materials, excluding VAT and appliances. Villas are quoted per project, terraces included.",
     intro: [
       "Palm Jumeirah is Dubai's most photographed address, and its short-stay market runs on aspiration: guests book the Palm for the experience, and they choose between listings based almost entirely on interiors and views. A beachfront unit with underwhelming furniture leaves serious nightly revenue on the table.",
-      "Furnishing on the Palm skews naturally toward our Luxury tier — richer materials, upgraded wall design, and layered styling that photographs at the standard of the island's hotel neighbours. For villa owners, we scope full-home projects including outdoor and terrace living areas.",
+      "Furnishing on the Palm skews naturally toward our Luxury tier - richer materials, upgraded wall design, and layered styling that photographs at the standard of the island's hotel neighbours. For villa owners, we scope full-home projects including outdoor and terrace living areas.",
       "Island logistics are their own discipline: gated communities, trunk-road access, and building-specific delivery rules. Our team plans Palm deliveries and installations around these constraints so the setup runs without surprises.",
     ],
     whyFurnish: [
       {
         title: "Aspirational Short-Stay Market",
-        desc: "Palm guests pay for the experience — interiors drive nightly rates more than anywhere else in Dubai.",
+        desc: "Palm guests pay for the experience - interiors drive nightly rates more than anywhere else in Dubai.",
       },
       {
         title: "Villa-Scale Projects",
@@ -374,15 +374,15 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Which package tier suits a Palm Jumeirah holiday home?",
-        a: "Luxury is the most common choice on the Palm — the island's nightly rates reward richer styling and upgraded wall design with materially better listing performance. Premium suits secondary bedrooms or long-term lets.",
+        a: "Luxury is the most common choice on the Palm - the island's nightly rates reward richer styling and upgraded wall design with materially better listing performance. Premium suits secondary bedrooms or long-term lets.",
       },
       {
         q: "Can you handle deliveries to gated Palm communities?",
-        a: "Yes. We arrange community gate passes, building delivery permits, and installation slots as part of every Palm project — island logistics are factored into the plan from day one.",
+        a: "Yes. We arrange community gate passes, building delivery permits, and installation slots as part of every Palm project - island logistics are factored into the plan from day one.",
       },
       {
         q: "How long does a Palm Jumeirah setup take?",
-        a: "Apartments run on our standard 7–20 day window, depending on package and layout. Villas depend on scope and are scheduled as phased installations, typically two to four weeks for a full home.",
+        a: "Apartments run on our standard 7-20 day window, depending on package and layout. Villas depend on scope and are scheduled as phased installations, typically two to four weeks for a full home.",
       },
     ],
     nearby: ["dubai-marina", "downtown-dubai", "dubai-hills-estate"],
@@ -406,9 +406,9 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a Dubai Hills Estate apartment from AED 34,500 for a 1-bedroom or AED 46,000 for a 2-bedroom, excluding VAT and appliances. Townhouses and villas are quoted per project, with family storage, kids' rooms and garden furniture.",
     intro: [
-      "Dubai Hills Estate has become the default choice for families upgrading within Dubai — a master-planned community built around a golf course, parks, and schools. Its tenants are long-stayers: families who choose a home for years, not months, and who respond strongly to warm, liveable interiors at viewings.",
+      "Dubai Hills Estate has become the default choice for families upgrading within Dubai - a master-planned community built around a golf course, parks, and schools. Its tenants are long-stayers: families who choose a home for years, not months, and who respond strongly to warm, liveable interiors at viewings.",
       "The community spans everything from Park Heights apartments to large golf-course villas, and our approach scales with it. Apartment owners typically take Essential or Premium packages; townhouse and villa owners scope fuller projects with family storage, kids' rooms, and garden furniture.",
-      "Handovers in Dubai Hills continue building by building, and many owners furnish immediately after receiving keys — either to move in or to catch the strong family-rental demand before the next tower hands over. We time setups around Emaar handover schedules and community access procedures.",
+      "Handovers in Dubai Hills continue building by building, and many owners furnish immediately after receiving keys - either to move in or to catch the strong family-rental demand before the next tower hands over. We time setups around Emaar handover schedules and community access procedures.",
     ],
     whyFurnish: [
       {
@@ -439,7 +439,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Do you furnish brand-new handover units in Dubai Hills?",
-        a: "Yes — post-handover furnishing is our most common Dubai Hills request. Send us your handover date and layout, and we schedule design and delivery so installation starts as soon as you have keys. Apartments typically take 7–20 days, depending on package and layout.",
+        a: "Yes - post-handover furnishing is our most common Dubai Hills request. Send us your handover date and layout, and we schedule design and delivery so installation starts as soon as you have keys. Apartments typically take 7-20 days, depending on package and layout.",
       },
       {
         q: "Can you furnish a full villa in Dubai Hills Estate?",
@@ -447,11 +447,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "What furniture style works for Dubai Hills family rentals?",
-        a: "Warm minimalism performs best — durable fabrics, natural woods, and practical storage. It photographs beautifully for listings while standing up to real family life, which protects your furniture investment across tenancies.",
+        a: "Warm minimalism performs best - durable fabrics, natural woods, and practical storage. It photographs beautifully for listings while standing up to real family life, which protects your furniture investment across tenancies.",
       },
       {
         q: "How long does furnishing take in Dubai Hills?",
-        a: "Apartments complete in the standard 7–20 days (depending on package and layout). Townhouses and villas are phased by floor and typically take two to four weeks depending on scope.",
+        a: "Apartments complete in the standard 7-20 days (depending on package and layout). Townhouses and villas are phased by floor and typically take two to four weeks depending on scope.",
       },
     ],
     nearby: ["downtown-dubai", "jumeirah-village-circle", "business-bay"],
@@ -475,14 +475,14 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a City Walk apartment from AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom or AED 60,500 for a 3-bedroom, excluding VAT and appliances. One package covers design, furniture, delivery and styling.",
     intro: [
-      "City Walk is Dubai's design district in the most literal sense — residents step out of their lobby onto curated retail boulevards, street art, and some of the city's best cafés. Tenants who choose City Walk are buying into an aesthetic, and they notice immediately when an apartment's interior doesn't live up to the neighbourhood outside the window.",
-      "The district's low-rise Meraas residences and the newer Central Park towers attract a distinct tenant mix: affluent professionals and small families who want walkable urban living without a high-rise, plus a strong short-stay market driven by Coca-Cola Arena events and the area's dining scene. Both audiences pay a premium — and both choose from photos.",
+      "City Walk is Dubai's design district in the most literal sense - residents step out of their lobby onto curated retail boulevards, street art, and some of the city's best cafés. Tenants who choose City Walk are buying into an aesthetic, and they notice immediately when an apartment's interior doesn't live up to the neighbourhood outside the window.",
+      "The district's low-rise Meraas residences and the newer Central Park towers attract a distinct tenant mix: affluent professionals and small families who want walkable urban living without a high-rise, plus a strong short-stay market driven by Coca-Cola Arena events and the area's dining scene. Both audiences pay a premium - and both choose from photos.",
       "Our City Walk setups lean contemporary: cleaner lines and gallery-inspired styling that echo the district's architecture, in the Premium and Luxury tiers most owners here select. Deliveries and installations are coordinated with Meraas community management, including boulevard access windows and service routes.",
     ],
     whyFurnish: [
       {
         title: "Design-Conscious Tenants",
-        desc: "City Walk residents choose the district for its aesthetic — interiors must match the standard of the streets outside.",
+        desc: "City Walk residents choose the district for its aesthetic - interiors must match the standard of the streets outside.",
       },
       {
         title: "Event-Driven Short Stays",
@@ -494,7 +494,7 @@ export const locationPages: LocationPageData[] = [
       },
     ],
     popularBuildings: [
-      "City Walk Residences (Buildings 1–24)",
+      "City Walk Residences (Buildings 1-24)",
       "Central Park at City Walk",
       "Celadon",
       "Laurel",
@@ -507,11 +507,11 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Which furnishing style suits a City Walk apartment?",
-        a: "Contemporary and warm-minimal directions perform best — clean lines, natural materials, and gallery-inspired styling that mirror the district's architecture. Most City Walk owners choose our Premium or Luxury tiers to match the neighbourhood's standard.",
+        a: "Contemporary and warm-minimal directions perform best - clean lines, natural materials, and gallery-inspired styling that mirror the district's architecture. Most City Walk owners choose our Premium or Luxury tiers to match the neighbourhood's standard.",
       },
       {
         q: "Do you furnish Central Park at City Walk handover units?",
-        a: "Yes — post-handover furnishing in Central Park's towers is a frequent request. Send us your handover date and layout, and we schedule design and installation so the apartment is ready shortly after you receive keys.",
+        a: "Yes - post-handover furnishing in Central Park's towers is a frequent request. Send us your handover date and layout, and we schedule design and installation so the apartment is ready shortly after you receive keys.",
       },
       {
         q: "Is City Walk good for short-term rental furnishing?",
@@ -519,7 +519,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "How long does a City Walk furnishing project take?",
-        a: "Standard apartments complete in 7–20 days (depending on package and layout) after confirmation and access. We arrange Meraas community delivery permits and service-route bookings as part of the project, so access rules don't add delays.",
+        a: "Standard apartments complete in 7-20 days (depending on package and layout) after confirmation and access. We arrange Meraas community delivery permits and service-route bookings as part of the project, so access rules don't add delays.",
       },
     ],
     nearby: ["downtown-dubai", "business-bay", "palm-jumeirah"],
@@ -543,18 +543,18 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a JBR apartment from AED 34,500 for a 1-bedroom, AED 46,000 for a 2-bedroom or AED 60,500 for a 3-bedroom, excluding VAT and appliances. A fresh coastal interior makes the most of JBR's larger layouts.",
     intro: [
-      "JBR is where Dubai's beach tourism concentrates: The Walk, the public beach, and six residential clusters directly on the sand. For owners, that translates into one of the strongest short-stay markets in the city — and one of the most competitive. Hundreds of near-identical 1BRs and 2BRs face the same guests, and the styled listing wins the booking.",
-      "JBR's towers are older than Marina's, which cuts both ways: layouts are noticeably larger than new-build equivalents, but original fit-outs can feel dated. Smart furnishing turns that into an advantage — a fresh, coastal-modern interior inside a spacious JBR layout photographs better than a cramped new build, at a lower purchase price per square foot.",
-      "We furnish across all six clusters — Rimal, Bahar, Sadaf, Amwaj, Murjan and Shams — and handle the towers' delivery procedures, service-elevator bookings, and the peak-season time pressure owners face getting units ready before winter demand.",
+      "JBR is where Dubai's beach tourism concentrates: The Walk, the public beach, and six residential clusters directly on the sand. For owners, that translates into one of the strongest short-stay markets in the city - and one of the most competitive. Hundreds of near-identical 1BRs and 2BRs face the same guests, and the styled listing wins the booking.",
+      "JBR's towers are older than Marina's, which cuts both ways: layouts are noticeably larger than new-build equivalents, but original fit-outs can feel dated. Smart furnishing turns that into an advantage - a fresh, coastal-modern interior inside a spacious JBR layout photographs better than a cramped new build, at a lower purchase price per square foot.",
+      "We furnish across all six clusters - Rimal, Bahar, Sadaf, Amwaj, Murjan and Shams - and handle the towers' delivery procedures, service-elevator bookings, and the peak-season time pressure owners face getting units ready before winter demand.",
     ],
     whyFurnish: [
       {
         title: "Beachfront Holiday-Let Demand",
-        desc: "Direct beach access keeps JBR occupancy among Dubai's highest — presentation decides who captures it.",
+        desc: "Direct beach access keeps JBR occupancy among Dubai's highest - presentation decides who captures it.",
       },
       {
         title: "Large Layouts, Dated Interiors",
-        desc: "JBR's generous floor plans shine with a modern refresh — furnishing modernises without renovation costs.",
+        desc: "JBR's generous floor plans shine with a modern refresh - furnishing modernises without renovation costs.",
       },
       {
         title: "Season-Ready Scheduling",
@@ -565,7 +565,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Which JBR clusters do you furnish?",
-        a: "All six — Rimal, Bahar, Sadaf, Amwaj, Murjan and Shams — plus the newer towers around the JBR strip. Delivery permits and service-elevator bookings are arranged with each building's management as part of the project.",
+        a: "All six - Rimal, Bahar, Sadaf, Amwaj, Murjan and Shams - plus the newer towers around the JBR strip. Delivery permits and service-elevator bookings are arranged with each building's management as part of the project.",
       },
       {
         q: "What furnishing style works best for JBR holiday lets?",
@@ -573,11 +573,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Can you refresh a dated JBR apartment without renovation?",
-        a: "Yes — that's the most common JBR brief. Full furniture replacement, new curtains and lighting, and a feature wall transform an original-condition unit without touching kitchens or bathrooms, keeping cost and downtime low.",
+        a: "Yes - that's the most common JBR brief. Full furniture replacement, new curtains and lighting, and a feature wall transform an original-condition unit without touching kitchens or bathrooms, keeping cost and downtime low.",
       },
       {
         q: "How fast can a JBR unit be ready for the high season?",
-        a: "Standard setups run 7–20 days (depending on package and layout). If you're targeting the winter peak, contact us by early autumn — we schedule JBR projects so units are photographed and listed before demand spikes.",
+        a: "Standard setups run 7-20 days (depending on package and layout). If you're targeting the winter peak, contact us by early autumn - we schedule JBR projects so units are photographed and listed before demand spikes.",
       },
     ],
     nearby: ["dubai-marina", "palm-jumeirah", "jumeirah-lakes-towers"],
@@ -589,7 +589,7 @@ export const locationPages: LocationPageData[] = [
   {
     slug: "dubai-creek-harbour",
     areaName: "Dubai Creek Harbour",
-    title: "Apartment Furnishing in Dubai Creek Harbour | Furniture Packages | Aziza Home",
+    title: "Dubai Creek Harbour Furnishing Packages | Aziza Home",
     metaDescription:
       "Furnish a new Dubai Creek Harbour apartment from AED 34,500 for a 1-bedroom. From bare handover to rental-ready, with design, delivery and styling.",
     keywords:
@@ -601,14 +601,14 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Just received your keys in Dubai Creek Harbour? Furnish a 1-bedroom from AED 34,500 or a 2-bedroom from AED 46,000, excluding VAT and appliances. We take it from bare handover to ready to live in or rent.",
     intro: [
-      "Dubai Creek Harbour is still in its handover era: towers keep completing, and most owners receive a completely bare apartment — no wardrobes styled, no curtains, builder-white walls. The gap between 'keys received' and 'earning rent' is exactly what our packages close, typically in 7–20 days from handover and building access, depending on package and layout.",
-      "The district draws professionals who want Downtown's skyline without Downtown's prices, plus early investors positioning for the area's growth. Because so much inventory hands over at once, the units that lease first are the ones that look finished — furnished listings stand out sharply against the flood of bare-shell competition.",
+      "Dubai Creek Harbour is still in its handover era: towers keep completing, and most owners receive a completely bare apartment - no wardrobes styled, no curtains, builder-white walls. The gap between 'keys received' and 'earning rent' is exactly what our packages close, typically in 7-20 days from handover and building access, depending on package and layout.",
+      "The district draws professionals who want Downtown's skyline without Downtown's prices, plus early investors positioning for the area's growth. Because so much inventory hands over at once, the units that lease first are the ones that look finished - furnished listings stand out sharply against the flood of bare-shell competition.",
       "We work with Emaar's handover and community procedures across Creek Horizon, Harbour Views, 17 Icon Bay, Creek Palace and Address Harbour Point, timing delivery slots around the district's construction logistics.",
     ],
     whyFurnish: [
       {
         title: "Beat the Handover Flood",
-        desc: "When a whole tower hands over at once, furnished units lease first — bare shells wait months.",
+        desc: "When a whole tower hands over at once, furnished units lease first - bare shells wait months.",
       },
       {
         title: "Keys-to-Income, Fast",
@@ -632,8 +632,8 @@ export const locationPages: LocationPageData[] = [
     ],
     faqs: [
       {
-        q: "I'm receiving handover in Creek Harbour soon — when should I contact you?",
-        a: "Two to four weeks before your handover date is ideal. We agree the package and design direction in advance, then deliver and install as soon as you have keys and building access — most units are rental-ready 7–20 days after handover, depending on package and layout.",
+        q: "I'm receiving handover in Creek Harbour soon - when should I contact you?",
+        a: "Two to four weeks before your handover date is ideal. We agree the package and design direction in advance, then deliver and install as soon as you have keys and building access - most units are rental-ready 7-20 days after handover, depending on package and layout.",
       },
       {
         q: "Do Creek Harbour rentals really need furnishing?",
@@ -641,7 +641,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Which package tier fits Creek Harbour?",
-        a: "Premium is the most common choice — the district's finish level and skyline views reward styling beyond the Essential tier, and listing photos compete against a large volume of similar units.",
+        a: "Premium is the most common choice - the district's finish level and skyline views reward styling beyond the Essential tier, and listing photos compete against a large volume of similar units.",
       },
       {
         q: "Can you coordinate with Emaar's handover process?",
@@ -670,13 +670,13 @@ export const locationPages: LocationPageData[] = [
       "Furnish a Damac Hills apartment from AED 26,000 for a studio or AED 34,500 for a 1-bedroom, excluding VAT and appliances. Villas and townhouses are quoted per project, from the bedrooms to the outdoor seating.",
     intro: [
       "Damac Hills is a golf-course community first: villas and townhouses arranged around the Trump International Golf Club, with apartment clusters like Artesia and Golf Promenade serving professionals and smaller households. Its tenants choose the area for space, greenery, and a quieter pace than the city core.",
-      "Furnishing briefs here split in two. Villa and townhouse owners want complete family homes — living and dining, all bedrooms, kids' rooms, and increasingly outdoor seating that makes use of golf-course views. Apartment owners in the community's towers want efficient rental-ready packages closer to our standard tiers.",
+      "Furnishing briefs here split in two. Villa and townhouse owners want complete family homes - living and dining, all bedrooms, kids' rooms, and increasingly outdoor seating that makes use of golf-course views. Apartment owners in the community's towers want efficient rental-ready packages closer to our standard tiers.",
       "The community's gated access and villa-district logistics are straightforward but need planning; we schedule gate passes and multi-day phased installations for larger homes so a full villa comes together in one coordinated project rather than months of piecemeal deliveries.",
     ],
     whyFurnish: [
       {
         title: "Family Homes, Complete",
-        desc: "Full villa and townhouse projects — living, bedrooms, kids' rooms, and garden seating in one plan.",
+        desc: "Full villa and townhouse projects - living, bedrooms, kids' rooms, and garden seating in one plan.",
       },
       {
         title: "Golf-View Outdoor Living",
@@ -684,7 +684,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         title: "Long-Tenancy Market",
-        desc: "Damac Hills tenants stay years — durable, liveable interiors protect rent levels and reduce turnover.",
+        desc: "Damac Hills tenants stay years - durable, liveable interiors protect rent levels and reduce turnover.",
       },
     ],
     popularBuildings: [
@@ -698,11 +698,11 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Do you furnish full villas in Damac Hills?",
-        a: "Yes — complete villa projects are the core of our Damac Hills work, covering living and dining areas, all bedrooms, kids' rooms, and outdoor furniture. Villas are quoted individually after a design consultation.",
+        a: "Yes - complete villa projects are the core of our Damac Hills work, covering living and dining areas, all bedrooms, kids' rooms, and outdoor furniture. Villas are quoted individually after a design consultation.",
       },
       {
         q: "How long does a Damac Hills villa take to furnish?",
-        a: "Townhouses and villas are phased installations that typically run two to four weeks depending on scope. Apartments in the community's towers follow our standard 7–20 day window, depending on package and layout.",
+        a: "Townhouses and villas are phased installations that typically run two to four weeks depending on scope. Apartments in the community's towers follow our standard 7-20 day window, depending on package and layout.",
       },
       {
         q: "Can you include garden and terrace furniture?",
@@ -710,7 +710,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Is furnishing worth it for a Damac Hills rental?",
-        a: "For family rentals, move-in-ready homes win viewings — relocating families rarely want to buy a house of furniture before moving in. Furnished units also photograph far better on the portals where family tenants search.",
+        a: "For family rentals, move-in-ready homes win viewings - relocating families rarely want to buy a house of furniture before moving in. Furnished units also photograph far better on the portals where family tenants search.",
       },
     ],
     nearby: ["arabian-ranches", "jumeirah-village-circle", "dubai-hills-estate"],
@@ -734,18 +734,18 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "We quote Arabian Ranches villas per project, because a 3-bedroom and a 6-bedroom home are very different jobs. As a guide, our 3-bedroom apartment package starts from AED 60,500, excluding VAT and appliances.",
     intro: [
-      "Arabian Ranches is one of Dubai's original villa communities, and it shows in the best way: mature landscaping, established schools, and families who settle for the long term. Homes here are large — three to six bedrooms across two floors — and furnishing one is a genuinely different project from fitting out an apartment.",
-      "Our Ranches projects are scoped room by room: formal and family living areas, dining, all bedrooms, kids' and study rooms, and the garden and patio spaces that Ranches life revolves around. The design direction leans warm and timeless rather than trend-driven — these are homes families live in for five or ten years, not listings chasing a season.",
+      "Arabian Ranches is one of Dubai's original villa communities, and it shows in the best way: mature landscaping, established schools, and families who settle for the long term. Homes here are large - three to six bedrooms across two floors - and furnishing one is a genuinely different project from fitting out an apartment.",
+      "Our Ranches projects are scoped room by room: formal and family living areas, dining, all bedrooms, kids' and study rooms, and the garden and patio spaces that Ranches life revolves around. The design direction leans warm and timeless rather than trend-driven - these are homes families live in for five or ten years, not listings chasing a season.",
       "Villa projects run as phased installations over two to four weeks, coordinated with community gate access. Many of our Ranches clients are families arriving from abroad; we regularly complete homes before the family lands so they move straight in.",
     ],
     whyFurnish: [
       {
         title: "Whole-Home Projects",
-        desc: "Three to six bedrooms, living, dining, study and outdoor areas — planned and installed as one project.",
+        desc: "Three to six bedrooms, living, dining, study and outdoor areas - planned and installed as one project.",
       },
       {
         title: "Move-In Before You Land",
-        desc: "Relocating families arrive to a fully made home — beds made, curtains hung, kitchen stocked-ready.",
+        desc: "Relocating families arrive to a fully made home - beds made, curtains hung, kitchen stocked-ready.",
       },
       {
         title: "Timeless Over Trendy",
@@ -756,15 +756,15 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "What does it cost to furnish an Arabian Ranches villa?",
-        a: "Villas are quoted individually because sizes range widely — a 3BR townhouse-style villa and a 6BR Saheel home are very different projects. As a reference point, our apartment packages start from AED 60,500 for a 3-bedroom layout; villa projects are scoped after a consultation.",
+        a: "Villas are quoted individually because sizes range widely - a 3BR townhouse-style villa and a 6BR Saheel home are very different projects. As a reference point, our apartment packages start from AED 60,500 for a 3-bedroom layout; villa projects are scoped after a consultation.",
       },
       {
         q: "How long does a full villa take?",
-        a: "Two to four weeks for most Ranches villas, run as a phased installation — typically bedrooms and living areas first, then dining, study, and outdoor spaces. We sequence around your move-in date.",
+        a: "Two to four weeks for most Ranches villas, run as a phased installation - typically bedrooms and living areas first, then dining, study, and outdoor spaces. We sequence around your move-in date.",
       },
       {
         q: "Can you furnish the villa before we arrive in Dubai?",
-        a: "Yes — this is one of our most common Ranches requests. We finalise the design remotely, complete installation while you're abroad, and hand over a ready home with photo documentation before your flight lands.",
+        a: "Yes - this is one of our most common Ranches requests. We finalise the design remotely, complete installation while you're abroad, and hand over a ready home with photo documentation before your flight lands.",
       },
       {
         q: "Do you handle outdoor and garden furniture?",
@@ -792,18 +792,18 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a Meydan or MBR City studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. We turn a bare new apartment into a home that is ready to live in, rent or list.",
     intro: [
-      "Meydan and the wider MBR City district sit minutes from Downtown but hand over at prices well below it — which is exactly why investor activity here is intense. Sobha Hartland, Azizi Riviera, and District One deliver thousands of new units, and nearly all of them arrive bare.",
+      "Meydan and the wider MBR City district sit minutes from Downtown but hand over at prices well below it - which is exactly why investor activity here is intense. Sobha Hartland, Azizi Riviera, and District One deliver thousands of new units, and nearly all of them arrive bare.",
       "The rental audience is a blend: professionals commuting to Downtown and DIFC who want newer buildings for less, and a growing short-stay market around the Meydan Racecourse events calendar and the district's lagoon attractions. Both segments filter by photos, and in a district full of same-year buildings, interiors are the only real differentiator.",
-      "Most of our Meydan work is post-handover: owners contact us with a handover date, we prepare the package in advance, and the apartment goes from bare shell to photographed listing, typically in 7–20 days from keys depending on package and layout — often while neighbouring units are still empty concrete.",
+      "Most of our Meydan work is post-handover: owners contact us with a handover date, we prepare the package in advance, and the apartment goes from bare shell to photographed listing, typically in 7-20 days from keys depending on package and layout - often while neighbouring units are still empty concrete.",
     ],
     whyFurnish: [
       {
         title: "Investor-Dense, Bare-Handover Market",
-        desc: "Thousands of identical new units hand over bare — furnished ones lease first and price stronger.",
+        desc: "Thousands of identical new units hand over bare - furnished ones lease first and price stronger.",
       },
       {
         title: "Downtown Demand, Meydan Prices",
-        desc: "Tenants priced out of Downtown expect Downtown-level presentation — deliver it and win them.",
+        desc: "Tenants priced out of Downtown expect Downtown-level presentation - deliver it and win them.",
       },
       {
         title: "Handover-Synced Setup",
@@ -825,7 +825,7 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Do you furnish Azizi Riviera and Sobha Hartland handover units?",
-        a: "Yes — these are among our most frequent projects. Both communities hand over in large phases, so we recommend booking two to four weeks before your handover date to have the package ready when you receive keys.",
+        a: "Yes - these are among our most frequent projects. Both communities hand over in large phases, so we recommend booking two to four weeks before your handover date to have the package ready when you receive keys.",
       },
       {
         q: "Which package tier suits a Meydan rental?",
@@ -833,11 +833,11 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "Is Meydan good for short-term rentals?",
-        a: "The market is growing — racecourse events, the lagoon districts, and proximity to Downtown support short-stay demand, at friendlier entry prices than Downtown itself. Styled interiors are essential since the area's short-stay inventory is new and competitive.",
+        a: "The market is growing - racecourse events, the lagoon districts, and proximity to Downtown support short-stay demand, at friendlier entry prices than Downtown itself. Styled interiors are essential since the area's short-stay inventory is new and competitive.",
       },
       {
         q: "How long does furnishing take in MBR City?",
-        a: "The standard 7–20 days (depending on package and layout) after payment and access. During large handover phases we book delivery slots early, so earlier contact means faster turnaround.",
+        a: "The standard 7-20 days (depending on package and layout) after payment and access. During large handover phases we book delivery slots early, so earlier contact means faster turnaround.",
       },
     ],
     nearby: ["downtown-dubai", "dubai-creek-harbour", "business-bay"],
@@ -861,26 +861,26 @@ export const locationPages: LocationPageData[] = [
     subtitle:
       "Furnish a JLT studio from AED 26,000 or a 1-bedroom from AED 34,500, excluding VAT and appliances. Essential suits a long-term rental, and Premium adds a feature wall to help your listing stand out.",
     intro: [
-      "JLT is the value play directly across Sheikh Zayed Road from Dubai Marina: similar commutes, lake and skyline views, and rents meaningfully lower. Its tenant base is anchored by the DMCC free zone — one of the world's largest — which keeps a steady stream of professionals looking for well-priced apartments within walking distance of their office.",
-      "Because JLT competes on value, most landlords under-invest in presentation — which makes furnishing unusually effective here. A professionally styled JLT apartment photographs like a Marina listing at a lower rent, and captures tenants comparing across both districts.",
+      "JLT is the value play directly across Sheikh Zayed Road from Dubai Marina: similar commutes, lake and skyline views, and rents meaningfully lower. Its tenant base is anchored by the DMCC free zone - one of the world's largest - which keeps a steady stream of professionals looking for well-priced apartments within walking distance of their office.",
+      "Because JLT competes on value, most landlords under-invest in presentation - which makes furnishing unusually effective here. A professionally styled JLT apartment photographs like a Marina listing at a lower rent, and captures tenants comparing across both districts.",
       "JLT's 26 clusters vary widely in age and finish, and we calibrate accordingly: newer towers take our standard packages directly, while older-cluster units often pair furnishing with lighting and curtain upgrades that modernise the space without renovation.",
     ],
     whyFurnish: [
       {
         title: "DMCC Tenant Pipeline",
-        desc: "The free zone's professionals want walkable, move-in-ready homes — furnished units capture them first.",
+        desc: "The free zone's professionals want walkable, move-in-ready homes - furnished units capture them first.",
       },
       {
         title: "Outshine the Cluster",
-        desc: "Most JLT landlords don't invest in presentation — styling puts your listing in a different league.",
+        desc: "Most JLT landlords don't invest in presentation - styling puts your listing in a different league.",
       },
       {
         title: "Old or New Cluster",
-        desc: "Packages calibrated per tower age — including lighting and curtain refreshes for older clusters.",
+        desc: "Packages calibrated per tower age - including lighting and curtain refreshes for older clusters.",
       },
     ],
     popularBuildings: [
-      "Cluster A–Z towers",
+      "Cluster A-Z towers",
       "Lake Terrace",
       "Goldcrest Views",
       "Al Seef Towers",
@@ -890,11 +890,11 @@ export const locationPages: LocationPageData[] = [
     faqs: [
       {
         q: "Is furnishing worth it in a value area like JLT?",
-        a: "Yes — precisely because the bar is low. Most JLT listings are unfurnished or minimally presented, so a professionally styled unit stands out immediately, rents faster, and can position at the top of its cluster's range.",
+        a: "Yes - precisely because the bar is low. Most JLT listings are unfurnished or minimally presented, so a professionally styled unit stands out immediately, rents faster, and can position at the top of its cluster's range.",
       },
       {
         q: "Can you modernise an older JLT apartment?",
-        a: "Yes. For older clusters we pair the furniture package with new curtains, rugs, and lighting — the three elements that most date an interior — which modernises the unit without renovation cost or downtime.",
+        a: "Yes. For older clusters we pair the furniture package with new curtains, rugs, and lighting - the three elements that most date an interior - which modernises the unit without renovation cost or downtime.",
       },
       {
         q: "Do you furnish for DMCC corporate tenants?",
@@ -902,7 +902,7 @@ export const locationPages: LocationPageData[] = [
       },
       {
         q: "How long does a JLT setup take?",
-        a: "The standard 7–20 days (depending on package and layout). JLT towers have well-established delivery procedures, and we handle the service-elevator bookings and permits with each cluster's management.",
+        a: "The standard 7-20 days (depending on package and layout). JLT towers have well-established delivery procedures, and we handle the service-elevator bookings and permits with each cluster's management.",
       },
     ],
     nearby: ["dubai-marina", "jbr", "jumeirah-village-circle"],

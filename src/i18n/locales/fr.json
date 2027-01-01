@@ -4,30 +4,263 @@
     "services": "Services",
     "packages": "Forfaits",
     "portfolio": "Portfolio",
+    "investors": "Investisseurs",
     "about": "À propos",
-    "blog": "Blog",
-    "contact": "Contact"
+    "blog": "Journal",
+    "contact": "Contact",
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "whatsapp": "WhatsApp"
   },
   "hero": {
-    "title": "Meublez plus vite.|Louez mieux. Gagnez plus.",
-    "subtitle": "Forfaits d'ameublement clés en main pour les investisseurs, propriétaires et propriétaires de résidences secondaires à Dubaï qui veulent leur appartement prêt à lister, louer et performer.",
+    "title": "Intérieurs clés en main|à Dubaï.",
+    "subtitle": "Forfaits d'ameublement à prix fixe pour appartements dès 26 000 AED en 7 à 20 jours. Villas et townhouses sur devis.",
     "cta": "Consultation gratuite",
-    "titleB": "Votre maison de rêve,|conçue et meublée sans effort",
-    "subtitleB": "De la direction artistique au mobilier, à la décoration, à la livraison, à l'installation et au styling final — Aziza Home crée une maison prête à vivre sans que vous ayez à gérer le processus.",
-    "ctaB": "Créer ma maison de rêve"
+    "titleB": "Intérieurs clés en main|à Dubaï.",
+    "subtitleB": "Forfaits d'ameublement à prix fixe pour appartements dès 26 000 AED en 7 à 20 jours. Villas et townhouses sur devis.",
+    "ctaB": "Consultation gratuite",
+    "caseStudyLink": "Étude de cas Emaar Beachfront",
+    "plateLiving": "Palace Emaar Beachfront, Salon & Salle à manger",
+    "plateLivingMeta": "Gamme Luxury, livraison en 15 jours",
+    "plateSuite": "Suite parentale avec arche murale",
+    "estimatorLabel": "Tarifs de départ par typologie (hors TVA 5% et électroménager)",
+    "estimatorAria": "Choisir la typologie du bien",
+    "layoutStudio": "Studio",
+    "layout1br": "1 ch.",
+    "layout2br": "2 ch.",
+    "layout3br": "3 ch.",
+    "layoutVilla": "Villa",
+    "tierEssential": "Essential",
+    "tierPremium": "Premium",
+    "tierLuxury": "Luxury",
+    "villaHeading": "Devis sur plan",
+    "villaDesc": "Forfaits complets pour villas et townhouses incluant salon, salle à manger, chambres et extérieurs.",
+    "villaCta": "Demander un devis villa"
+  },
+  "projects": {
+    "heading": "Réalisations livrées à Dubaï",
+    "subhead": "Photographiées dans de véritables livraisons à Dubaï. Chaque pièce est remise complète : mobilier, rideaux, luminaires, tapis et décoration.",
+    "caseStudyCta": "Lire l'étude de cas Emaar Beachfront",
+    "fullGalleryCta": "Galerie complète",
+    "rooms": {
+      "living": {
+        "title": "Salon lumineux au canapé modulaire",
+        "room": "Résidence livrée à Dubaï",
+        "description": "Assises crème généreuses, tables en pierre naturelle et murs cannelés."
+      },
+      "dining": {
+        "title": "Salle à manger sculpturale en noyer",
+        "room": "Espace repas, gamme Luxury",
+        "description": "Plateau rond en marbre veiné sur piètement conique en noyer et chaises tapissées."
+      },
+      "media": {
+        "title": "Mur TV architectural cannelé",
+        "room": "Mur signature, Premium et Luxury",
+        "description": "Menuiserie encastrée, console bois suspendue et éclairage chaud intégré aux niches."
+      },
+      "bedroom": {
+        "title": "Chambre apaisante en chêne cannelé",
+        "room": "Résidence livrée à Dubaï",
+        "description": "Tête de lit en bois cannelé, luminaire papier chaleureux et rideaux occultants."
+      }
+    }
+  },
+  "packages": {
+    "heading": "Forfaits d'ameublement à prix fixe",
+    "subhead": "Sélectionnez la taille de votre appartement pour consulter les prix de départ. Chaque formule inclut design, mobilier, rideaux, tapis, éclairage, permis d'immeuble, livraison et installation (hors TVA 5% et électroménager).",
+    "chooseLayoutAria": "Sélectionner la taille de l'appartement",
+    "startingPrice": "Prix de départ pour {{layout}}",
+    "mostChosen": "(le plus choisi)",
+    "featureWallLabel": "Mur signature",
+    "bestFitLabel": "Idéal pour",
+    "askWhatsapp": "Demander {{tier}} sur WhatsApp",
+    "seeMatrix": "Voir la matrice complète et inclusions",
+    "villaCallout": "Les villas et townhouses sont chiffrées sur plan. Vous comparez nos forfaits à un architecte d'intérieur indépendant ou à un achat retail ?",
+    "compareCta": "Lire le comparatif des coûts 2026",
+    "layouts": {
+      "studio": "Studio",
+      "1b": "1 Chambre",
+      "2b": "2 Chambres",
+      "3b": "3 Chambres"
+    },
+    "tiers": {
+      "essential": {
+        "name": "Forfait Essential",
+        "shortName": "Essential",
+        "description": "Ameublement complet avec rideaux, tapis, luminaires, décoration, permis d'immeuble, livraison et pose sans travaux muraux.",
+        "wallDesign": "Sans mur signature",
+        "bestFor": "Location longue durée et emménagement rapide"
+      },
+      "premium": {
+        "name": "Forfait Premium",
+        "shortName": "Premium",
+        "description": "Tout Essential plus un mur signature conçu pour le séjour et un stylisme renforcé pour valoriser vos photos d'annonce.",
+        "wallDesign": "Mur signature salon (1-4 finitions)",
+        "bestFor": "Investisseurs axés rendement et locations saisonnières"
+      },
+      "luxury": {
+        "name": "Forfait Luxury",
+        "shortName": "Luxury",
+        "description": "Murs architecturaux dans le salon et les chambres, matériaux pierre et bois nobles, luminaires sculpturaux et stylisme galerie.",
+        "wallDesign": "Murs architecturaux salon & chambres",
+        "bestFor": "Résidences front de mer et résidences principales"
+      }
+    }
+  },
+  "styles": {
+    "heading": "Sept univers stylistiques prêts à déployer",
+    "subhead": "Chaque forfait s'appuie sur l'une de nos sept palettes matières, de notre signature Japandi aux accords noyer fumé et ivoire côtier.",
+    "tablistAria": "Univers stylistiques Aziza Home",
+    "materialsLabel": "Matériaux",
+    "compareInTheme": "Comparer les gammes en {{theme}}",
+    "livingOverview": "Aperçu salon {{theme}}",
+    "finishLabel": "{{theme}} (finition {{tier}})",
+    "previewTier": "Aperçu par gamme",
+    "themes": {
+      "japandi": {
+        "summary": "Notre style signature : sérénité japonaise et savoir-faire scandinave chaleureux.",
+        "materials": "Chêne clair, lin tissé, bois cannelé, travertin"
+      },
+      "aura": {
+        "summary": "Douceur côtière lumineuse pensée pour la lumière de Dubai Marina et Harbour.",
+        "materials": "Bouclette ivoire, laiton champagne brossé, pierre douce"
+      },
+      "terra": {
+        "summary": "Murs boisés profonds et teintes terreuses à la chaleur tactile.",
+        "materials": "Noyer fumé, textiles argile, marbre adouci"
+      },
+      "modern-elite": {
+        "summary": "Précision architecturale adaptée aux tours de Downtown et Business Bay.",
+        "materials": "Placage anthracite, pierre veinée, lignes nettes"
+      },
+      "prestige": {
+        "summary": "Proportions de suite hôtelière avec moulures architecturales classiques.",
+        "materials": "Panneaux moulurés, bronze chaud, velours"
+      },
+      "regal": {
+        "summary": "Présence statutaire conçue pour les grands volumes et vues mer.",
+        "materials": "Marbre sculpté, noyer profond, luminaires signature"
+      },
+      "minimalistic": {
+        "summary": "Sobriété apaisante aux perspectives dégagées et sans superflu.",
+        "materials": "Pierre calcaire mate, assises basses, lin monochrome"
+      }
+    }
   },
   "about": {
     "title": "À propos d'Aziza Home",
-    "description": "Partenaire de confiance en design d'intérieur à Dubaï pour les investisseurs et les expatriés"
+    "description": "Studio de design d'intérieur à Dubaï pour investisseurs et expatriés",
+    "heading": "Une seule équipe, de la remise nue à la remise des clés",
+    "p1": "Aziza Home unit la retenue japonaise à la fonctionnalité scandinave pour meubler appartements et villas à Dubaï. Nos clients valident une direction esthétique, une liste complète et un prix fixe avant toute commande.",
+    "p2": "La majorité de nos propriétaires vivent à l'étranger. Notre équipe basée à Dubaï gère les permis d'accès, les ascenseurs de service, la pose et remet le bien prêt à photographier, louer ou habiter.",
+    "disambiguation": "Aziza Home est un studio indépendant fondé à Dubaï en 2022, sans affiliation avec le promoteur Azizi Developments.",
+    "meetFounder": "Rencontrer la fondatrice Veronica Xu et le studio",
+    "exploreServices": "Découvrir nos services",
+    "playVideoAria": "Lancer la visite vidéo d'un appartement livré par Aziza Home",
+    "watchFilm": "Voir une livraison en vidéo",
+    "facts": {
+      "founded": {
+        "value": "2022",
+        "label": "Fondé à Dubaï par Veronica Xu"
+      },
+      "turnaround": {
+        "value": "7-20 jours",
+        "label": "Délai habituel après validation et accès à la tour"
+      },
+      "themes": {
+        "value": "7 thèmes",
+        "label": "Palettes matières déclinées en Essential, Premium et Luxury"
+      },
+      "remote": {
+        "value": "100% à distance",
+        "label": "Permis, monte-charge, livraison et installation gérés sur place"
+      }
+    }
+  },
+  "faq": {
+    "heading": "Questions fréquentes",
+    "subhead": "Réponses directes sur nos prix fixes, les autorisations d'immeuble à Dubaï, les délais et la gestion à distance.",
+    "items": [
+      {
+        "q": "Proposez-vous des forfaits clés en main à Dubaï ?",
+        "a": "Oui, nous réalisons l'ameublement complet prêt à louer ou à habiter dans tout Dubaï : Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, JLT et Palm Jumeirah."
+      },
+      {
+        "q": "Combien coûte un forfait d'ameublement à Dubaï ?",
+        "a": "Nos tarifs varient selon la taille et la gamme : dès 26 000 AED pour un studio Essential jusqu'à 115 000 AED pour un 3 chambres Luxury, hors TVA 5% et électroménager. Les villas sont chiffrées sur devis."
+      },
+      {
+        "q": "Quel est le délai d'installation ?",
+        "a": "Un appartement standard est livré en 7 à 20 jours après confirmation et autorisation d'accès, selon la gamme et la typologie."
+      },
+      {
+        "q": "Quels quartiers de Dubaï couvrez-vous ?",
+        "a": "Nous intervenons dans toutes les communautés résidentielles de Dubaï : Dubai Marina, Downtown, Business Bay, Dubai Harbour, JVC, Dubai Creek Harbour et Dubai Hills Estate."
+      },
+      {
+        "q": "Puis-je faire meubler mon bien à distance depuis l'étranger ?",
+        "a": "Oui. La gestion à distance est notre modèle principal : validation de la gamme, permis d'immeuble, pose, suivi photo et remise des clés à votre agence."
+      },
+      {
+        "q": "Quel style d'ameublement proposez-vous ?",
+        "a": "Notre style signature est le Japandi, complété par six autres univers curatés adaptés aux locations premium comme aux résidences personnelles."
+      },
+      {
+        "q": "Aziza Home fait-il partie d'Azizi Developments ?",
+        "a": "Non. Aziza Home est un studio indépendant fondé à Dubaï en 2022 et n'a aucun lien avec le promoteur immobilier Azizi Developments."
+      }
+    ]
   },
   "contact": {
-    "title": "Contactez-nous",
-    "cta": "Demander une consultation gratuite"
+    "title": "Contact",
+    "cta": "Demander une consultation gratuite",
+    "heading": "Demander une consultation",
+    "subhead": "Partagez votre tour, la typologie et la date de livraison souhaitée. Nous répondons avec une gamme adaptée et un budget clair.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "WhatsApp et téléphone",
+    "serviceAreaLabel": "Zone d'intervention",
+    "serviceAreaValue": "Dubaï, EAU. Notre équipe se déplace directement dans votre bien (pas de showroom).",
+    "hoursLabel": "Horaires du studio",
+    "hoursValue": "Lun - Ven, 9h00 - 18h00 GST",
+    "form": {
+      "name": "Votre nom",
+      "namePlaceholder": "Nom complet",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "nom@exemple.com",
+      "phone": "WhatsApp ou téléphone (facultatif)",
+      "phonePlaceholder": "+971 50 000 0000",
+      "message": "Détails du bien",
+      "messagePlaceholder": "Tour, typologie (studio, 1 à 3 ch. ou villa), location ou usage personnel, date de remise des clés",
+      "submit": "Envoyer ma demande",
+      "submitting": "Envoi en cours...",
+      "success": "Merci pour votre message. Notre équipe vous répondra rapidement.",
+      "error": "Échec de l'envoi. Veuillez réessayer ou nous écrire sur WhatsApp."
+    }
   },
   "footer": {
+    "tagline": "Forfaits clés en main pour appartements (26 000 à 115 000 AED, 7-20 jours) et projets villas sur mesure à Dubaï.",
+    "disambiguation": "Aziza Home est un studio indépendant fondé à Dubaï en 2022, sans affiliation avec Azizi Developments.",
     "rights": "Tous droits réservés.",
     "quickLinks": "Liens rapides",
-    "followUs": "Suivez-nous"
+    "guides": "Guides",
+    "studio": "Studio",
+    "areasHeading": "Quartiers desservis à Dubaï",
+    "followUs": "Suivez-nous",
+    "caseStudyLink": "Palace Emaar Beachfront",
+    "dubaiAll": "Dubaï, EAU (tous quartiers)",
+    "hoursShort": "Lun - Ven, 9h00 - 18h00",
+    "priceGuide": "Guide des prix 2026",
+    "staffPortal": "Espace équipe",
+    "whatsappAria": "Discuter avec Aziza Home sur WhatsApp",
+    "guideLinks": {
+      "investor": "Ameublement investisseurs",
+      "holiday": "Résidences de vacances",
+      "villa": "Ameublement de villas",
+      "minimalist": "Appartements minimalistes",
+      "comparison": "Forfait vs architecte d'intérieur",
+      "journal": "Journal Design"
+    }
   },
   "common": {
     "learnMore": "En savoir plus",

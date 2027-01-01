@@ -4,30 +4,263 @@
     "services": "Servizi",
     "packages": "Pacchetti",
     "portfolio": "Portfolio",
+    "investors": "Investitori",
     "about": "Chi siamo",
-    "blog": "Blog",
-    "contact": "Contatti"
+    "blog": "Journal",
+    "contact": "Contatti",
+    "skipToContent": "Vai al contenuto",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "whatsapp": "WhatsApp"
   },
   "hero": {
-    "title": "Arreda più velocemente.|Affitta meglio. Guadagna di più.",
-    "subtitle": "Pacchetti di arredamento chiavi in mano per investitori, proprietari e proprietari di case vacanza a Dubai che vogliono il proprio appartamento pronto da listare, affittare e rendere.",
+    "title": "Interni chiavi in mano|a Dubai.",
+    "subtitle": "Pacchetti d'arredo a prezzo fisso per appartamenti da AED 26.000 in 7-20 giorni. Ville e villette su preventivo.",
     "cta": "Consulenza gratuita",
-    "titleB": "La tua casa dei sogni,|progettata e arredata senza sforzo",
-    "subtitleB": "Dalla direzione artistica all'arredamento, décor, consegna, installazione e styling finale — Aziza Home crea una casa pronta da vivere senza che tu gestisca il processo.",
-    "ctaB": "Crea la mia casa dei sogni"
+    "titleB": "Interni chiavi in mano|a Dubai.",
+    "subtitleB": "Pacchetti d'arredo a prezzo fisso per appartamenti da AED 26.000 in 7-20 giorni. Ville e villette su preventivo.",
+    "ctaB": "Consulenza gratuita",
+    "caseStudyLink": "Caso studio Emaar Beachfront",
+    "plateLiving": "Palace Emaar Beachfront, Living & Pranzo",
+    "plateLivingMeta": "Linea Luxury, consegna in 15 giorni",
+    "plateSuite": "Suite padronale con parete ad arco",
+    "estimatorLabel": "Prezzi di partenza per tipologia (esclusi IVA 5% ed elettrodomestici)",
+    "estimatorAria": "Seleziona la tipologia",
+    "layoutStudio": "Studio",
+    "layout1br": "1 cam.",
+    "layout2br": "2 cam.",
+    "layout3br": "3 cam.",
+    "layoutVilla": "Villa",
+    "tierEssential": "Essential",
+    "tierPremium": "Premium",
+    "tierLuxury": "Luxury",
+    "villaHeading": "Preventivo su planimetria",
+    "villaDesc": "Pacchetti completi per ville e villette con zona giorno, pranzo, camere e spazi esterni.",
+    "villaCta": "Richiedi preventivo villa"
+  },
+  "projects": {
+    "heading": "Interni completati a Dubai",
+    "subhead": "Fotografati in consegne reali a Dubai. Ogni ambiente include arredi, tendaggi, illuminazione, tappeti e styling finale.",
+    "caseStudyCta": "Leggi il caso studio Emaar Beachfront",
+    "fullGalleryCta": "Galleria completa",
+    "rooms": {
+      "living": {
+        "title": "Living luminoso con divano modulare",
+        "room": "Residenza consegnata a Dubai",
+        "description": "Sedute crema avvolgenti, tavolini in pietra e boiserie cannettata."
+      },
+      "dining": {
+        "title": "Zona pranzo scultorea in noce",
+        "room": "Angolo pranzo, fascia Luxury",
+        "description": "Tavolo rotondo in marmo venato su base conica in noce con sedie imbottite."
+      },
+      "media": {
+        "title": "Parete TV architettonica cannettata",
+        "room": "Parete d'accento, Premium e Luxury",
+        "description": "Boiserie incassata, consolle sospesa in legno e luci calde integrate nelle mensole."
+      },
+      "bedroom": {
+        "title": "Camera da letto in rovere cannettato",
+        "room": "Residenza consegnata a Dubai",
+        "description": "Testiera in legno cannettato, luce calda e tende oscuranti a tutta altezza."
+      }
+    }
+  },
+  "packages": {
+    "heading": "Pacchetti d'arredo a prezzo fisso",
+    "subhead": "Scegli la metratura dell'appartamento per vedere i prezzi trasparenti. Ogni fascia include design, mobili, tende, tappeti, luci, permessi, consegna e posa (esclusi IVA 5% ed elettrodomestici).",
+    "chooseLayoutAria": "Scegli la tipologia di appartamento",
+    "startingPrice": "Prezzo base per {{layout}}",
+    "mostChosen": "(più scelto)",
+    "featureWallLabel": "Parete d'accento",
+    "bestFitLabel": "Ideale per",
+    "askWhatsapp": "Chiedi {{tier}} su WhatsApp",
+    "seeMatrix": "Vedi matrice completa e dettagli",
+    "villaCallout": "Ville e villette sono preventivate su planimetria. Confronti i pacchetti chiavi in mano con un designer indipendente o il fai-da-te?",
+    "compareCta": "Leggi il confronto costi 2026",
+    "layouts": {
+      "studio": "Monolocale",
+      "1b": "1 Camera",
+      "2b": "2 Camere",
+      "3b": "3 Camere"
+    },
+    "tiers": {
+      "essential": {
+        "name": "Pacchetto Essential",
+        "shortName": "Essential",
+        "description": "Arredo completo con tende, tappeti, illuminazione, decoro, permessi condominiali, consegna e montaggio senza opere murarie.",
+        "wallDesign": "Senza parete d'accento",
+        "bestFor": "Affitti annuali e ingresso immediato"
+      },
+      "premium": {
+        "name": "Pacchetto Premium",
+        "shortName": "Premium",
+        "description": "Tutto Essential più una parete d'accento progettata in soggiorno e styling curato per esaltare le foto degli annunci.",
+        "wallDesign": "Parete d'accento soggiorno (1-4 finiture)",
+        "bestFor": "Investitori orientati al ROI e case vacanza"
+      },
+      "luxury": {
+        "name": "Pacchetto Luxury",
+        "shortName": "Luxury",
+        "description": "Pareti architettoniche in soggiorno e camere, pietre e legni pregiati, luci scultoree e styling da galleria.",
+        "wallDesign": "Pareti architettoniche giorno & notte",
+        "bestFor": "Torri fronte mare e residenze private"
+      }
+    }
+  },
+  "styles": {
+    "heading": "Sette mondi stilistici pronti all'uso",
+    "subhead": "Ogni pacchetto nasce da una delle nostre sette palette materiche, dal nostro stile Japandi fino al noce scuro e all'avorio costiero.",
+    "tablistAria": "Stili di design Aziza Home",
+    "materialsLabel": "Materiali",
+    "compareInTheme": "Confronta le fasce in stile {{theme}}",
+    "livingOverview": "Panoramica soggiorno {{theme}}",
+    "finishLabel": "{{theme}} (finitura {{tier}})",
+    "previewTier": "Anteprima finitura",
+    "themes": {
+      "japandi": {
+        "summary": "Il nostro stile distintivo: quiete giapponese e calore artigianale scandinavo.",
+        "materials": "Rovere chiaro, lino intrecciato, legno cannettato, travertino"
+      },
+      "aura": {
+        "summary": "Morbidezza costiera luminosa pensata per la luce di Dubai Marina e Harbour.",
+        "materials": "Bouclé avorio, ottone champagne spazzolato, pietra chiara"
+      },
+      "terra": {
+        "summary": "Pareti lignee avvolgenti e tonalità terrose dal calore materico.",
+        "materials": "Noce fumé, tessuti argilla, marmo levigato"
+      },
+      "modern-elite": {
+        "summary": "Rigore esecutivo ideale per le torri di Downtown e Business Bay.",
+        "materials": "Impiallacciatura antracite, pietra venata, linee pulite"
+      },
+      "prestige": {
+        "summary": "Proporzioni da suite d'albergo con boiserie architettonica classica.",
+        "materials": "Cornici a parete, bronzo caldo, velluto"
+      },
+      "regal": {
+        "summary": "Presenza formale pensata per residenze ampie e viste sul mare.",
+        "materials": "Marmo scolpito, noce intenso, luci scenografiche"
+      },
+      "minimalistic": {
+        "summary": "Sobrietà silenziosa con prospettive libere e zero disordine visivo.",
+        "materials": "Pietra calcarea opaca, sedute basse, lino monocromatico"
+      }
+    }
   },
   "about": {
-    "title": "Su Aziza Home",
-    "description": "Partner fidato di interior design a Dubai per investitori ed espatriati"
+    "title": "Chi siamo",
+    "description": "Studio di interior design a Dubai per investitori ed espatriati",
+    "heading": "Un solo team dalla consegna vuota alle chiavi in mano",
+    "p1": "Aziza Home unisce la calma giapponese alla funzionalità scandinava per arredare appartamenti e ville a Dubai. Approvi uno stile, una lista ambienti completa e un prezzo fisso prima dell'ordine.",
+    "p2": "La maggior parte dei clienti vive all'estero. Il nostro team a Dubai gestisce i permessi del grattacielo, gli ascensori di servizio e il montaggio, riconsegnando l'unità pronta per foto, affitto o ingresso.",
+    "disambiguation": "Aziza Home è uno studio indipendente fondato a Dubai nel 2022 e non è affiliato ad Azizi Developments.",
+    "meetFounder": "Scopri la fondatrice Veronica Xu e lo studio",
+    "exploreServices": "Esplora i servizi",
+    "playVideoAria": "Avvia il video tour di un appartamento completato da Aziza Home",
+    "watchFilm": "Guarda una consegna reale in video",
+    "facts": {
+      "founded": {
+        "value": "2022",
+        "label": "Fondato a Dubai da Veronica Xu"
+      },
+      "turnaround": {
+        "value": "7-20 giorni",
+        "label": "Tempi tipici da conferma e accesso all'edificio"
+      },
+      "themes": {
+        "value": "7 temi",
+        "label": "Palette curate per Essential, Premium e Luxury"
+      },
+      "remote": {
+        "value": "100% remoto",
+        "label": "Permessi, montacarichi, consegna e styling gestiti in loco"
+      }
+    }
+  },
+  "faq": {
+    "heading": "Domande frequenti",
+    "subhead": "Risposte chiare su prezzi fissi, permessi condominiali a Dubai, tempistiche e consegne da remoto.",
+    "items": [
+      {
+        "q": "Offrite pacchetti di arredamento chiavi in mano a Dubai?",
+        "a": "Sì, forniamo pacchetti completi pronti per l'affitto o l'ingresso in Dubai Marina, Downtown Dubai, Business Bay, Dubai Harbour, JLT e in tutte le comunità di Dubai."
+      },
+      {
+        "q": "Quanto costa arredare un appartamento a Dubai con pacchetto?",
+        "a": "I prezzi variano per dimensione e fascia: da AED 26.000 per uno studio Essential fino a AED 115.000 per un 3 camere Luxury, esclusi IVA 5% ed elettrodomestici. Le ville sono quotate su misura."
+      },
+      {
+        "q": "Quanto tempo richiede la consegna?",
+        "a": "Un appartamento standard viene completato in 7-20 giorni dalla conferma e dall'accesso alla torre, in base a fascia e metratura."
+      },
+      {
+        "q": "Quali zone di Dubai coprite?",
+        "a": "Operiamo in tutta Dubai: Dubai Marina, Downtown Dubai, Business Bay, Palm Jumeirah, JVC, Dubai Creek Harbour e Dubai Hills Estate."
+      },
+      {
+        "q": "Potete arredare il mio immobile a Dubai mentre vivo all'estero?",
+        "a": "Sì, il coordinamento da remoto è la norma: approvazione progetto, permessi, installazione, foto finali e consegna chiavi."
+      },
+      {
+        "q": "Che stile di arredo proponete?",
+        "a": "Il nostro stile principale è il Japandi, affiancato da altri sei temi curati per valorizzare sia immobili da investimento sia residenze personali."
+      },
+      {
+        "q": "Aziza Home fa parte di Azizi Developments?",
+        "a": "No. Aziza Home è uno studio indipendente di interior design fondato a Dubai nel 2022 e non ha alcun legame con Azizi Developments."
+      }
+    ]
   },
   "contact": {
-    "title": "Contattaci",
-    "cta": "Richiedi consulenza gratuita"
+    "title": "Contatti",
+    "cta": "Richiedi consulenza gratuita",
+    "heading": "Richiedi una consulenza",
+    "subhead": "Indicaci edificio, tipologia e data prevista di consegna. Rispondiamo con la fascia consigliata e prezzi chiari.",
+    "emailLabel": "Email",
+    "phoneLabel": "WhatsApp e telefono",
+    "serviceAreaLabel": "Area di servizio",
+    "serviceAreaValue": "Dubai, EAU. Il nostro team opera direttamente presso la tua proprietà in tutta Dubai (nessuno showroom).",
+    "hoursLabel": "Orari dello studio",
+    "hoursValue": "Lun - Ven, 9:00 - 18:00 GST",
+    "form": {
+      "name": "Il tuo nome",
+      "namePlaceholder": "Nome e cognome",
+      "email": "Indirizzo email",
+      "emailPlaceholder": "nome@esempio.com",
+      "phone": "WhatsApp o telefono (facoltativo)",
+      "phonePlaceholder": "+971 50 000 0000",
+      "message": "Dettagli dell'immobile",
+      "messagePlaceholder": "Torre, metratura (studio, 1-3 camere o villa), affitto o uso personale, data di consegna",
+      "submit": "Invia richiesta di consulenza",
+      "submitting": "Invio in corso...",
+      "success": "Grazie per il messaggio. Ti risponderemo al più presto.",
+      "error": "Invio non riuscito. Riprova o scrivici su WhatsApp."
+    }
   },
   "footer": {
+    "tagline": "Pacchetti chiavi in mano per appartamenti (AED 26.000-115.000, 7-20 giorni) e progetti ville su misura a Dubai.",
+    "disambiguation": "Aziza Home è uno studio indipendente fondato a Dubai nel 2022 e non è affiliato ad Azizi Developments.",
     "rights": "Tutti i diritti riservati.",
-    "quickLinks": "Link veloci",
-    "followUs": "Seguici"
+    "quickLinks": "Link rapidi",
+    "guides": "Guide",
+    "studio": "Studio",
+    "areasHeading": "Quartieri serviti a Dubai",
+    "followUs": "Seguici",
+    "caseStudyLink": "Palace Emaar Beachfront",
+    "dubaiAll": "Dubai, EAU (tutte le aree)",
+    "hoursShort": "Lun - Ven, 9:00 - 18:00",
+    "priceGuide": "Guida Prezzi 2026",
+    "staffPortal": "Portale staff",
+    "whatsappAria": "Chatta con Aziza Home su WhatsApp",
+    "guideLinks": {
+      "investor": "Arredo per Investitori",
+      "holiday": "Arredo Case Vacanza",
+      "villa": "Arredo Ville",
+      "minimalist": "Appartamenti Minimalisti",
+      "comparison": "Chiavi in Mano vs Designer",
+      "journal": "Design Journal"
+    }
   },
   "common": {
     "learnMore": "Scopri di più",

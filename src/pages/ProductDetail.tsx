@@ -1,19 +1,22 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { getProductByHandle } from "@/lib/shopify";
+import { getProductByHandle, type ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { ArrowLeft, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { CartDrawer } from "@/components/CartDrawer";
 
 const ProductDetail = () => {
   const { handle } = useParams();
-  const [product, setProduct] = useState<any>(null);
+  type ProductNode = ShopifyProduct["node"];
+  type VariantNode = ProductNode["variants"]["edges"][number]["node"];
+  const [product, setProduct] = useState<ProductNode | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedVariant, setSelectedVariant] = useState<any>(null);
+  const [selectedVariant, setSelectedVariant] = useState<VariantNode | null>(null);
   const addItem = useCartStore(state => state.addItem);
 
   useEffect(() => {
@@ -57,13 +60,13 @@ const ProductDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen">
+      <div className="min-h-[100svh] flex flex-col bg-background">
         <Navigation />
-        <div className="container mx-auto px-4 py-20 flex items-center justify-center">
+        <main id="main-content" className="flex-1 container mx-auto px-5 pt-[120px] pb-20 flex items-center justify-center">
           <div className="text-center">
             <p className="text-muted-foreground">Loading product...</p>
           </div>
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -71,19 +74,35 @@ const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen">
+      <div className="min-h-[100svh] flex flex-col bg-background">
+        <Helmet>
+          <title>Product Not Found | Aziza Home</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
         <Navigation />
-        <div className="container mx-auto px-4 py-20">
-          <div className="text-center">
-            <h1 className="text-2xl font-heading mb-4">Product not found</h1>
-            <Link to="/">
-              <Button variant="outline">
-                <ArrowLeft className="w-4 h-4 mr-2" />
+        <main id="main-content" className="flex-1 container mx-auto px-5 pt-[120px] pb-20 flex items-center justify-center">
+          <div className="text-center space-y-5 max-w-md">
+            <h1 className="text-3xl font-heading font-semibold text-foreground">Product not found</h1>
+            <p className="text-base text-muted-foreground">
+              This individual item is unavailable. Explore our fixed-scope apartment furnishing packages from AED 26,000.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <Link
+                to="/packages"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 bg-primary text-primary-foreground text-sm font-medium hover:bg-accent transition-colors"
+              >
+                View furnishing packages
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 Back to home
-              </Button>
-            </Link>
+              </Link>
+            </div>
           </div>
-        </div>
+        </main>
         <Footer />
       </div>
     );
@@ -134,15 +153,18 @@ const ProductDetail = () => {
       
       <div className="min-h-screen">
         <Navigation />
-        <div className="container mx-auto px-4 py-20 md:py-32">
-        <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground mb-8">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to packages
-        </Link>
+        <main id="main-content" className="container mx-auto px-4 pt-28 pb-20 md:pt-32 md:pb-24">
+        <div className="flex items-center justify-between mb-8">
+          <Link to="/packages" className="inline-flex items-center min-h-[44px] text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="w-4 h-4 me-2 rtl:rotate-180" aria-hidden="true" />
+            Back to packages
+          </Link>
+          <CartDrawer />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-4">
-            {product.images?.edges?.map((image: any, index: number) => (
+            {product.images?.edges?.map((image, index) => (
               <div key={index} className="rounded-lg overflow-hidden bg-secondary/20">
                 <img 
                   src={image.node.url} 
@@ -167,13 +189,13 @@ const ProductDetail = () => {
 
             {product.options?.length > 0 && product.options[0].values.length > 1 && (
               <div className="space-y-4">
-                {product.options.map((option: any) => (
+                {product.options.map((option) => (
                   <div key={option.name}>
                     <label className="block text-sm font-medium mb-2">{option.name}</label>
                     <div className="flex gap-2 flex-wrap">
                       {option.values.map((value: string) => {
-                        const variant = product.variants.edges.find((v: any) =>
-                          v.node.selectedOptions.some((opt: any) => opt.name === option.name && opt.value === value)
+                        const variant = product.variants.edges.find((v) =>
+                          v.node.selectedOptions.some((opt) => opt.name === option.name && opt.value === value)
                         );
                         const isSelected = selectedVariant?.id === variant?.node.id;
                         
@@ -200,12 +222,12 @@ const ProductDetail = () => {
               size="lg"
               disabled={!selectedVariant?.availableForSale}
             >
-              <ShoppingCart className="w-4 h-4 mr-2" />
+              <ShoppingCart className="w-4 h-4 me-2" aria-hidden="true" />
               Add to Cart
             </Button>
           </div>
         </div>
-      </div>
+        </main>
       <Footer />
     </div>
     </>
